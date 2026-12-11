@@ -1,5 +1,2 @@
 __pycache__/
 *.pyc
-.work/
-.codex/agents/
-**/java-cli/build/

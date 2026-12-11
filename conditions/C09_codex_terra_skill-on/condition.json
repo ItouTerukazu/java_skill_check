@@ -3,8 +3,7 @@
   "folder": "C09_codex_terra_skill-on",
   "host": "codex",
   "model_key": "terra",
-  "model_label": "Terra",
-  "model_id": null,
-  "skill": "on",
-  "agent": "impl_terra_skill"
+  "model_label": "GPT-6.1 Terra",
+  "model_id": "gpt-6.1-terra",
+  "skill": "on"
 }

@@ -3,8 +3,7 @@
   "folder": "C02_codex_sol_skill-off",
   "host": "codex",
   "model_key": "sol",
-  "model_label": "Sol",
-  "model_id": null,
-  "skill": "off",
-  "agent": "impl_sol_noskill"
+  "model_label": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "skill": "off"
 }

@@ -5,6 +5,5 @@
   "model_key": "opus",
   "model_label": "Claude Opus 5.5",
   "model_id": "claude-opus-5-5",
-  "skill": "on",
-  "agent": "impl-opus-skill"
+  "skill": "on"
 }

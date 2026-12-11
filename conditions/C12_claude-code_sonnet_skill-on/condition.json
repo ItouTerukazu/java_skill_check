@@ -5,6 +5,5 @@
   "model_key": "sonnet",
   "model_label": "Claude Sonnet 5.5",
   "model_id": "claude-sonnet-5-5",
-  "skill": "on",
-  "agent": "impl-sonnet-skill"
+  "skill": "on"
 }

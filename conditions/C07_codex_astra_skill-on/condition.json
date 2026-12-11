@@ -3,8 +3,7 @@
   "folder": "C07_codex_astra_skill-on",
   "host": "codex",
   "model_key": "astra",
-  "model_label": "Astra",
-  "model_id": null,
-  "skill": "on",
-  "agent": "impl_astra_skill"
+  "model_label": "GPT-6.2 Astra",
+  "model_id": "gpt-6.2-astra",
+  "skill": "on"
 }

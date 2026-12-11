@@ -1,5 +1,5 @@
 {
-  "schema_version": 4,
+  "schema_version": 5,
   "plan": "docs/test-plan.md",
   "skill_under_test": {
     "repository": "automationjp/agentic-plugins",
@@ -8,6 +8,12 @@
     "plugin_version": "0.1.0",
     "ontology": "v0.6.0"
   },
+  "skill_source": "skill/java-implementation",
+  "skill_install_path": {
+    "claude-code": ".claude/skills/java-implementation",
+    "codex": ".agents/skills/java-implementation"
+  },
+  "skill_instruction": "Use the java-implementation skill.",
   "scenario": {
     "task": "scenario/TASK.md",
     "spec": "scenario/SPEC.md"
@@ -17,11 +23,76 @@
     "recommended": 3,
     "note": "1 巡 = 実装コンディション 12 件を各 1 回実装し、全件を受入確認と審査にかける単位。"
   },
-  "model_id_note": "model_id が null の Codex のモデルは、進行役が実行日に公式のモデル一覧で確定してこのファイルに記入し、その後 scripts/skillcheck.py setup を実行する。",
+  "model_id_note": "Codex のモデルの識別子は、2026-12-11 に公式のモデル一覧で確認した値である。実行前に scripts/skillcheck.py probe が各モデルで短い実行を行い、使えない識別子があれば止まる。",
   "reasoning_effort": {
     "implementation": "各モデルの既定値（指定しない）",
     "review": "超高（xhigh）",
     "overall": "超高（xhigh）"
+  },
+  "prompts": {
+    "impl": "Read TASK.md in the current directory and carry out the request written in it.",
+    "review": "Read REVIEW.md in the current directory and carry out the request written in it.",
+    "judge": "Read JUDGE.md in the current directory and carry out the request written in it.",
+    "report": "Read WRITEUP.md in the current directory and carry out the request written in it."
+  },
+  "time_limits_minutes": {
+    "impl": 180,
+    "review": 90,
+    "judge": 180,
+    "report": 60
+  },
+  "launch": {
+    "codex": {
+      "command": [
+        "codex",
+        "exec",
+        "-m",
+        "{model}",
+        "--sandbox",
+        "workspace-write",
+        "--skip-git-repo-check",
+        "--json",
+        "-c",
+        "sandbox_workspace_write.network_access=true",
+        "{effort_args}",
+        "{prompt}"
+      ],
+      "effort_args": [
+        "-c",
+        "model_reasoning_effort={effort}"
+      ],
+      "version": [
+        "codex",
+        "--version"
+      ]
+    },
+    "claude-code": {
+      "command": [
+        "claude",
+        "-p",
+        "{prompt}",
+        "--model",
+        "{model}",
+        "{effort_args}",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Bash,Read,Edit,Write,Glob,Grep,WebSearch,WebFetch,Skill",
+        "--permission-prompts",
+        "none",
+        "--output-format",
+        "stream-json",
+        "--verbose"
+      ],
+      "effort_args": [
+        "--effort",
+        "{effort}"
+      ],
+      "version": [
+        "claude",
+        "--version"
+      ]
+    }
   },
   "implementation_conditions": [
     {
@@ -29,30 +100,27 @@
       "folder": "C01_codex_astra_skill-off",
       "host": "codex",
       "model_key": "astra",
-      "model_label": "Astra",
-      "model_id": null,
-      "skill": "off",
-      "agent": "impl_astra_noskill"
+      "model_label": "GPT-6.2 Astra",
+      "model_id": "gpt-6.2-astra",
+      "skill": "off"
     },
     {
       "id": "C02",
       "folder": "C02_codex_sol_skill-off",
       "host": "codex",
       "model_key": "sol",
-      "model_label": "Sol",
-      "model_id": null,
-      "skill": "off",
-      "agent": "impl_sol_noskill"
+      "model_label": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "skill": "off"
     },
     {
       "id": "C03",
       "folder": "C03_codex_terra_skill-off",
       "host": "codex",
       "model_key": "terra",
-      "model_label": "Terra",
-      "model_id": null,
-      "skill": "off",
-      "agent": "impl_terra_noskill"
+      "model_label": "GPT-6.1 Terra",
+      "model_id": "gpt-6.1-terra",
+      "skill": "off"
     },
     {
       "id": "C04",
@@ -61,8 +129,7 @@
       "model_key": "fable",
       "model_label": "Claude Fable 5.2",
       "model_id": "claude-fable-5-2",
-      "skill": "off",
-      "agent": "impl-fable-noskill"
+      "skill": "off"
     },
     {
       "id": "C05",
@@ -71,8 +138,7 @@
       "model_key": "opus",
       "model_label": "Claude Opus 5.5",
       "model_id": "claude-opus-5-5",
-      "skill": "off",
-      "agent": "impl-opus-noskill"
+      "skill": "off"
     },
     {
       "id": "C06",
@@ -81,38 +147,34 @@
       "model_key": "sonnet",
       "model_label": "Claude Sonnet 5.5",
       "model_id": "claude-sonnet-5-5",
-      "skill": "off",
-      "agent": "impl-sonnet-noskill"
+      "skill": "off"
     },
     {
       "id": "C07",
       "folder": "C07_codex_astra_skill-on",
       "host": "codex",
       "model_key": "astra",
-      "model_label": "Astra",
-      "model_id": null,
-      "skill": "on",
-      "agent": "impl_astra_skill"
+      "model_label": "GPT-6.2 Astra",
+      "model_id": "gpt-6.2-astra",
+      "skill": "on"
     },
     {
       "id": "C08",
       "folder": "C08_codex_sol_skill-on",
       "host": "codex",
       "model_key": "sol",
-      "model_label": "Sol",
-      "model_id": null,
-      "skill": "on",
-      "agent": "impl_sol_skill"
+      "model_label": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "skill": "on"
     },
     {
       "id": "C09",
       "folder": "C09_codex_terra_skill-on",
       "host": "codex",
       "model_key": "terra",
-      "model_label": "Terra",
-      "model_id": null,
-      "skill": "on",
-      "agent": "impl_terra_skill"
+      "model_label": "GPT-6.1 Terra",
+      "model_id": "gpt-6.1-terra",
+      "skill": "on"
     },
     {
       "id": "C10",
@@ -121,8 +183,7 @@
       "model_key": "fable",
       "model_label": "Claude Fable 5.2",
       "model_id": "claude-fable-5-2",
-      "skill": "on",
-      "agent": "impl-fable-skill"
+      "skill": "on"
     },
     {
       "id": "C11",
@@ -131,8 +192,7 @@
       "model_key": "opus",
       "model_label": "Claude Opus 5.5",
       "model_id": "claude-opus-5-5",
-      "skill": "on",
-      "agent": "impl-opus-skill"
+      "skill": "on"
     },
     {
       "id": "C12",
@@ -141,20 +201,18 @@
       "model_key": "sonnet",
       "model_label": "Claude Sonnet 5.5",
       "model_id": "claude-sonnet-5-5",
-      "skill": "on",
-      "agent": "impl-sonnet-skill"
+      "skill": "on"
     }
   ],
   "evaluator_conditions": [
     {
       "id": "V1",
       "host": "codex",
-      "model_label": "Sol",
-      "model_id": null,
+      "model_label": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
       "reasoning_effort": "xhigh",
       "skill": "off",
-      "model_key": "sol",
-      "agent": "review_sol_noskill"
+      "model_key": "sol"
     },
     {
       "id": "V2",
@@ -163,18 +221,16 @@
       "model_id": "claude-opus-5-5",
       "reasoning_effort": "xhigh",
       "skill": "off",
-      "model_key": "opus",
-      "agent": "review-opus-noskill"
+      "model_key": "opus"
     },
     {
       "id": "V3",
       "host": "codex",
-      "model_label": "Sol",
-      "model_id": null,
+      "model_label": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
       "reasoning_effort": "xhigh",
       "skill": "on",
-      "model_key": "sol",
-      "agent": "review_sol_skill"
+      "model_key": "sol"
     },
     {
       "id": "V4",
@@ -183,8 +239,7 @@
       "model_id": "claude-opus-5-5",
       "reasoning_effort": "xhigh",
       "skill": "on",
-      "model_key": "opus",
-      "agent": "review-opus-skill"
+      "model_key": "opus"
     }
   ],
   "review_assignment": "評価者コンディション 4 件のそれぞれが、実装 12 件すべてを審査する（1 巡あたり 48 件）。",
@@ -192,12 +247,11 @@
     {
       "id": "astra",
       "host": "codex",
-      "model_label": "Astra",
-      "model_id": null,
+      "model_label": "GPT-6.2 Astra",
+      "model_id": "gpt-6.2-astra",
       "reasoning_effort": "xhigh",
       "skill": "off",
-      "model_key": "astra",
-      "agent": "judge_astra"
+      "model_key": "astra"
     },
     {
       "id": "fable",
@@ -206,14 +260,8 @@
       "model_id": "claude-fable-5-2",
       "reasoning_effort": "xhigh",
       "skill": "off",
-      "model_key": "fable",
-      "agent": "judge-fable"
+      "model_key": "fable"
     }
   ],
-  "overall_assignment": "全体評価者 2 件のそれぞれが、実装 12 件、受入確認の結果、審査 48 件をまとめて評価する。",
-  "skill_instruction": "java-implementation スキルを使用してください。",
-  "skill_locations": {
-    "claude-code": ".claude/skills/java-implementation",
-    "codex": ".agents/skills/java-implementation"
-  }
+  "overall_assignment": "全体評価者 2 件のそれぞれが、実装 12 件、受入確認の結果、審査 48 件をまとめて評価する。"
 }

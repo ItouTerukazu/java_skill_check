@@ -5,6 +5,5 @@
   "model_key": "fable",
   "model_label": "Claude Fable 5.2",
   "model_id": "claude-fable-5-2",
-  "skill": "on",
-  "agent": "impl-fable-skill"
+  "skill": "on"
 }
