@@ -1,0 +1,118 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-jdk-virtual-threads",
+  "label_ja": "JDKバージョン別：jdk-virtual-threads",
+  "definition_ja": "jdk-virtual-threads領域に適用する条件付きルールとその検証方法を定義する。",
+  "layer": "jdk",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "virtual",
+    "jdk-conc",
+    "jdk24-migration"
+  ],
+  "rules": [
+    {
+      "id": "CONC-03",
+      "domain": "CONC",
+      "label_ja": "Virtual Threadsの採否",
+      "definition_ja": "実JDK、I/O特性、外部資源上限、既存非同期方式を比較する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "virtual"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "concurrency"
+      },
+      "expected_outcome": "実JDK、I/O特性、外部資源上限、既存非同期方式を比較する。",
+      "evidence_required": [
+        "代表負荷のスループット・RSS・待ち時間。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "代表負荷のスループット・RSS・待ち時間。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "CONC-04",
+      "domain": "CONC",
+      "label_ja": "Virtual Threadsと外部資源制御",
+      "definition_ja": "Virtual Threads数の制限だけでなくDB接続・外部API・キュー・メモリの実資源を制御する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "virtual",
+        "jdk-conc"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "fact",
+            "name": "virtual_threads"
+          },
+          {
+            "op": "fact",
+            "name": "external_io"
+          }
+        ]
+      },
+      "expected_outcome": "Virtual Threads数の制限だけでなくDB接続・外部API・キュー・メモリの実資源を制御する。",
+      "evidence_required": [
+        "ピーク同時接続数、飽和時待ち時間、キャンセル後の資源解放を観測。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "ピーク同時接続数、飽和時待ち時間、キャンセル後の資源解放を観測。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "CONC-05",
+      "domain": "CONC",
+      "label_ja": "JDK別のVirtual Threadピニング",
+      "definition_ja": "JDK 24以降のsynchronized改善と、native/FFM等で残るpinningの条件を区別する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jdk24-migration",
+        "virtual"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "virtual_threads"
+      },
+      "expected_outcome": "JDK 24以降のsynchronized改善と、native/FFM等で残るpinningの条件を区別する。",
+      "evidence_required": [
+        "ターゲットJDKの代表負荷でJFRとスループットを測定。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "ターゲットJDKの代表負荷でJFRとスループットを測定。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

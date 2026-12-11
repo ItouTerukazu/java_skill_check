@@ -5,5 +5,6 @@
   "model_key": "terra",
   "model_label": "Terra",
   "model_id": null,
-  "skill": "off"
+  "skill": "off",
+  "agent": "impl_terra_noskill"
 }

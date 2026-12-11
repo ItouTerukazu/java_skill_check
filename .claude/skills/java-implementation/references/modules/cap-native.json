@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-cap-native",
+  "label_ja": "機能能力：cap-native",
+  "definition_ja": "cap-native領域に適用する条件付きルールとその検証方法を定義する。",
+  "layer": "capability",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "jmh"
+  ],
+  "rules": [
+    {
+      "id": "RUNTIME-02",
+      "domain": "RUNTIME",
+      "label_ja": "JVMとNative比較",
+      "definition_ja": "起動、定常性能、RSS、ビルド、運用費用を比較する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jmh"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "native"
+      },
+      "expected_outcome": "起動、定常性能、RSS、ビルド、運用費用を比較する。",
+      "evidence_required": [
+        "同一機能・負荷の実測。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "同一機能・負荷の実測。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

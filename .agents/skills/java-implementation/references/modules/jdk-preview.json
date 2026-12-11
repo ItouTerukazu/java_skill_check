@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-jdk-preview",
+  "label_ja": "実験技術：jdk-preview",
+  "definition_ja": "jdk-preview領域に適用する条件付きルールとその検証方法を定義する。",
+  "layer": "experimental",
+  "maturity": "provisional",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "jdk-lang"
+  ],
+  "rules": [
+    {
+      "id": "RUNTIME-04",
+      "domain": "RUNTIME",
+      "label_ja": "Preview APIの段階的採用",
+      "definition_ja": "Preview APIは標準化済みAPIと分け、対象JDK、フラグ、仕様変更と代替を記録する。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "jdk-lang"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "preview_api"
+      },
+      "expected_outcome": "Preview APIは標準化済みAPIと分け、対象JDK、フラグ、仕様変更と代替を記録する。",
+      "evidence_required": [
+        "対応JDKと起動オプションでの実行、改版時の互換性試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "対応JDKと起動オプションでの実行、改版時の互換性試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

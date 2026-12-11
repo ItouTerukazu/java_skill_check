@@ -1,0 +1,291 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-software-correctness",
+  "label_ja": "共通ソフトウェア：software-correctness",
+  "definition_ja": "software-correctness領域に適用する条件付きルールとその検証方法を定義する。",
+  "layer": "core",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "review",
+    "jdk-lang",
+    "jdk-conc",
+    "decimal",
+    "time",
+    "secure",
+    "jmh"
+  ],
+  "rules": [
+    {
+      "id": "ERROR-01",
+      "domain": "ERROR",
+      "label_ja": "失敗分類",
+      "definition_ja": "業務拒否、入力誤り、技術障害、キャンセルを区別する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "const",
+        "value": true
+      },
+      "expected_outcome": "業務拒否、入力誤り、技術障害、キャンセルを区別する。",
+      "evidence_required": [
+        "期待するエラーと副作用の試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "期待するエラーと副作用の試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "ERROR-02",
+      "domain": "ERROR",
+      "label_ja": "例外の伝播",
+      "definition_ja": "例外の握り潰しを避け、原因と公開情報を分離する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jdk-lang"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "errors"
+      },
+      "expected_outcome": "例外の握り潰しを避け、原因と公開情報を分離する。",
+      "evidence_required": [
+        "異常経路、原因連鎖、ログの確認。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "異常経路、原因連鎖、ログの確認。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "ERROR-03",
+      "domain": "ERROR",
+      "label_ja": "割込みと終了",
+      "definition_ja": "割込み・キャンセル時の契約を尊重し、処理の継続可否を定義する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jdk-conc"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "async"
+      },
+      "expected_outcome": "割込み・キャンセル時の契約を尊重し、処理の継続可否を定義する。",
+      "evidence_required": [
+        "中断後の状態、資源解放。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "中断後の状態、資源解放。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "DATA-01",
+      "domain": "DATA",
+      "label_ja": "数値精度",
+      "definition_ja": "契約に従う精度・丸め・通貨・等値を選択する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "decimal"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "money"
+      },
+      "expected_outcome": "契約に従う精度・丸め・通貨・等値を選択する。",
+      "evidence_required": [
+        "端数、境界、桁あふれ試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "端数、境界、桁あふれ試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "DATA-02",
+      "domain": "DATA",
+      "label_ja": "時間の意味",
+      "definition_ja": "Instant、LocalDate、Zone等を業務の意味に合わせる。",
+      "maturity": "established",
+      "evidence_refs": [
+        "time"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "datetime"
+      },
+      "expected_outcome": "Instant、LocalDate、Zone等を業務の意味に合わせる。",
+      "evidence_required": [
+        "日付境界、時差、DST、時計依存。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "日付境界、時差、DST、時計依存。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "DATA-03",
+      "domain": "DATA",
+      "label_ja": "識別子と単位",
+      "definition_ja": "値域、単位、符号、識別子の一意性範囲を明示する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "secure"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "external_input"
+      },
+      "expected_outcome": "値域、単位、符号、識別子の一意性範囲を明示する。",
+      "evidence_required": [
+        "範囲外と正規化前後の照合。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "範囲外と正規化前後の照合。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "ALG-01",
+      "domain": "ALG",
+      "label_ja": "複雑性",
+      "definition_ja": "想定データ量と最悪入力で計算量・資源量を評価する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "performance"
+      },
+      "expected_outcome": "想定データ量と最悪入力で計算量・資源量を評価する。",
+      "evidence_required": [
+        "代表分布・最大入力の計測。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "代表分布・最大入力の計測。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "ALG-02",
+      "domain": "ALG",
+      "label_ja": "同値性",
+      "definition_ja": "最適化前後の機能・精度を照合する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jmh"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "performance"
+      },
+      "expected_outcome": "最適化前後の機能・精度を照合する。",
+      "evidence_required": [
+        "独立期待値とベンチマーク。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "独立期待値とベンチマーク。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "ALG-03",
+      "domain": "ALG",
+      "label_ja": "支配的コスト",
+      "definition_ja": "測定でボトルネックを特定し、アルゴリズム・I/O・割当の改善を比較する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "performance"
+      },
+      "expected_outcome": "測定でボトルネックを特定し、アルゴリズム・I/O・割当の改善を比較する。",
+      "evidence_required": [
+        "プロファイルと採否理由。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "プロファイルと採否理由。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

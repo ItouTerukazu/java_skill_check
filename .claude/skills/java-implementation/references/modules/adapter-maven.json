@@ -1,0 +1,115 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-adapter-maven",
+  "label_ja": "技術実装：adapter-maven",
+  "definition_ja": "adapter-maven領域に適用する条件付きルールとその検証方法を定義する。",
+  "layer": "adapter",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "maven-repro",
+    "maven-deps-detail"
+  ],
+  "rules": [
+    {
+      "id": "BUILD-04",
+      "domain": "BUILD",
+      "label_ja": "Maven再現性",
+      "definition_ja": "wrapper、plugin、依存、JDK、成果物を確認する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "maven-repro"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "technology",
+        "id": "maven"
+      },
+      "expected_outcome": "wrapper、plugin、依存、JDK、成果物を確認する。",
+      "evidence_required": [
+        "独立ビルドの比較。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "独立ビルドの比較。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "DEP-51",
+      "domain": "DEP",
+      "label_ja": "Maven依存解決の近傍優先",
+      "definition_ja": "Mavenのnearest definitionやdependencyManagement、scopeの作用を実効クラスパスで確認する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "maven-deps-detail"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "maven"
+          },
+          {
+            "op": "fact",
+            "name": "dependencies"
+          }
+        ]
+      },
+      "expected_outcome": "Mavenのnearest definitionやdependencyManagement、scopeの作用を実効クラスパスで確認する。",
+      "evidence_required": [
+        "dependency:treeと本番成果物の依存差分。"
+      ],
+      "on_fail": "対象版と条件を確認し、必要な修正・試験を実施する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "dependency:treeと本番成果物の依存差分。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "BUILD-51",
+      "domain": "BUILD",
+      "label_ja": "Maven依存スコープと配布",
+      "definition_ja": "Mavenのprovided/runtime/test/importを意図した配布対象と一致させ、実起動環境で確認する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "maven-deps-detail"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "technology",
+        "id": "maven"
+      },
+      "expected_outcome": "Mavenのprovided/runtime/test/importを意図した配布対象と一致させ、実起動環境で確認する。",
+      "evidence_required": [
+        "成果物の依存物・コンテナruntime依存確認。"
+      ],
+      "on_fail": "対象版と条件を確認し、必要な修正・試験を実施する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "成果物の依存物・コンテナruntime依存確認。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

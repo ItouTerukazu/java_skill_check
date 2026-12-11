@@ -1,0 +1,657 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-software-governance",
+  "label_ja": "共通ソフトウェア：software-governance",
+  "definition_ja": "software-governance領域に適用する条件付きルールとその検証方法を定義する。",
+  "layer": "core",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "secure",
+    "maven-deps",
+    "review",
+    "picocli",
+    "scorecard",
+    "jmh",
+    "jls13",
+    "spring-batch",
+    "owasp-bola",
+    "gradle-verify"
+  ],
+  "rules": [
+    {
+      "id": "SEC-01",
+      "domain": "SEC",
+      "label_ja": "信頼境界",
+      "definition_ja": "認証、認可、入力制限、出力を実装境界ごとに確認する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "secure"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "external_input"
+      },
+      "expected_outcome": "認証、認可、入力制限、出力を実装境界ごとに確認する。",
+      "evidence_required": [
+        "権限・拒否・入力境界の試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "権限・拒否・入力境界の試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "SEC-02",
+      "domain": "SEC",
+      "label_ja": "秘密情報",
+      "definition_ja": "認証情報・個人情報の保管、ログ、エラー出力を制御する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "secure"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "external_input"
+      },
+      "expected_outcome": "認証情報・個人情報の保管、ログ、エラー出力を制御する。",
+      "evidence_required": [
+        "秘密値を含まない設定例・ログ確認。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "秘密値を含まない設定例・ログ確認。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "SEC-03",
+      "domain": "SEC",
+      "label_ja": "外部通信",
+      "definition_ja": "採用した通信・TLS・宛先ポリシーを維持する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "secure"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "external_io"
+      },
+      "expected_outcome": "採用した通信・TLS・宛先ポリシーを維持する。",
+      "evidence_required": [
+        "許可された環境での設定・境界検証。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "許可された環境での設定・境界検証。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "DEP-01",
+      "domain": "DEP",
+      "label_ja": "依存解決",
+      "definition_ja": "直接・推移依存、競合、BOM、プラグインを区別する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "maven-deps"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "dependencies"
+      },
+      "expected_outcome": "直接・推移依存、競合、BOM、プラグインを区別する。",
+      "evidence_required": [
+        "解決済みグラフと対象JDK。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "解決済みグラフと対象JDK。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "LIB-01",
+      "domain": "LIB",
+      "label_ja": "再利用の調査",
+      "definition_ja": "既存機能、既存ライブラリ、成熟した外部ライブラリ、独自実装を比較する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review",
+        "picocli"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "library_decision"
+      },
+      "expected_outcome": "既存機能、既存ライブラリ、成熟した外部ライブラリ、独自実装を比較する。",
+      "evidence_required": [
+        "候補・必要機能・採否表。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "候補・必要機能・採否表。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "LIB-02",
+      "domain": "LIB",
+      "label_ja": "既存構成への適応",
+      "definition_ja": "採用済みフレームワーク、ビルド、JDKと相性を確認する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "library_decision"
+      },
+      "expected_outcome": "採用済みフレームワーク、ビルド、JDKと相性を確認する。",
+      "evidence_required": [
+        "依存グラフ、実装差分、最小対応版。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "依存グラフ、実装差分、最小対応版。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "LIB-03",
+      "domain": "LIB",
+      "label_ja": "利用実績",
+      "definition_ja": "本番採用事例、保守者、リリース、テストを確認し人気指標だけに頼らない。",
+      "maturity": "established",
+      "evidence_refs": [
+        "scorecard"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "library_decision"
+      },
+      "expected_outcome": "本番採用事例、保守者、リリース、テストを確認し人気指標だけに頼らない。",
+      "evidence_required": [
+        "独立事例・公式情報・未確認の区別。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "独立事例・公式情報・未確認の区別。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "LIB-04",
+      "domain": "LIB",
+      "label_ja": "適合性",
+      "definition_ja": "要求・契約に照らし必要な機能と制約を比較する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "library_decision"
+      },
+      "expected_outcome": "要求・契約に照らし必要な機能と制約を比較する。",
+      "evidence_required": [
+        "対象版の公式仕様・試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "対象版の公式仕様・試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "LIB-05",
+      "domain": "LIB",
+      "label_ja": "保守・安全性",
+      "definition_ja": "更新状況、サポート終了、脆弱性対応、依存出典を確認する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "scorecard"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "library_decision"
+      },
+      "expected_outcome": "更新状況、サポート終了、脆弱性対応、依存出典を確認する。",
+      "evidence_required": [
+        "確認日と版、既知リスク。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "確認日と版、既知リスク。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "LIB-06",
+      "domain": "LIB",
+      "label_ja": "ライセンス",
+      "definition_ja": "ライセンスと商用利用・再配布・推移依存の条件を確認する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "library_decision"
+      },
+      "expected_outcome": "ライセンスと商用利用・再配布・推移依存の条件を確認する。",
+      "evidence_required": [
+        "対象版のLICENSE、承認要否。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "対象版のLICENSE、承認要否。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "LIB-07",
+      "domain": "LIB",
+      "label_ja": "性能と資源",
+      "definition_ja": "改善を主張する場合は既存方式と対象版候補を同条件で測る。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jmh"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "library_decision"
+      },
+      "expected_outcome": "改善を主張する場合は既存方式と対象版候補を同条件で測る。",
+      "evidence_required": [
+        "代表負荷とメモリ、ビルド費用。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "代表負荷とメモリ、ビルド費用。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "LIB-08",
+      "domain": "LIB",
+      "label_ja": "依存への影響",
+      "definition_ja": "推移依存、競合、追加サイズ、既存BOM等を評価する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "maven-deps"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "library_decision"
+      },
+      "expected_outcome": "推移依存、競合、追加サイズ、既存BOM等を評価する。",
+      "evidence_required": [
+        "解決前後の比較。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "解決前後の比較。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "LIB-09",
+      "domain": "LIB",
+      "label_ja": "移行と撤退",
+      "definition_ja": "公開挙動、データ互換、段階移行、撤退可能性を評価する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jls13"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "library_decision"
+      },
+      "expected_outcome": "公開挙動、データ互換、段階移行、撤退可能性を評価する。",
+      "evidence_required": [
+        "移行・切戻しの確認。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "移行・切戻しの確認。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "LIB-10",
+      "domain": "LIB",
+      "label_ja": "総費用",
+      "definition_ja": "開発、運用、検証、保守、移行費用を比較する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "library_decision"
+      },
+      "expected_outcome": "開発、運用、検証、保守、移行費用を比較する。",
+      "evidence_required": [
+        "定量根拠または明示した推定。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "定量根拠または明示した推定。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "LIB-11",
+      "domain": "LIB",
+      "label_ja": "技術の非固定",
+      "definition_ja": "Pure Java、依存なし、既存技術、新技術のいずれも目的化しない。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "library_decision"
+      },
+      "expected_outcome": "Pure Java、依存なし、既存技術、新技術のいずれも目的化しない。",
+      "evidence_required": [
+        "不採用案と改善提案。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "不採用案と改善提案。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "LIB-12",
+      "domain": "LIB",
+      "label_ja": "権限と採否",
+      "definition_ja": "影響が大きい変更は提案し、許可された範囲で実装する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "library_decision"
+      },
+      "expected_outcome": "影響が大きい変更は提案し、許可された範囲で実装する。",
+      "evidence_required": [
+        "承認・制約・変更範囲の記録。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "承認・制約・変更範囲の記録。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "LIB-13",
+      "domain": "LIB",
+      "label_ja": "既存独自実装",
+      "definition_ja": "置換の利益とリスクを比較し、利益が小さければ維持も選ぶ。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review",
+        "spring-batch"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "library_decision"
+      },
+      "expected_outcome": "置換の利益とリスクを比較し、利益が小さければ維持も選ぶ。",
+      "evidence_required": [
+        "現方式と代替の比較。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "現方式と代替の比較。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "LIB-14",
+      "domain": "LIB",
+      "label_ja": "根拠の鮮度",
+      "definition_ja": "候補の版・出典・確認日、未実測を区別する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "scorecard"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "library_decision"
+      },
+      "expected_outcome": "候補の版・出典・確認日、未実測を区別する。",
+      "evidence_required": [
+        "根拠台帳。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "根拠台帳。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "LIB-15",
+      "domain": "LIB",
+      "label_ja": "採用の必須条件",
+      "definition_ja": "安全性・必須仕様・許諾・互換性を重み付き得点で相殺しない。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "library_decision"
+      },
+      "expected_outcome": "安全性・必須仕様・許諾・互換性を重み付き得点で相殺しない。",
+      "evidence_required": [
+        "必須条件の判定、残存リスク。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "必須条件の判定、残存リスク。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "SEC-04",
+      "domain": "SEC",
+      "label_ja": "対象リソース単位の認可",
+      "definition_ja": "APIの認証成功だけでなく、操作・主体・対象リソースごとの権限を検証する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "owasp-bola"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "object_resource_access"
+      },
+      "expected_outcome": "APIの認証成功だけでなく、操作・主体・対象リソースごとの権限を検証する。",
+      "evidence_required": [
+        "他主体のIDへの差替え、取得・更新・削除を含む負例試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "他主体のIDへの差替え、取得・更新・削除を含む負例試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "DEP-04",
+      "domain": "DEP",
+      "label_ja": "依存保証の分離",
+      "definition_ja": "版固定・成果物真正性・既知脆弱性・ライセンス・ビルド来歴を別々の保証として評価する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "gradle-verify",
+        "scorecard"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "dependencies"
+      },
+      "expected_outcome": "版固定・成果物真正性・既知脆弱性・ライセンス・ビルド来歴を別々の保証として評価する。",
+      "evidence_required": [
+        "依存グラフ、署名/ハッシュ、脆弱性報告、権利と来歴の確認。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "依存グラフ、署名/ハッシュ、脆弱性報告、権利と来歴の確認。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

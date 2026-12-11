@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-adapter-spring-security",
+  "label_ja": "技術固有知識：spring-security",
+  "definition_ja": "spring-securityを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+  "layer": "adapter",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "spring-security-method",
+    "owasp-bola"
+  ],
+  "rules": [
+    {
+      "id": "SEC-40",
+      "domain": "SEC",
+      "label_ja": "Method Securityの実効有効化",
+      "definition_ja": "採用したSpring SecurityのMethod Securityが明示的に有効で、対象メソッド経由の認可が機能することを検証する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-security-method"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "spring-security"
+          },
+          {
+            "op": "fact",
+            "name": "object_resource_access"
+          }
+        ]
+      },
+      "expected_outcome": "採用したSpring SecurityのMethod Securityが明示的に有効で、対象メソッド経由の認可が機能することを検証する。",
+      "evidence_required": [
+        "無権限主体のメソッド呼出し拒否試験と有効設定。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "無権限主体のメソッド呼出し拒否試験と有効設定。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "SEC-41",
+      "domain": "SEC",
+      "label_ja": "境界別認可の整合性",
+      "definition_ja": "HTTPルートとサービスメソッド等の異なるSpring Security認可境界を個別に評価し、空白経路を残さない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-security-method",
+        "owasp-bola"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "spring-security"
+          },
+          {
+            "op": "fact",
+            "name": "http_api"
+          }
+        ]
+      },
+      "expected_outcome": "HTTPルートとサービスメソッド等の異なるSpring Security認可境界を個別に評価し、空白経路を残さない。",
+      "evidence_required": [
+        "対象ID差替えと経路別の許否試験。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "対象ID差替えと経路別の許否試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-cap-async",
+  "label_ja": "機能能力：cap-async",
+  "definition_ja": "cap-async領域に適用する条件付きルールとその検証方法を定義する。",
+  "layer": "capability",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "jdk-conc",
+    "http",
+    "es"
+  ],
+  "rules": [
+    {
+      "id": "ASYNC-01",
+      "domain": "ASYNC",
+      "label_ja": "タスク寿命",
+      "definition_ja": "開始、完了、取消、例外、終了時の所有を明示する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jdk-conc"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "async"
+      },
+      "expected_outcome": "開始、完了、取消、例外、終了時の所有を明示する。",
+      "evidence_required": [
+        "キャンセル・期限・終了試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "キャンセル・期限・終了試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "ASYNC-02",
+      "domain": "ASYNC",
+      "label_ja": "受付と完了",
+      "definition_ja": "非同期の受付成功と業務完了を区別し、必要な結果取得を契約化する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "http"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "async"
+      },
+      "expected_outcome": "非同期の受付成功と業務完了を区別し、必要な結果取得を契約化する。",
+      "evidence_required": [
+        "受付直後・実行中・終端状態の取得。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "受付直後・実行中・終端状態の取得。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "ASYNC-03",
+      "domain": "ASYNC",
+      "label_ja": "耐久的受付",
+      "definition_ja": "再起動後も処理を保持する契約なら受付を耐久化し、二重実行を防ぐ。",
+      "maturity": "established",
+      "evidence_refs": [
+        "es"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "fact",
+            "name": "async"
+          },
+          {
+            "op": "fact",
+            "name": "durable_work"
+          }
+        ]
+      },
+      "expected_outcome": "再起動後も処理を保持する契約なら受付を耐久化し、二重実行を防ぐ。",
+      "evidence_required": [
+        "受付直後の中断と再開。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "受付直後の中断と再開。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

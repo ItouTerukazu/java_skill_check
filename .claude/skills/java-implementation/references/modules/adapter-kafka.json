@@ -1,0 +1,133 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-adapter-kafka",
+  "label_ja": "技術実装：adapter-kafka",
+  "definition_ja": "adapter-kafka領域に適用する条件付きルールとその検証方法を定義する。",
+  "layer": "adapter",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "kafka",
+    "apache-kafka-design"
+  ],
+  "rules": [
+    {
+      "id": "EVENT-05",
+      "domain": "EVENT",
+      "label_ja": "EOSの保証範囲",
+      "definition_ja": "Kafka内の確定とDB・外部処理の保証を区別する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "kafka"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "fact",
+            "name": "messaging"
+          },
+          {
+            "op": "technology",
+            "id": "kafka"
+          }
+        ]
+      },
+      "expected_outcome": "Kafka内の確定とDB・外部処理の保証を区別する。",
+      "evidence_required": [
+        "実brokerと外部境界を含む試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "実brokerと外部境界を含む試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "EVENT-50",
+      "domain": "EVENT",
+      "label_ja": "Kafka配送保証と外部副作用",
+      "definition_ja": "KafkaのEOS設定は対象とするKafka read-process-writeの保証であり、RDBMS/HTTP副作用への一律適用は認めない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "apache-kafka-design"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "kafka"
+          },
+          {
+            "op": "fact",
+            "name": "messaging"
+          }
+        ]
+      },
+      "expected_outcome": "KafkaのEOS設定は対象とするKafka read-process-writeの保証であり、RDBMS/HTTP副作用への一律適用は認めない。",
+      "evidence_required": [
+        "broker障害、外部DBとoffsetの確定順、二重副作用の検査。"
+      ],
+      "on_fail": "対象版と条件を確認し、必要な修正・試験を実施する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "broker障害、外部DBとoffsetの確定順、二重副作用の検査。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "EVENT-51",
+      "domain": "EVENT",
+      "label_ja": "Kafka重複と再処理",
+      "definition_ja": "Kafkaのリバランス・再配送・コンシューマ復旧後に業務処理を重複確定しないよう、実運用のIDと順序保証を検証する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "apache-kafka-design"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "kafka"
+          },
+          {
+            "op": "fact",
+            "name": "messaging"
+          }
+        ]
+      },
+      "expected_outcome": "Kafkaのリバランス・再配送・コンシューマ復旧後に業務処理を重複確定しないよう、実運用のIDと順序保証を検証する。",
+      "evidence_required": [
+        "再配送・再起動・オフセット変更による副作用比較。"
+      ],
+      "on_fail": "対象版と条件を確認し、必要な修正・試験を実施する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "再配送・再起動・オフセット変更による副作用比較。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

@@ -1,0 +1,2399 @@
+{
+  "schema_version": 2,
+  "id": "java-source-reviews",
+  "label_ja": "Javaルール出典の採否・再検討台帳",
+  "definition_ja": "各標準・仕様・公式資料の初期信頼性を6軸で暫定評価し、再検討条件を記録する。",
+  "maturity": "provisional",
+  "evidence_refs": [
+    "jls13"
+  ],
+  "status": "proposed",
+  "version": "0.6.0",
+  "weights": {
+    "authority": 0.25,
+    "verifiability": 0.2,
+    "impact": 0.2,
+    "consistency": 0.15,
+    "transparency": 0.1,
+    "novelty": 0.1
+  },
+  "methodology": "公式出典と根拠種別に基づく透明な初期評価。被引用数、独立追試、導入組織数は未測定であり、高信頼実証値とはみなさない。",
+  "assessments": [
+    {
+      "id": "review:review",
+      "label_ja": "Google Engineering Practices: code review",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "review"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "review",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:jls13",
+      "label_ja": "JLS Java SE 25 chapter 13",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "jls13"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "jls13",
+      "year": null,
+      "scores": {
+        "authority": 5,
+        "verifiability": 5,
+        "impact": 4,
+        "consistency": 4,
+        "transparency": 5,
+        "novelty": 2
+      },
+      "weighted_score": 4.35,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:jls17",
+      "label_ja": "JLS Java SE 25 chapter 17",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "jls17"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "jls17",
+      "year": null,
+      "scores": {
+        "authority": 5,
+        "verifiability": 5,
+        "impact": 4,
+        "consistency": 4,
+        "transparency": 5,
+        "novelty": 2
+      },
+      "weighted_score": 4.35,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:jdk-lang",
+      "label_ja": "Java SE 25 java.lang",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "jdk-lang"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "jdk-lang",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:jdk-util",
+      "label_ja": "Java SE 25 java.util",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "jdk-util"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "jdk-util",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:jdk-conc",
+      "label_ja": "Java SE 25 java.util.concurrent",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "jdk-conc"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "jdk-conc",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:decimal",
+      "label_ja": "BigDecimal Java SE 25",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "decimal"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "decimal",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:time",
+      "label_ja": "java.time Java SE 25",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "time"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "time",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:close",
+      "label_ja": "AutoCloseable Java SE 25",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "close"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "close",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:virtual",
+      "label_ja": "Oracle Virtual Threads",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "virtual"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "virtual",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:secure",
+      "label_ja": "Oracle Secure Coding Guidelines",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "secure"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "secure",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:archunit",
+      "label_ja": "ArchUnit User Guide",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "archunit"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "archunit",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:modulith",
+      "label_ja": "Spring Modulith verification",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "modulith"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "modulith",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:nullness",
+      "label_ja": "JSpecify Nullness User Guide",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "nullness"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "nullness",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:scorecard",
+      "label_ja": "OpenSSF Scorecard",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "scorecard"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "scorecard",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:gradle-lock",
+      "label_ja": "Gradle dependency locking",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "gradle-lock"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "gradle-lock",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:gradle-verify",
+      "label_ja": "Gradle dependency verification",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "gradle-verify"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "gradle-verify",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:gradle-toolchain",
+      "label_ja": "Gradle toolchains",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "gradle-toolchain"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "gradle-toolchain",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:gradle-cache",
+      "label_ja": "Gradle build cache",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "gradle-cache"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "gradle-cache",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:gradle-config",
+      "label_ja": "Gradle configuration cache",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "gradle-config"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "gradle-config",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:gradle-offline",
+      "label_ja": "Gradle dependency caching",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "gradle-offline"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "gradle-offline",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:maven-repro",
+      "label_ja": "Maven reproducible builds",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "maven-repro"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "maven-repro",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:maven-deps",
+      "label_ja": "Maven dependency mechanism",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "maven-deps"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "maven-deps",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:oas",
+      "label_ja": "OpenAPI Specification",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "oas"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "oas",
+      "year": null,
+      "scores": {
+        "authority": 5,
+        "verifiability": 5,
+        "impact": 4,
+        "consistency": 4,
+        "transparency": 5,
+        "novelty": 2
+      },
+      "weighted_score": 4.35,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:generator",
+      "label_ja": "OpenAPI Generator customization",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "generator"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "generator",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:asyncapi",
+      "label_ja": "AsyncAPI Specification",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "asyncapi"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "asyncapi",
+      "year": null,
+      "scores": {
+        "authority": 5,
+        "verifiability": 5,
+        "impact": 4,
+        "consistency": 4,
+        "transparency": 5,
+        "novelty": 2
+      },
+      "weighted_score": 4.35,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:http",
+      "label_ja": "RFC 9110",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "http"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "http",
+      "year": 2022,
+      "scores": {
+        "authority": 5,
+        "verifiability": 5,
+        "impact": 4,
+        "consistency": 4,
+        "transparency": 5,
+        "novelty": 2
+      },
+      "weighted_score": 4.35,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:problem",
+      "label_ja": "RFC 9457",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "problem"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "problem",
+      "year": 2023,
+      "scores": {
+        "authority": 5,
+        "verifiability": 5,
+        "impact": 4,
+        "consistency": 4,
+        "transparency": 5,
+        "novelty": 2
+      },
+      "weighted_score": 4.35,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:es",
+      "label_ja": "Azure Architecture Center Event Sourcing",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "es"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "es",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:cqrs",
+      "label_ja": "Azure Architecture Center CQRS",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "cqrs"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "cqrs",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:saga",
+      "label_ja": "Azure Architecture Center Saga",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "saga"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "saga",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:kafka",
+      "label_ja": "Spring Kafka Exactly Once Semantics",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "kafka"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "kafka",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:spring-tx",
+      "label_ja": "Spring transaction annotations",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "spring-tx"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "spring-tx",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:jmh",
+      "label_ja": "OpenJDK JMH",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "jmh"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "jmh",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:testcontainers",
+      "label_ja": "Testcontainers for Java",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "testcontainers"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "testcontainers",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:native",
+      "label_ja": "GraalVM Reachability Metadata",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "native"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "native",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:otel",
+      "label_ja": "OpenTelemetry Java",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "otel"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "otel",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:skills",
+      "label_ja": "Agent Skills specification",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "skills"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "skills",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "review:caffeine",
+      "label_ja": "Caffeine official implementation",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "caffeine"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "caffeine",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "候補資料・公式実装を参照。特定版のライセンス・採用実績・実性能を検証済みとは扱わない。"
+    },
+    {
+      "id": "review:resilience4j",
+      "label_ja": "Resilience4j official implementation",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "resilience4j"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "resilience4j",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "候補資料・公式実装を参照。特定版のライセンス・採用実績・実性能を検証済みとは扱わない。"
+    },
+    {
+      "id": "review:picocli",
+      "label_ja": "picocli official implementation",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "picocli"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "picocli",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "候補資料・公式実装を参照。特定版のライセンス・採用実績・実性能を検証済みとは扱わない。"
+    },
+    {
+      "id": "review:mapstruct",
+      "label_ja": "MapStruct reference guide",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "mapstruct"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "mapstruct",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "候補資料・公式実装を参照。特定版のライセンス・採用実績・実性能を検証済みとは扱わない。"
+    },
+    {
+      "id": "review:jooq",
+      "label_ja": "jOOQ user manual",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "jooq"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "jooq",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "候補資料・公式実装を参照。特定版のライセンス・採用実績・実性能を検証済みとは扱わない。"
+    },
+    {
+      "id": "review:quarkus",
+      "label_ja": "Quarkus quickstarts",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "quarkus"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "quarkus",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "候補資料・公式実装を参照。特定版のライセンス・採用実績・実性能を検証済みとは扱わない。"
+    },
+    {
+      "id": "review:spring-batch",
+      "label_ja": "Spring Batch reference",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "spring-batch"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "spring-batch",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "候補資料・公式実装を参照。特定版のライセンス・採用実績・実性能を検証済みとは扱わない。"
+    },
+    {
+      "id": "review:openrewrite",
+      "label_ja": "OpenRewrite official implementation",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "openrewrite"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "openrewrite",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "候補資料・公式実装を参照。特定版のライセンス・採用実績・実性能を検証済みとは扱わない。"
+    },
+    {
+      "id": "review:oracle-survey",
+      "label_ja": "Barr et al., The Oracle Problem in Software Testing: A Survey",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "oracle-survey"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "oracle-survey",
+      "year": 2015,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "Review/survey; does not demonstrate a particular product's correctness."
+    },
+    {
+      "id": "review:jdk23-ap",
+      "label_ja": "Oracle JDK 23 Release Notes: annotation processing",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "jdk23-ap"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "jdk23-ap",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "Check actual build plugins and compiler options; behavior is JDK/version-dependent."
+    },
+    {
+      "id": "review:jdk24-migration",
+      "label_ja": "Oracle JDK 24 Migration Guide",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "jdk24-migration"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "jdk24-migration",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "JDK 24 is not the minimum supported version; native/FFM pinning can remain."
+    },
+    {
+      "id": "review:jdk24-security",
+      "label_ja": "Oracle Security Manager Is Permanently Disabled",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "jdk24-security"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "jdk24-security",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "Earlier JDK maintenance cases need separate evaluation."
+    },
+    {
+      "id": "review:jdk26-final",
+      "label_ja": "Oracle JDK 26 Preparing for Final Field Mutation Restrictions",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "jdk26-final"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "jdk26-final",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "Exact behavior must be retested for the target JDK and dependent libraries."
+    },
+    {
+      "id": "review:owasp-bola",
+      "label_ja": "OWASP API Security Top 10 2023 API1 BOLA",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "owasp-bola"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "owasp-bola",
+      "year": 2023,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "General security guidance; applicability depends on actual access model."
+    },
+    {
+      "id": "review:maven-independent",
+      "label_ja": "Apache Maven Configuring for Reproducible Builds",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "maven-independent"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "maven-independent",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "旧版の根拠台帳から継承し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "inherited_provisional",
+      "source_limitations": "Illustrates Maven; same principle applies to other build systems."
+    },
+    {
+      "id": "review:spring-proxy",
+      "label_ja": "Spring Framework AOP proxying",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-proxy"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "spring-proxy",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:spring-rollback",
+      "label_ja": "Spring Framework declarative transaction rollback",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-rollback"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "spring-rollback",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:spring-boot-config",
+      "label_ja": "Spring Boot Externalized Configuration",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-boot-config"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "spring-boot-config",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:spring-data-page",
+      "label_ja": "Spring Data Repository Query Methods",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-data-page"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "spring-data-page",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:spring-data-lock",
+      "label_ja": "Spring Data JPA Locking",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-data-lock"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "spring-data-lock",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:spring-security-method",
+      "label_ja": "Spring Security Method Security",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-security-method"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "spring-security-method",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:spring-kafka-eos",
+      "label_ja": "Spring for Apache Kafka Exactly Once Semantics",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-kafka-eos"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "spring-kafka-eos",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:apache-kafka-design",
+      "label_ja": "Apache Kafka Design: Message Delivery Semantics",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "apache-kafka-design"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "apache-kafka-design",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:jakarta-persistence32",
+      "label_ja": "Jakarta Persistence 3.2 Specification",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "jakarta-persistence32"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "jakarta-persistence32",
+      "year": null,
+      "scores": {
+        "authority": 5,
+        "verifiability": 5,
+        "impact": 4,
+        "consistency": 4,
+        "transparency": 5,
+        "novelty": 2
+      },
+      "weighted_score": 4.35,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "実際のJPA実装およびDB分離レベルは別に検証する。"
+    },
+    {
+      "id": "review:quarkus-test",
+      "label_ja": "Quarkus Testing Your Application",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "quarkus-test"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "quarkus-test",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:quarkus-native",
+      "label_ja": "Quarkus Tips for Native Applications",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "quarkus-native"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "quarkus-native",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:micronaut-di",
+      "label_ja": "Micronaut Framework documentation",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "micronaut-di"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "micronaut-di",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "概要資料。実装時は対応するMicronaut API/guideと対象版に照合する。"
+    },
+    {
+      "id": "review:hibernate-fetch",
+      "label_ja": "Hibernate ORM User Guide",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "hibernate-fetch"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "hibernate-fetch",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:mysql-innodb",
+      "label_ja": "MySQL 8.4 InnoDB transaction isolation",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "mysql-innodb"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "mysql-innodb",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "他のMySQL系/異なる設定・版・ストレージエンジンへの一般化禁止。"
+    },
+    {
+      "id": "review:rabbitmq-confirm",
+      "label_ja": "RabbitMQ Consumer Acknowledgements and Publisher Confirms",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "rabbitmq-confirm"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "rabbitmq-confirm",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:rabbitmq-reliability",
+      "label_ja": "RabbitMQ Reliability Guide",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "rabbitmq-reliability"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "rabbitmq-reliability",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:opa-integration",
+      "label_ja": "Open Policy Agent Integrating OPA",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "opa-integration"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "opa-integration",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:caffeine-eviction",
+      "label_ja": "Caffeine Eviction",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "caffeine-eviction"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "caffeine-eviction",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:caffeine-refresh",
+      "label_ja": "Caffeine Refresh",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "caffeine-refresh"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "caffeine-refresh",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:resilience4j-guide",
+      "label_ja": "Resilience4j Getting Started",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "resilience4j-guide"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "resilience4j-guide",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "Resilience4j 2のJava17要件は資料確認済み。採用時に候補版との互換性照合が必要。"
+    },
+    {
+      "id": "review:testcontainers-waits",
+      "label_ja": "Testcontainers Startup and Wait Strategies",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "testcontainers-waits"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "testcontainers-waits",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:testcontainers-runtime",
+      "label_ja": "Testcontainers Container Runtime Requirements",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "testcontainers-runtime"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "testcontainers-runtime",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:openrewrite-recipe",
+      "label_ja": "OpenRewrite Recipe Testing",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "openrewrite-recipe"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "openrewrite-recipe",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:otel-instrument",
+      "label_ja": "OpenTelemetry Java Instrumentation",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "otel-instrument"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "otel-instrument",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:picocli-guide",
+      "label_ja": "Picocli Quick Guide",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "picocli-guide"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "picocli-guide",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:spring-batch-restart",
+      "label_ja": "Spring Batch Step Restart",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-batch-restart"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "spring-batch-restart",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:spring-batch-recover",
+      "label_ja": "Spring Batch Advanced Job Metadata",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-batch-recover"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "spring-batch-recover",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:archunit-guide",
+      "label_ja": "ArchUnit User Guide",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "archunit-guide"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "archunit-guide",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:maven-deps-detail",
+      "label_ja": "Maven Introduction to Dependency Mechanism",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "maven-deps-detail"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "maven-deps-detail",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:gradle-config-detail",
+      "label_ja": "Gradle Configuration Cache",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "gradle-config-detail"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "gradle-config-detail",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10に公開一次資料を調査し、仕様や実装契約の参考根拠として採用する。独立した効果測定や採用成果の保証ではない。",
+      "reconsider_if": "対象バージョン・機能・法的許諾・仕様変更・主要反証・ソース移転を確認した場合。独立実証研究により評価を更新する。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "review:jdk17-string-charset",
+      "label_ja": "Java SE 17 String encoding and decoding",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "jdk17-string-charset"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "jdk17-string-charset",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10にP1で観測した変換挙動を一次仕様と照合した。6軸得点は既存台帳と同じ暫定評価であり、独立した効果測定ではない。",
+      "reconsider_if": "対象JDK版、採用プロトコル、文字データ契約または一次仕様が変わった場合。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "一次仕様/公式API契約。対象JDK版・製品の実測・業務上の厳格性要件は別途検証する。"
+    },
+    {
+      "id": "review:jdk17-charset-decoder",
+      "label_ja": "Java SE 17 CharsetDecoder",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "jdk17-charset-decoder"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "jdk17-charset-decoder",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10にP1で観測した変換挙動を一次仕様と照合した。6軸得点は既存台帳と同じ暫定評価であり、独立した効果測定ではない。",
+      "reconsider_if": "対象JDK版、採用プロトコル、文字データ契約または一次仕様が変わった場合。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "一次仕様/公式API契約。対象JDK版・製品の実測・業務上の厳格性要件は別途検証する。"
+    },
+    {
+      "id": "review:jdk17-charset-encoder",
+      "label_ja": "Java SE 17 CharsetEncoder",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "jdk17-charset-encoder"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "jdk17-charset-encoder",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10にP1で観測した変換挙動を一次仕様と照合した。6軸得点は既存台帳と同じ暫定評価であり、独立した効果測定ではない。",
+      "reconsider_if": "対象JDK版、採用プロトコル、文字データ契約または一次仕様が変わった場合。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "一次仕様/公式API契約。対象JDK版・製品の実測・業務上の厳格性要件は別途検証する。"
+    },
+    {
+      "id": "review:jdk17-base64-decoder",
+      "label_ja": "Java SE 17 Base64.Decoder",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "jdk17-base64-decoder"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "jdk17-base64-decoder",
+      "year": null,
+      "scores": {
+        "authority": 4,
+        "verifiability": 4,
+        "impact": 3,
+        "consistency": 3,
+        "transparency": 4,
+        "novelty": 2
+      },
+      "weighted_score": 3.45,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10にP1で観測した変換挙動を一次仕様と照合した。6軸得点は既存台帳と同じ暫定評価であり、独立した効果測定ではない。",
+      "reconsider_if": "対象JDK版、採用プロトコル、文字データ契約または一次仕様が変わった場合。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "一次仕様/公式API契約。対象JDK版・製品の実測・業務上の厳格性要件は別途検証する。"
+    },
+    {
+      "id": "review:rfc4648",
+      "label_ja": "RFC 4648 The Base16, Base32, and Base64 Data Encodings",
+      "definition_ja": "実装規則の根拠資料として評価する。技術自体の採用や性能優位を保証しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "rfc4648"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "source_id": "rfc4648",
+      "year": 2006,
+      "scores": {
+        "authority": 5,
+        "verifiability": 5,
+        "impact": 4,
+        "consistency": 4,
+        "transparency": 5,
+        "novelty": 2
+      },
+      "weighted_score": 4.35,
+      "decision": "adopt",
+      "decision_reason": "2026-12-10にP1で観測した変換挙動を一次仕様と照合した。6軸得点は既存台帳と同じ暫定評価であり、独立した効果測定ではない。",
+      "reconsider_if": "対象JDK版、採用プロトコル、文字データ契約または一次仕様が変わった場合。",
+      "assessment_level": "first_party_document_review",
+      "source_limitations": "一次仕様/公式API契約。対象JDK版・製品の実測・業務上の厳格性要件は別途検証する。"
+    }
+  ]
+}

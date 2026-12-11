@@ -1,0 +1,94 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-adapter-quarkus",
+  "label_ja": "技術固有知識：quarkus",
+  "definition_ja": "quarkusを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+  "layer": "adapter",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "quarkus-test",
+    "quarkus-native"
+  ],
+  "rules": [
+    {
+      "id": "VERIFY-40",
+      "domain": "VERIFY",
+      "label_ja": "Quarkusの最終成果物試験",
+      "definition_ja": "QuarkusTestの起動試験だけでなく必要に応じてQuarkusIntegrationTestでJAR/Native/Container成果物を評価する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "quarkus-test"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "quarkus"
+          },
+          {
+            "op": "fact",
+            "name": "integration"
+          }
+        ]
+      },
+      "expected_outcome": "QuarkusTestの起動試験だけでなく必要に応じてQuarkusIntegrationTestでJAR/Native/Container成果物を評価する。",
+      "evidence_required": [
+        "ビルド成果物を起動した外部インターフェース試験。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "ビルド成果物を起動した外部インターフェース試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "RUNTIME-40",
+      "domain": "RUNTIME",
+      "label_ja": "Quarkus Native到達可能性",
+      "definition_ja": "Native Image時のリフレクション/シリアライズで必要な到達可能性が生成物に含まれることを確認する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "quarkus-native"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "quarkus"
+          },
+          {
+            "op": "fact",
+            "name": "native"
+          }
+        ]
+      },
+      "expected_outcome": "Native Image時のリフレクション/シリアライズで必要な到達可能性が生成物に含まれることを確認する。",
+      "evidence_required": [
+        "JVMとNativeの両実行モードで実入力の契約試験。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "JVMとNativeの両実行モードで実入力の契約試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

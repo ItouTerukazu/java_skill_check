@@ -1,0 +1,84 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-adapter-graalvm-native-image",
+  "label_ja": "GraalVM Native Image実装アダプター",
+  "definition_ja": "GraalVM Native Imageの到達可能性・動的機能に関する実装・検証を適用時だけ参照する。",
+  "layer": "adapter",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "native"
+  ],
+  "rules": [
+    {
+      "id": "RUNTIME-01",
+      "domain": "RUNTIME",
+      "label_ja": "AOTの動的機能",
+      "definition_ja": "Reflection、資源、JNI等の到達可能性を採用runtimeで確認する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "native"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "native"
+      },
+      "expected_outcome": "Reflection、資源、JNI等の到達可能性を採用runtimeで確認する。",
+      "evidence_required": [
+        "native実物の起動・契約試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "native実物の起動・契約試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "RUNTIME-50",
+      "domain": "RUNTIME",
+      "label_ja": "GraalVM NativeのReachability",
+      "definition_ja": "GraalVM Native Imageで動的リフレクション、資源、JNIの到達可能性が必要な経路を本番成果物で評価する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "native"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "graalvm-native-image"
+          },
+          {
+            "op": "fact",
+            "name": "native"
+          }
+        ]
+      },
+      "expected_outcome": "GraalVM Native Imageで動的リフレクション、資源、JNIの到達可能性が必要な経路を本番成果物で評価する。",
+      "evidence_required": [
+        "native成果物を起動し実JSON/動的ロードの動作確認。"
+      ],
+      "on_fail": "対象版と条件を確認し、必要な修正・試験を実施する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "native成果物を起動し実JSON/動的ロードの動作確認。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

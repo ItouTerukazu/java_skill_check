@@ -1,0 +1,168 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-cap-interface",
+  "label_ja": "機能能力：cap-interface",
+  "definition_ja": "cap-interface領域に適用する条件付きルールとその検証方法を定義する。",
+  "layer": "capability",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "http",
+    "oas",
+    "problem",
+    "review"
+  ],
+  "rules": [
+    {
+      "id": "API-01",
+      "domain": "API",
+      "label_ja": "HTTP意味論",
+      "definition_ja": "採用したHTTP操作の安全性、冪等性、ステータスの意味をプロトコルに従わせる。",
+      "maturity": "established",
+      "evidence_refs": [
+        "http"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "must",
+      "normative_scope": "selected_protocol",
+      "applicability": {
+        "op": "fact",
+        "name": "http_api"
+      },
+      "expected_outcome": "採用したHTTP操作の安全性、冪等性、ステータスの意味をプロトコルに従わせる。",
+      "evidence_required": [
+        "実HTTPで反復・失敗・状態変化を照合。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "実HTTPで反復・失敗・状態変化を照合。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "API-02",
+      "domain": "API",
+      "label_ja": "仕様と実装",
+      "definition_ja": "公開APIの仕様・例・スキーマ・実際の応答を一致させる。",
+      "maturity": "established",
+      "evidence_refs": [
+        "oas"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "http_api"
+      },
+      "expected_outcome": "公開APIの仕様・例・スキーマ・実際の応答を一致させる。",
+      "evidence_required": [
+        "契約試験、仕様変更差分。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "契約試験、仕様変更差分。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "API-03",
+      "domain": "API",
+      "label_ja": "エラー形式",
+      "definition_ja": "選択したエラー契約を統一する。RFC 9457と独自形式を混同しない。",
+      "maturity": "established",
+      "evidence_refs": [
+        "problem"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "http_api"
+      },
+      "expected_outcome": "選択したエラー契約を統一する。RFC 9457と独自形式を混同しない。",
+      "evidence_required": [
+        "メディア型とエラー応答の照合。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "メディア型とエラー応答の照合。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "API-04",
+      "domain": "API",
+      "label_ja": "HTTPキャッシュ",
+      "definition_ja": "認可、条件付き取得、鮮度とVary等の適用条件を検討する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "http"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "http_api"
+      },
+      "expected_outcome": "認可、条件付き取得、鮮度とVary等の適用条件を検討する。",
+      "evidence_required": [
+        "更新前後・主体別・条件付き応答。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "更新前後・主体別・条件付き応答。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "API-05",
+      "domain": "API",
+      "label_ja": "通知契約",
+      "definition_ja": "業務状態、通知、配信試行を分離し、採用した外部標準の版を確認する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "webhook"
+      },
+      "expected_outcome": "業務状態、通知、配信試行を分離し、採用した外部標準の版を確認する。",
+      "evidence_required": [
+        "重複・再試行・通知不能の契約試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "重複・再試行・通知不能の契約試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

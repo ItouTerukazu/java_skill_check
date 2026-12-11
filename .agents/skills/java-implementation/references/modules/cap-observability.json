@@ -1,0 +1,106 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-cap-observability",
+  "label_ja": "機能能力：cap-observability",
+  "definition_ja": "cap-observability領域に適用する条件付きルールとその検証方法を定義する。",
+  "layer": "capability",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "otel",
+    "secure"
+  ],
+  "rules": [
+    {
+      "id": "OBS-01",
+      "domain": "OBS",
+      "label_ja": "可観測性",
+      "definition_ja": "追跡・メトリクス・ログを運用上必要な障害と結び付ける。",
+      "maturity": "established",
+      "evidence_refs": [
+        "otel"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "service"
+      },
+      "expected_outcome": "追跡・メトリクス・ログを運用上必要な障害と結び付ける。",
+      "evidence_required": [
+        "障害時の識別と欠測の区別。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "障害時の識別と欠測の区別。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "OBS-02",
+      "domain": "OBS",
+      "label_ja": "ログ情報",
+      "definition_ja": "機密情報とログの保持・アクセスを管理する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "secure"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "service"
+      },
+      "expected_outcome": "機密情報とログの保持・アクセスを管理する。",
+      "evidence_required": [
+        "ログ・エラー応答の確認。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "ログ・エラー応答の確認。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "OBS-03",
+      "domain": "OBS",
+      "label_ja": "相関と容量",
+      "definition_ja": "処理間の相関、滞留、欠測、失敗の観測と必要な容量を定義する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "otel"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "service"
+      },
+      "expected_outcome": "処理間の相関、滞留、欠測、失敗の観測と必要な容量を定義する。",
+      "evidence_required": [
+        "代表障害と監視の対応。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "代表障害と監視の対応。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

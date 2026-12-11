@@ -1,0 +1,139 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-cap-generation",
+  "label_ja": "機能能力：cap-generation",
+  "definition_ja": "cap-generation領域に適用する条件付きルールとその検証方法を定義する。",
+  "layer": "capability",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "generator",
+    "oas",
+    "review",
+    "mapstruct"
+  ],
+  "rules": [
+    {
+      "id": "GEN-01",
+      "domain": "GEN",
+      "label_ja": "生成物の所有",
+      "definition_ja": "生成元と手書き拡張点を区別し、業務実装を上書きしない。",
+      "maturity": "established",
+      "evidence_refs": [
+        "generator"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "generated"
+      },
+      "expected_outcome": "生成元と手書き拡張点を区別し、業務実装を上書きしない。",
+      "evidence_required": [
+        "別出力先で再生成し手書き差分を照合。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "別出力先で再生成し手書き差分を照合。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "GEN-02",
+      "domain": "GEN",
+      "label_ja": "生成の再現性",
+      "definition_ja": "生成器、入力、テンプレート、設定、依存を固定する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "generator"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "generated"
+      },
+      "expected_outcome": "生成器、入力、テンプレート、設定、依存を固定する。",
+      "evidence_required": [
+        "同一入力の2回生成と差分理由。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "同一入力の2回生成と差分理由。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "GEN-03",
+      "domain": "GEN",
+      "label_ja": "仕様への追跡",
+      "definition_ja": "生成物のAPIと採用仕様の整合性を確かめる。",
+      "maturity": "established",
+      "evidence_refs": [
+        "oas"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "generated"
+      },
+      "expected_outcome": "生成物のAPIと採用仕様の整合性を確かめる。",
+      "evidence_required": [
+        "生成コードのコンパイルと契約試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "生成コードのコンパイルと契約試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "GEN-04",
+      "domain": "GEN",
+      "label_ja": "生成の費用対効果",
+      "definition_ja": "共通ランタイム、テンプレート、個別実装を比較し、業務判断を推測で生成しない。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review",
+        "mapstruct"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "generated"
+      },
+      "expected_outcome": "共通ランタイム、テンプレート、個別実装を比較し、業務判断を推測で生成しない。",
+      "evidence_required": [
+        "別の業務モデルで再利用性と保守費用を確認。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "別の業務モデルで再利用性と保守費用を確認。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

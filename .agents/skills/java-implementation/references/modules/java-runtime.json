@@ -1,0 +1,382 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-java-runtime",
+  "label_ja": "Java共通：java-runtime",
+  "definition_ja": "java-runtime領域に適用する条件付きルールとその検証方法を定義する。",
+  "layer": "java",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "jls17",
+    "jdk-conc",
+    "secure",
+    "jmh",
+    "review",
+    "gradle-toolchain",
+    "gradle-offline",
+    "maven-independent"
+  ],
+  "rules": [
+    {
+      "id": "CONC-01",
+      "domain": "CONC",
+      "label_ja": "メモリ可視性",
+      "definition_ja": "共有状態のhappens-before、競合、所有を設計する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jls17"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "concurrency"
+      },
+      "expected_outcome": "共有状態のhappens-before、競合、所有を設計する。",
+      "evidence_required": [
+        "同期関係と並行試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "同期関係と並行試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "CONC-02",
+      "domain": "CONC",
+      "label_ja": "有限の並行性",
+      "definition_ja": "タスク数、外部接続、待ちキューの上限と過負荷時の挙動を定義する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jdk-conc"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "concurrency"
+      },
+      "expected_outcome": "タスク数、外部接続、待ちキューの上限と過負荷時の挙動を定義する。",
+      "evidence_required": [
+        "飽和時の資源・待ち時間。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "飽和時の資源・待ち時間。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "MEM-01",
+      "domain": "MEM",
+      "label_ja": "資源予算",
+      "definition_ja": "Heapだけでなくネイティブ、スレッド、子プロセスを含める。",
+      "maturity": "established",
+      "evidence_refs": [
+        "secure"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "performance"
+      },
+      "expected_outcome": "Heapだけでなくネイティブ、スレッド、子プロセスを含める。",
+      "evidence_required": [
+        "実効RAM上限とピーク計測。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "実効RAM上限とピーク計測。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "MEM-02",
+      "domain": "MEM",
+      "label_ja": "割当コスト",
+      "definition_ja": "ボトルネックに応じBoxing・一時オブジェクト・バッファを評価する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jmh"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "performance"
+      },
+      "expected_outcome": "ボトルネックに応じBoxing・一時オブジェクト・バッファを評価する。",
+      "evidence_required": [
+        "割当量、GC、同値性。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "割当量、GC、同値性。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "MEM-03",
+      "domain": "MEM",
+      "label_ja": "保持期間",
+      "definition_ja": "キャッシュ、キュー、参照の寿命を確認し無制限保持を避ける。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "performance"
+      },
+      "expected_outcome": "キャッシュ、キュー、参照の寿命を確認し無制限保持を避ける。",
+      "evidence_required": [
+        "長時間運転のメモリ推移。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "長時間運転のメモリ推移。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "PERF-01",
+      "domain": "PERF",
+      "label_ja": "JVMベンチマーク",
+      "definition_ja": "ウォームアップ、fork、入力分布、最適化による計測歪みを考慮する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jmh"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "performance"
+      },
+      "expected_outcome": "ウォームアップ、fork、入力分布、最適化による計測歪みを考慮する。",
+      "evidence_required": [
+        "反復計測と環境・ばらつき。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "反復計測と環境・ばらつき。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "PERF-02",
+      "domain": "PERF",
+      "label_ja": "製品性能",
+      "definition_ja": "マイクロベンチと実サービスの遅延、処理量、資源を区別する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jmh"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "performance"
+      },
+      "expected_outcome": "マイクロベンチと実サービスの遅延、処理量、資源を区別する。",
+      "evidence_required": [
+        "通常入口の比較と回帰。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "通常入口の比較と回帰。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "PERF-03",
+      "domain": "PERF",
+      "label_ja": "採用判断",
+      "definition_ja": "測定結果が相反する場合は目的関数と制約を明示する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "performance"
+      },
+      "expected_outcome": "測定結果が相反する場合は目的関数と制約を明示する。",
+      "evidence_required": [
+        "改善・悪化指標と採否。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "改善・悪化指標と採否。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "BUILD-01",
+      "domain": "BUILD",
+      "label_ja": "既存ビルド入口",
+      "definition_ja": "既存wrapper、JDK、CI、配布物、必須試験を確認し、不要なビルド移行をしない。",
+      "maturity": "established",
+      "evidence_refs": [
+        "gradle-toolchain"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "const",
+        "value": true
+      },
+      "expected_outcome": "既存wrapper、JDK、CI、配布物、必須試験を確認し、不要なビルド移行をしない。",
+      "evidence_required": [
+        "実行入口と実際のバージョン。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "実行入口と実際のバージョン。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "BUILD-05",
+      "domain": "BUILD",
+      "label_ja": "オフライン実行",
+      "definition_ja": "JDK、wrapper、依存、生成器、native資材を揃え、実通信制限で検証する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "gradle-offline"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "offline"
+      },
+      "expected_outcome": "JDK、wrapper、依存、生成器、native資材を揃え、実通信制限で検証する。",
+      "evidence_required": [
+        "新規checkout・必要な全試験・通信条件。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "新規checkout・必要な全試験・通信条件。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "RUNTIME-03",
+      "domain": "RUNTIME",
+      "label_ja": "実行互換性",
+      "definition_ja": "ビルドJDK、対象バイトコード、実行JDK、OSを区別する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "gradle-toolchain"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "runtime_change"
+      },
+      "expected_outcome": "ビルドJDK、対象バイトコード、実行JDK、OSを区別する。",
+      "evidence_required": [
+        "対応環境別の配布物実行。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "対応環境別の配布物実行。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "BUILD-07",
+      "domain": "BUILD",
+      "label_ja": "独立環境の再現可能ビルド",
+      "definition_ja": "同一環境での繰返し一致と、独立環境による再現性を区別する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "maven-independent"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "reproducibility_required"
+      },
+      "expected_outcome": "同一環境での繰返し一致と、独立環境による再現性を区別する。",
+      "evidence_required": [
+        "別作業環境・同一入力から成果物を生成しバイト比較、差異と環境を記録。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "別作業環境・同一入力から成果物を生成しバイト比較、差異と環境を記録。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

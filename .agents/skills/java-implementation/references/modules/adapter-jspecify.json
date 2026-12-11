@@ -1,0 +1,93 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-adapter-jspecify",
+  "label_ja": "技術固有知識：jspecify",
+  "definition_ja": "jspecifyを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+  "layer": "adapter",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "nullness"
+  ],
+  "rules": [
+    {
+      "id": "NULL-40",
+      "domain": "NULL",
+      "label_ja": "JSpecifyのNullMarked境界",
+      "definition_ja": "JSpecifyの@NullMarkedと@Nullableの契約を使う際は未注釈コードとの互換性と段階導入を検証する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "nullness"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "jspecify"
+          },
+          {
+            "op": "fact",
+            "name": "types"
+          }
+        ]
+      },
+      "expected_outcome": "JSpecifyの@NullMarkedと@Nullableの契約を使う際は未注釈コードとの互換性と段階導入を検証する。",
+      "evidence_required": [
+        "型検査器でNull導線と未注釈境界を検査。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "型検査器でNull導線と未注釈境界を検査。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "NULL-41",
+      "domain": "NULL",
+      "label_ja": "JSpecifyとビルド検査",
+      "definition_ja": "JSpecify注釈自体と静的検査器によるチェックの実行は別責務として証跡を保持する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "nullness"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "jspecify"
+          },
+          {
+            "op": "fact",
+            "name": "types"
+          }
+        ]
+      },
+      "expected_outcome": "JSpecify注釈自体と静的検査器によるチェックの実行は別責務として証跡を保持する。",
+      "evidence_required": [
+        "対応するNullness checker実行と検出結果。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "対応するNullness checker実行と検出結果。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

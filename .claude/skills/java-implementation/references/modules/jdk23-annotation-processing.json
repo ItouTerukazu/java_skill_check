@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-jdk23-annotation-processing",
+  "label_ja": "JDKバージョン別：jdk23-annotation-processing",
+  "definition_ja": "jdk23-annotation-processing領域に適用する条件付きルールとその検証方法を定義する。",
+  "layer": "jdk",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "jdk23-ap"
+  ],
+  "rules": [
+    {
+      "id": "BUILD-06",
+      "domain": "BUILD",
+      "label_ja": "Annotation Processorの明示",
+      "definition_ja": "JDK 23以降の既定動作を考慮し、必要なAnnotation Processorを明示的に構成して再生成可能性を保つ。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jdk23-ap"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "annotation_processing"
+      },
+      "expected_outcome": "JDK 23以降の既定動作を考慮し、必要なAnnotation Processorを明示的に構成して再生成可能性を保つ。",
+      "evidence_required": [
+        "clean buildで生成型・生成ソースを確認し、対応する対象JDKで検査。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "clean buildで生成型・生成ソースを確認し、対応する対象JDKで検査。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

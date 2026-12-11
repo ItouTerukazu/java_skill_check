@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "objective": "架空の機能で現行維持と新規ライブラリを比較する合成例",
+  "baseline_id": "existing",
+  "criteria": [
+    {
+      "id": "fit",
+      "definition": "必要機能への適合度、0=不適合、5=高い適合",
+      "weight": 70
+    },
+    {
+      "id": "cost",
+      "definition": "総費用の有利さ、0=不利、5=有利",
+      "weight": 30
+    }
+  ],
+  "candidates": [
+    {
+      "id": "existing",
+      "kind": "retain",
+      "version": "example-revision",
+      "description": "架空の比較候補（実製品の評価ではない）",
+      "gates": {
+        "requirements": {
+          "status": "pass",
+          "reason": "合成試験での仮定",
+          "evidence": [
+            "synthetic fixture only"
+          ]
+        },
+        "license": {
+          "status": "pass",
+          "reason": "合成試験での仮定",
+          "evidence": [
+            "synthetic fixture only"
+          ]
+        },
+        "security": {
+          "status": "pass",
+          "reason": "合成試験での仮定",
+          "evidence": [
+            "synthetic fixture only"
+          ]
+        },
+        "compatibility": {
+          "status": "pass",
+          "reason": "合成試験での仮定",
+          "evidence": [
+            "synthetic fixture only"
+          ]
+        },
+        "operability": {
+          "status": "pass",
+          "reason": "合成試験での仮定",
+          "evidence": [
+            "synthetic fixture only"
+          ]
+        },
+        "maturity": {
+          "status": "pass",
+          "reason": "合成試験での仮定",
+          "evidence": [
+            "synthetic fixture only"
+          ]
+        }
+      },
+      "scores": {
+        "fit": {
+          "value": 3,
+          "basis": "documented",
+          "reason": "合成例の評価値",
+          "evidence": [
+            "synthetic fixture only"
+          ]
+        },
+        "cost": {
+          "value": 3,
+          "basis": "estimated",
+          "reason": "合成例の評価値",
+          "evidence": [
+            "synthetic fixture only"
+          ]
+        }
+      }
+    },
+    {
+      "id": "new-library",
+      "kind": "adopt",
+      "version": null,
+      "description": "架空の比較候補（実製品の評価ではない）",
+      "gates": {
+        "requirements": {
+          "status": "unknown",
+          "reason": "未確認（合成例）",
+          "evidence": []
+        },
+        "license": {
+          "status": "unknown",
+          "reason": "未確認（合成例）",
+          "evidence": []
+        },
+        "security": {
+          "status": "unknown",
+          "reason": "未確認（合成例）",
+          "evidence": []
+        },
+        "compatibility": {
+          "status": "unknown",
+          "reason": "未確認（合成例）",
+          "evidence": []
+        },
+        "operability": {
+          "status": "unknown",
+          "reason": "未確認（合成例）",
+          "evidence": []
+        },
+        "maturity": {
+          "status": "unknown",
+          "reason": "未確認（合成例）",
+          "evidence": []
+        }
+      },
+      "scores": {
+        "fit": {
+          "value": null,
+          "basis": "unknown",
+          "reason": "未確認",
+          "evidence": []
+        },
+        "cost": {
+          "value": null,
+          "basis": "unknown",
+          "reason": "未確認",
+          "evidence": []
+        }
+      }
+    }
+  ]
+}

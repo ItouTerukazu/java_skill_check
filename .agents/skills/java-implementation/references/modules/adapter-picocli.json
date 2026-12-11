@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-adapter-picocli",
+  "label_ja": "技術固有知識：picocli",
+  "definition_ja": "picocliを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+  "layer": "adapter",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "picocli-guide"
+  ],
+  "rules": [
+    {
+      "id": "API-40",
+      "domain": "API",
+      "label_ja": "Picocliの入力契約",
+      "definition_ja": "Picocliの引数型変換、必須オプション、エラーを利用者に示す方法をCLI契約に合わせる。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "picocli-guide"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "technology",
+        "id": "picocli"
+      },
+      "expected_outcome": "Picocliの引数型変換、必須オプション、エラーを利用者に示す方法をCLI契約に合わせる。",
+      "evidence_required": [
+        "不足・不正・境界引数でのCLI実行試験。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "不足・不正・境界引数でのCLI実行試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "ERROR-40",
+      "domain": "ERROR",
+      "label_ja": "Picocliの終了コード",
+      "definition_ja": "Picocliの解析失敗と処理失敗の終了コードを分離し、スクリプト利用者へ伝える。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "picocli-guide"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "technology",
+        "id": "picocli"
+      },
+      "expected_outcome": "Picocliの解析失敗と処理失敗の終了コードを分離し、スクリプト利用者へ伝える。",
+      "evidence_required": [
+        "不正オプション・例外時のstderrと終了コード。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "不正オプション・例外時のstderrと終了コード。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "id": "example-project-policy",
+  "label_ja": "適用する独自API契約の例",
+  "definition_ja": "この資料は例示用であり実際の組織規約を意味しない。",
+  "maturity": "provisional",
+  "status": "proposed",
+  "version": "1.0.0",
+  "source_locator": "project-contract.md#2.1 (illustrative)",
+  "evidence_refs": [
+    "policy:project-contract"
+  ],
+  "rules": [
+    {
+      "id": "POL-EXAMPLE-01",
+      "label_ja": "選択した応答契約の維持",
+      "definition_ja": "利用者が明示的に採用したAPI契約に合わせる。",
+      "maturity": "provisional",
+      "status": "active",
+      "version": "1.0.0",
+      "evidence_refs": [
+        "policy:project-contract"
+      ],
+      "normative_level": "must",
+      "applicability": {
+        "op": "fact",
+        "name": "http_api"
+      },
+      "expected_outcome": "実際のHTTP応答が選択契約に一致する。",
+      "evidence_required": [
+        "contract-test-result"
+      ],
+      "on_fail": "契約に合わせて修正するか管理者の例外承認を取得する。",
+      "verification_methods": [
+        {
+          "type": "contract_test",
+          "description_ja": "契約例と実際の応答を比較する。"
+        }
+      ],
+      "clause": "2.1"
+    }
+  ],
+  "sources": [
+    {
+      "id": "policy:project-contract",
+      "title": "Example Project API Contract",
+      "version": "1.0.0",
+      "locator": "project-contract.md#2.1 (illustrative)",
+      "type": "project_policy"
+    }
+  ]
+}

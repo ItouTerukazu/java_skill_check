@@ -1,0 +1,508 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-java-language",
+  "label_ja": "Java共通：java-language",
+  "definition_ja": "java-language領域に適用する条件付きルールとその検証方法を定義する。",
+  "layer": "java",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "jdk-lang",
+    "jdk-util",
+    "jls13",
+    "nullness",
+    "jdk-conc",
+    "close",
+    "secure",
+    "jdk17-string-charset",
+    "jdk17-charset-decoder",
+    "jdk17-charset-encoder",
+    "jdk17-base64-decoder",
+    "rfc4648"
+  ],
+  "rules": [
+    {
+      "id": "TYPE-01",
+      "domain": "TYPE",
+      "label_ja": "型と不変条件",
+      "definition_ja": "範囲・意味を型で表す価値を判断し、不要な変換を減らす。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jdk-lang"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "types"
+      },
+      "expected_outcome": "範囲・意味を型で表す価値を判断し、不要な変換を減らす。",
+      "evidence_required": [
+        "異常値と型境界の試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "異常値と型境界の試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "TYPE-02",
+      "domain": "TYPE",
+      "label_ja": "等価性",
+      "definition_ja": "equals/hashCode、可変キー、順序比較の契約を守る。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jdk-util"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "equality_ordering"
+      },
+      "expected_outcome": "equals/hashCode、可変キー、順序比較の契約を守る。",
+      "evidence_required": [
+        "等値・不等値・コレクション利用試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "等値・不等値・コレクション利用試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "TYPE-03",
+      "domain": "TYPE",
+      "label_ja": "JDK互換性",
+      "definition_ja": "対象Java版で利用できる構文・APIを選び、最小対応版を無断変更しない。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jls13"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "types"
+      },
+      "expected_outcome": "対象Java版で利用できる構文・APIを選び、最小対応版を無断変更しない。",
+      "evidence_required": [
+        "実toolchain・compile release・利用者試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "実toolchain・compile release・利用者試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "NULL-01",
+      "domain": "NULL",
+      "label_ja": "Null契約",
+      "definition_ja": "採用済みの注釈・検査を尊重し、未知のNull許容性を非Nullとみなさない。",
+      "maturity": "established",
+      "evidence_refs": [
+        "nullness"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "types"
+      },
+      "expected_outcome": "採用済みの注釈・検査を尊重し、未知のNull許容性を非Nullとみなさない。",
+      "evidence_required": [
+        "境界とアノテーション整合、必要なNull試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "境界とアノテーション整合、必要なNull試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "NULL-02",
+      "domain": "NULL",
+      "label_ja": "欠落と空値",
+      "definition_ja": "未指定、明示null、空値を契約に従い区別する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "nullness"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "or",
+        "args": [
+          {
+            "op": "fact",
+            "name": "external_input"
+          },
+          {
+            "op": "fact",
+            "name": "null_value_contract"
+          }
+        ]
+      },
+      "expected_outcome": "未指定、明示null、空値を契約に従い区別する。",
+      "evidence_required": [
+        "入力・更新・出力の各ケース。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "入力・更新・出力の各ケース。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "NULL-03",
+      "domain": "NULL",
+      "label_ja": "段階導入",
+      "definition_ja": "既存検査と新しいNull安全性ツールを比較し、必要な範囲に限定する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "nullness"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "types"
+      },
+      "expected_outcome": "既存検査と新しいNull安全性ツールを比較し、必要な範囲に限定する。",
+      "evidence_required": [
+        "既存利用者と診断差分。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "既存利用者と診断差分。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "COLLECTION-01",
+      "domain": "COLLECTION",
+      "label_ja": "データ構造の選択",
+      "definition_ja": "アクセス、順序、重複、変更量、必要容量に応じて選ぶ。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jdk-util"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "collections"
+      },
+      "expected_outcome": "アクセス、順序、重複、変更量、必要容量に応じて選ぶ。",
+      "evidence_required": [
+        "操作契約と代表負荷。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "操作契約と代表負荷。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "COLLECTION-02",
+      "domain": "COLLECTION",
+      "label_ja": "可変性と順序",
+      "definition_ja": "公開コレクションの可変性、Null、反復順を契約に合わせる。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jdk-util"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "collections"
+      },
+      "expected_outcome": "公開コレクションの可変性、Null、反復順を契約に合わせる。",
+      "evidence_required": [
+        "変更・空・順序のケース。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "変更・空・順序のケース。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "COLLECTION-03",
+      "domain": "COLLECTION",
+      "label_ja": "並行コレクション",
+      "definition_ja": "個々の操作の安全性と複合操作の原子性を区別する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jdk-conc"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "fact",
+            "name": "collections"
+          },
+          {
+            "op": "fact",
+            "name": "concurrency"
+          }
+        ]
+      },
+      "expected_outcome": "個々の操作の安全性と複合操作の原子性を区別する。",
+      "evidence_required": [
+        "並行更新と整合性試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "並行更新と整合性試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "IO-01",
+      "domain": "IO",
+      "label_ja": "資源寿命",
+      "definition_ja": "ストリーム、接続等の所有と確実な解放を定義する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "close"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "io"
+      },
+      "expected_outcome": "ストリーム、接続等の所有と確実な解放を定義する。",
+      "evidence_required": [
+        "正常・例外・中断後の解放。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "正常・例外・中断後の解放。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "IO-02",
+      "domain": "IO",
+      "label_ja": "サイズ制限",
+      "definition_ja": "入力、出力、一時領域、バッファを必要に応じ制限する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "secure"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "io"
+      },
+      "expected_outcome": "入力、出力、一時領域、バッファを必要に応じ制限する。",
+      "evidence_required": [
+        "境界サイズ・途中失敗試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "境界サイズ・途中失敗試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "IO-03",
+      "domain": "IO",
+      "label_ja": "文字とバイト",
+      "definition_ja": "I/Oとメモリ内の文字・バイト変換の双方で文字コード、改行が関係する場合の扱い、エラー時の契約を明示し、暗黙の環境差を避ける。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jdk-lang",
+        "jdk17-string-charset"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "or",
+        "args": [
+          {
+            "op": "fact",
+            "name": "io"
+          },
+          {
+            "op": "fact",
+            "name": "text_byte_conversion"
+          }
+        ]
+      },
+      "expected_outcome": "I/Oとメモリ内の文字・バイト変換の双方で文字コード、改行が関係する場合の扱い、エラー時の契約を明示し、暗黙の環境差を避ける。",
+      "evidence_required": [
+        "実データの往復、異常文字、OS差。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "実データの往復、異常文字、OS差。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "TYPE-04",
+      "domain": "TYPE",
+      "label_ja": "変換と型境界",
+      "definition_ja": "unchecked cast、型消去、境界での不正な値を検査し、型安全性を言語仕様と照合する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jdk-lang"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "type_safety_boundary"
+      },
+      "expected_outcome": "unchecked cast、型消去、境界での不正な値を検査し、型安全性を言語仕様と照合する。",
+      "evidence_required": [
+        "コンパイラ警告と異常値試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "コンパイラ警告と異常値試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "TYPE-05",
+      "domain": "TYPE",
+      "label_ja": "可変状態の所有と参照共有",
+      "definition_ja": "配列・多次元配列・可変オブジェクトを境界で渡す際、所有者、参照の共有、変更可能範囲を明示する。意図しない内部状態の変更を防ぎ、必要に応じて不変値、十分な深さのコピー、限定的なアクセス方式を比較する。意図した共有や既存契約、割当費用も考慮する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "secure"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "mutable_state_boundary"
+      },
+      "expected_outcome": "意図しない参照共有による状態破壊を防ぎ、意図的共有・コピーの費用・互換性を説明できる。",
+      "evidence_required": [
+        "入力/返却値への変更が他の所有者や別インスタンスへ波及しないかを実行試験で確認する。共有する設計ならその契約と同期条件を検証する。"
+      ],
+      "on_fail": "既存公開契約と影響範囲を確認し、必要な修正または根拠付き例外を選んで再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "入力/返却値への変更が他の所有者や別インスタンスへ波及しないかを実行試験で確認する。共有する設計ならその契約と同期条件を検証する。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "IO-04",
+      "domain": "IO",
+      "label_ja": "文字・バイト変換の異常値契約",
+      "definition_ja": "JavaのString(byte[], Charset)とgetBytes(Charset)は不正列やマップ不能な入力を置換し得る。CharsetDecoder/CharsetEncoderの報告・置換・無視の方針を用途に合わせ、Base64等の符号化構文と復号後の文字の妥当性を区別する。既存の公開挙動を無断変更しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "jdk17-string-charset",
+        "jdk17-charset-decoder",
+        "jdk17-charset-encoder",
+        "jdk17-base64-decoder",
+        "rfc4648"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "text_byte_conversion"
+      },
+      "expected_outcome": "正常変換と不正入力の結果が選択された契約に一致し、無意識の情報損失がない。",
+      "evidence_required": [
+        "正常な既知ベクトル、空値・null、異常byte列、マップ不能文字・不正サロゲート、必要な往復性を独立した期待値で検証する。"
+      ],
+      "on_fail": "既存公開契約と影響範囲を確認し、必要な修正または根拠付き例外を選んで再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "正常な既知ベクトル、空値・null、異常byte列、マップ不能文字・不正サロゲート、必要な往復性を独立した期待値で検証する。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

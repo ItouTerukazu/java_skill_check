@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-adapter-spring-kafka",
+  "label_ja": "技術固有知識：spring-kafka",
+  "definition_ja": "spring-kafkaを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+  "layer": "adapter",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "spring-kafka-eos",
+    "apache-kafka-design"
+  ],
+  "rules": [
+    {
+      "id": "EVENT-40",
+      "domain": "EVENT",
+      "label_ja": "Spring Kafka EOS保証境界",
+      "definition_ja": "Spring KafkaのExactly-once設定はKafka内read-process-writeの保証範囲で評価し、外部DBやHTTP副作用を自動的に包含しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-kafka-eos",
+        "apache-kafka-design"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "spring-kafka"
+          },
+          {
+            "op": "fact",
+            "name": "messaging"
+          }
+        ]
+      },
+      "expected_outcome": "Spring KafkaのExactly-once設定はKafka内read-process-writeの保証範囲で評価し、外部DBやHTTP副作用を自動的に包含しない。",
+      "evidence_required": [
+        "Kafkaトランザクション、offset、外部副作用を分けた障害注入。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "Kafkaトランザクション、offset、外部副作用を分けた障害注入。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "EVENT-41",
+      "domain": "EVENT",
+      "label_ja": "Listener復旧と再配送",
+      "definition_ja": "Spring Kafka listenerのrollback後のoffset再配置と再配送時の業務副作用を評価する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-kafka-eos"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "spring-kafka"
+          },
+          {
+            "op": "fact",
+            "name": "messaging"
+          }
+        ]
+      },
+      "expected_outcome": "Spring Kafka listenerのrollback後のoffset再配置と再配送時の業務副作用を評価する。",
+      "evidence_required": [
+        "例外注入・再起動・重複配信時の実データ照合。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "例外注入・再起動・重複配信時の実データ照合。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

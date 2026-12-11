@@ -1,0 +1,412 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-software-design",
+  "label_ja": "共通ソフトウェア：software-design",
+  "definition_ja": "software-design領域に適用する条件付きルールとその検証方法を定義する。",
+  "layer": "core",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "review",
+    "cqrs",
+    "quarkus",
+    "archunit",
+    "es",
+    "jls13",
+    "secure"
+  ],
+  "rules": [
+    {
+      "id": "ARCH-01",
+      "domain": "ARCH",
+      "label_ja": "最小複雑性",
+      "definition_ja": "既存設計と要求を比較し、必要な保証を満たす構成を選ぶ。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "const",
+        "value": true
+      },
+      "expected_outcome": "既存設計と要求を比較し、必要な保証を満たす構成を選ぶ。",
+      "evidence_required": [
+        "変更理由、代替案と運用負担を記録。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "変更理由、代替案と運用負担を記録。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "ARCH-02",
+      "domain": "ARCH",
+      "label_ja": "独立した設計軸",
+      "definition_ja": "配備、モジュール、状態管理、通信、契約を独立に判断する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "architecture_change"
+      },
+      "expected_outcome": "配備、モジュール、状態管理、通信、契約を独立に判断する。",
+      "evidence_required": [
+        "要件・設計軸・採否の対応表。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "要件・設計軸・採否の対応表。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "ARCH-03",
+      "domain": "ARCH",
+      "label_ja": "既存構造の改善",
+      "definition_ja": "既存方式の維持と変更を同じ基準で比較する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "architecture_change"
+      },
+      "expected_outcome": "既存方式の維持と変更を同じ基準で比較する。",
+      "evidence_required": [
+        "移行範囲・互換性・撤退条件。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "移行範囲・互換性・撤退条件。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "ARCH-04",
+      "domain": "ARCH",
+      "label_ja": "分散化の必要性",
+      "definition_ja": "独立配備や負荷分離等の具体的要求がなければ分散化を目的化しない。",
+      "maturity": "established",
+      "evidence_refs": [
+        "cqrs",
+        "quarkus"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "architecture_change"
+      },
+      "expected_outcome": "独立配備や負荷分離等の具体的要求がなければ分散化を目的化しない。",
+      "evidence_required": [
+        "同期・分散・モジュラーモノリスの比較。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "同期・分散・モジュラーモノリスの比較。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "MOD-01",
+      "domain": "MOD",
+      "label_ja": "依存境界",
+      "definition_ja": "公開面と内部実装を区別し、意図した依存方向を定義する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "archunit"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "modular"
+      },
+      "expected_outcome": "公開面と内部実装を区別し、意図した依存方向を定義する。",
+      "evidence_required": [
+        "実パッケージ・モジュールと許可依存を照合。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "実パッケージ・モジュールと許可依存を照合。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "MOD-02",
+      "domain": "MOD",
+      "label_ja": "循環依存",
+      "definition_ja": "採用設計上の不要な循環を検出し、許容する例外を限定する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "archunit"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "modular"
+      },
+      "expected_outcome": "採用設計上の不要な循環を検出し、許容する例外を限定する。",
+      "evidence_required": [
+        "実クラスを対象にした依存グラフ・違反例。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "実クラスを対象にした依存グラフ・違反例。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "DOMAIN-01",
+      "domain": "DOMAIN",
+      "label_ja": "業務不変条件",
+      "definition_ja": "業務判断の責務と成立条件を明示し、単純な処理には過剰なDDDを避ける。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "domain_logic"
+      },
+      "expected_outcome": "業務判断の責務と成立条件を明示し、単純な処理には過剰なDDDを避ける。",
+      "evidence_required": [
+        "正常・境界・業務拒否の独立期待値。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "正常・境界・業務拒否の独立期待値。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "DOMAIN-02",
+      "domain": "DOMAIN",
+      "label_ja": "整合性の単位",
+      "definition_ja": "複数状態を一体で変更する必要性を特定する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "es"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "domain_logic"
+      },
+      "expected_outcome": "複数状態を一体で変更する必要性を特定する。",
+      "evidence_required": [
+        "競合する操作と整合性試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "競合する操作と整合性試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "DOMAIN-03",
+      "domain": "DOMAIN",
+      "label_ja": "外部型の分離",
+      "definition_ja": "外部DTOや永続化形式を業務モデルと同一視しない。必要に応じマッピングする。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "domain_logic"
+      },
+      "expected_outcome": "外部DTOや永続化形式を業務モデルと同一視しない。必要に応じマッピングする。",
+      "evidence_required": [
+        "外部変更と業務ロジックの影響範囲。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "外部変更と業務ロジックの影響範囲。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "CONTRACT-01",
+      "domain": "CONTRACT",
+      "label_ja": "公開契約",
+      "definition_ja": "変更前後の公開挙動、入力・出力・失敗を把握する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "const",
+        "value": true
+      },
+      "expected_outcome": "変更前後の公開挙動、入力・出力・失敗を把握する。",
+      "evidence_required": [
+        "変更前の例と受入条件。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "変更前の例と受入条件。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "CONTRACT-02",
+      "domain": "CONTRACT",
+      "label_ja": "契約互換性",
+      "definition_ja": "ソース、バイナリ、振る舞い、データの互換性を区別する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jls13"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "public_api"
+      },
+      "expected_outcome": "ソース、バイナリ、振る舞い、データの互換性を区別する。",
+      "evidence_required": [
+        "旧クライアントまたは互換性検査。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "旧クライアントまたは互換性検査。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "CONTRACT-03",
+      "domain": "CONTRACT",
+      "label_ja": "境界検証",
+      "definition_ja": "外部入力の構造検査と業務不変条件を区別する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "secure"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "external_input"
+      },
+      "expected_outcome": "外部入力の構造検査と業務不変条件を区別する。",
+      "evidence_required": [
+        "正当入力・境界・拒否ケース。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "正当入力・境界・拒否ケース。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "ARCH-05",
+      "domain": "ARCH",
+      "label_ja": "品質特性の比較",
+      "definition_ja": "保守性、性能、障害隔離、移行コスト等を具体的な要求・測定条件と共に比較する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "architecture_change"
+      },
+      "expected_outcome": "保守性、性能、障害隔離、移行コスト等を具体的な要求・測定条件と共に比較する。",
+      "evidence_required": [
+        "品質シナリオ・候補・見送り理由・再検討条件を残す。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "品質シナリオ・候補・見送り理由・再検討条件を残す。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

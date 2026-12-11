@@ -1,22 +1,26 @@
 #!/usr/bin/env python3
 """比較評価の進行を補助するスクリプト。作業ディレクトリの準備、成果物の格納、盲検化、受入確認、集計を行う。
 
-モデルの起動（実装・審査・全体評価のセッション）は行わない。起動は AGENTS.md の手順に従い、
-各ホストのエージェントが行う。
+モデルの起動（実装・審査・全体評価）は行わない。起動は docs/runbook.md の手順に従い、
+進行役のエージェントがサブエージェントとして行う。*-prepare は、作業用のディレクトリを作り、
+起動するサブエージェントの名前と、サブエージェントへ渡す依頼文を出力する。
 
-    python scripts/skillcheck.py status
+    python scripts/skillcheck.py setup                     準備（前提の確認、エージェント定義の生成）
+    python scripts/skillcheck.py status                    進み具合の一覧
+    python scripts/skillcheck.py todo impl --host codex    そのホストの未実施の件の一覧（impl / review / overall）
     python scripts/skillcheck.py impl-prepare C01          実装用の作業ディレクトリを作る
     python scripts/skillcheck.py impl-store C01 [--log F]  実装の成果物を格納する
     python scripts/skillcheck.py blind                     盲検 ID を割り当てる（1 巡に 1 回）
     python scripts/skillcheck.py acceptance                未実施の実装すべてに受入確認を実行する
     python scripts/skillcheck.py review-prepare V1 <盲検ID>  審査用のディレクトリを作る
     python scripts/skillcheck.py review-store V1 <盲検ID> [--log F]
-    python scripts/skillcheck.py overall-prepare astra     全体評価用の資料一式を作る
+    python scripts/skillcheck.py overall-prepare astra     全体評価（判定）用の資料一式を作る
     python scripts/skillcheck.py overall-store astra [--log F]
     python scripts/skillcheck.py aggregate                 盲検を解除して集計する
+    python scripts/skillcheck.py report-prepare astra      全体評価（所見）用の資料を追加する
 
-共通の引数: --round N（省略時 1）。作業ディレクトリの場所は環境変数 SKILLCHECK_WORK
-（省略時はリポジトリの隣の java_skill_check_work）。
+共通の引数: --round N（コマンド名の前に置く。省略時 1）。作業用のディレクトリは、
+リポジトリ直下の .work（Git の管理対象外）に作る。環境変数 SKILLCHECK_WORK で変更できる。
 """
 import argparse
 import json
@@ -29,11 +33,13 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WORK = Path(os.environ.get("SKILLCHECK_WORK", ROOT.parent / "java_skill_check_work"))
+WORK = Path(os.environ.get("SKILLCHECK_WORK", ROOT / ".work"))
 CONF = json.loads((ROOT / "conditions" / "conditions.json").read_text(encoding="utf-8"))
 CONDS = {c["id"]: c for c in CONF["implementation_conditions"]}
 EVALS = {e["id"]: e for e in CONF["evaluator_conditions"]}
 JUDGES = {j["id"]: j for j in CONF["overall_evaluators"]}
+TEXTS = json.loads((ROOT / "scripts" / "agent-texts.json").read_text(encoding="utf-8"))
+SKILL_LINE = CONF["skill_instruction"]
 SKIP = shutil.ignore_patterns("build", ".gradle", ".git", "bin", "out", ".idea", ".vscode", ".claude", ".codex",
                               ".agents", "*.mv.db", "*.trace.db", "*.log", "node_modules")
 
@@ -85,13 +91,155 @@ def fresh(path, force):
     path.mkdir(parents=True, exist_ok=True)
 
 
+def announce(work, entry, label, task_file):
+    """起動するサブエージェントと、渡す依頼文を出力する。依頼文は一字一句そのまま渡す。"""
+    message = f"{label}は {work} です。このディレクトリの {task_file} を読み、記載された依頼を実施してください。"
+    if entry.get("skill") == "on":
+        message += "\n" + SKILL_LINE
+    print(f"ディレクトリ: {work}")
+    print(f"サブエージェント: {entry['agent']}")
+    print("依頼文（この行より下を、変更せずにそのまま渡す）:")
+    print(message)
+
+
+# --- 準備 -----------------------------------------------------------------------
+def agent_body(role, skill):
+    body = TEXTS["bodies"][role]
+    if skill == "on":
+        body += "- ただし、使用を指示されたスキルと、そのスキルが案内する資料は参照してかまいません。\n"
+    return body
+
+
+def all_agents():
+    for c in CONDS.values():
+        yield c, "impl", None
+    for e in EVALS.values():
+        yield e, "review", e["reasoning_effort"]
+    for j in JUDGES.values():
+        yield j, "judge", j["reasoning_effort"]
+
+
+def write_agents():
+    claude_dir, codex_dir = ROOT / ".claude" / "agents", ROOT / ".codex" / "agents"
+    claude_dir.mkdir(parents=True, exist_ok=True)
+    codex_dir.mkdir(parents=True, exist_ok=True)
+    skill_md = (ROOT / CONF["skill_locations"]["codex"] / "SKILL.md").resolve().as_posix()
+    missing = []
+    for entry, role, effort in all_agents():
+        body, desc = agent_body(role, entry["skill"]), TEXTS["descriptions"][role]
+        if entry["host"] == "claude-code":
+            tools = "Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch" + (", Skill" if entry["skill"] == "on" else "")
+            head = ["---", f"name: {entry['agent']}", f"description: {desc}", f"model: {entry['model_id']}"]
+            head += [f"effort: {effort}"] if effort else []
+            head += [f"tools: {tools}", "omitClaudeMd: true", "---"]
+            (claude_dir / f"{entry['agent']}.md").write_text("\n".join(head) + "\n\n" + body, encoding="utf-8")
+        else:
+            if not entry["model_id"]:
+                missing.append(f"{entry['id']}（{entry['model_label']}）")
+                continue
+            lines = [f'name = "{entry["agent"]}"', f'description = "{desc}"', f'model = "{entry["model_id"]}"']
+            lines += [f'model_reasoning_effort = "{effort}"'] if effort else []
+            lines += ['developer_instructions = """', body.rstrip("\n"), '"""']
+            if entry["skill"] != "on":
+                lines += ["", "[[skills.config]]", f"path = '{skill_md}'", "enabled = false"]
+            (codex_dir / f"{entry['agent']}.toml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return missing
+
+
+def java_info():
+    try:
+        out = subprocess.run(["java", "-XshowSettings:properties", "-version"], capture_output=True, text=True).stderr
+    except OSError:
+        return None, None
+    props = {}
+    for line in out.splitlines():
+        name, sep, value = line.strip().partition(" = ")
+        if sep:
+            props[name] = value
+    return props.get("java.specification.version"), props.get("java.home")
+
+
+def port_free(port):
+    import socket
+    with socket.socket() as s:
+        s.settimeout(0.3)
+        return s.connect_ex(("127.0.0.1", port)) != 0
+
+
+def build_skill_cli(java_home):
+    results = {}
+    for host, location in CONF["skill_locations"].items():
+        cli = ROOT / location / "java-cli"
+        if (cli / "build" / "java-skill.jar").exists():
+            results[host] = "ビルド済み"
+            continue
+        if os.name == "nt":
+            cmd = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(cli / "scripts" / "build.ps1"),
+                   "-JdkHome", java_home]
+        else:
+            cmd = ["bash", str(cli / "scripts" / "build.sh")]
+        try:
+            proc = subprocess.run(cmd, cwd=cli, env=dict(os.environ, JDK_HOME=java_home), capture_output=True, text=True,
+                                  timeout=900)
+            results[host] = "ビルドした" if proc.returncode == 0 else f"ビルド失敗（終了コード {proc.returncode}）"
+        except (OSError, subprocess.TimeoutExpired) as ex:
+            results[host] = f"ビルド失敗（{type(ex).__name__}）"
+    return results
+
+
+def setup(args):
+    report = {"python": sys.version.split()[0]}
+    version, home = java_info()
+    report["java"] = version or "見つからない"
+    report["java_ok"] = version == "25"
+    report["ports_free"] = {str(p): port_free(p) for p in (18080, 18081)}
+    report["skill_cli"] = build_skill_cli(home) if home and not args.skip_cli_build else "実行していない"
+    missing = write_agents()
+    report["codex_agents_missing_model_id"] = missing
+    WORK.mkdir(parents=True, exist_ok=True)
+    write_json(WORK / "setup.json", report)
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    if not report["java_ok"]:
+        print("注意: お題は Java 25 を前提とする。JDK 25 を java コマンドで使えるようにすること。")
+    if missing:
+        print("注意: Codex のモデルの識別子が未記入のため、次のエージェント定義を生成していない: " + ", ".join(missing))
+        print("      conditions/conditions.json の model_id を記入してから、setup を再実行すること。")
+    print("エージェント定義を生成した。生成の直後にサブエージェントとして認識されない場合は、ホストを再起動すること。")
+
+
+def todo(args):
+    res = results_dir(args)
+    bpath = res / "blind-map.json"
+    bmap = read_json(bpath)["implementations"] if bpath.exists() else {}
+    if args.phase == "impl":
+        for cid, c in CONDS.items():
+            if c["host"] == args.host and not (run_dir(cid, args) / "workspace").exists():
+                print(f"{cid}  サブエージェント {c['agent']}  スキル {c['skill']}")
+    elif args.phase == "review":
+        for eid, e in EVALS.items():
+            if e["host"] != args.host:
+                continue
+            for bid in sorted(bmap):
+                if not (res / "reviews" / eid / f"{bid}.json").exists():
+                    print(f"{eid} {bid}  サブエージェント {e['agent']}  スキル {e['skill']}")
+        if not bmap:
+            print("盲検 ID が未割当（先に blind と acceptance を実行する）")
+    else:
+        for jid, j in JUDGES.items():
+            if j["host"] == args.host:
+                base = res / "overall" / jid
+                for name, step in (("result.json", "判定"), ("report.md", "所見")):
+                    if not (base / name).exists():
+                        print(f"{jid}  {step}  サブエージェント {j['agent']}")
+
+
 # --- 実装 -----------------------------------------------------------------------
 def impl_prepare(args):
     work = WORK / rdir(args) / "impl" / args.condition
     fresh(work, args.force)
     for name in ("TASK.md", "SPEC.md"):
         shutil.copy2(ROOT / "scenario" / name, work / name)
-    print(work)
+    announce(work, CONDS[args.condition], "作業ディレクトリ", "TASK.md")
 
 
 def impl_store(args):
@@ -205,7 +353,8 @@ def review_prepare(args):
     shutil.copytree(ROOT / "scenario", work / "scenario")
     for name in ("rubric.md", "review-result.template.json"):
         shutil.copy2(ROOT / "evaluation" / name, work / name)
-    print(work)
+    shutil.copy2(ROOT / "prompts" / "REVIEW.md", work / "REVIEW.md")
+    announce(work, EVALS[args.evaluator], "評価用ディレクトリ", "REVIEW.md")
 
 
 def review_store(args):
@@ -250,7 +399,27 @@ def overall_prepare(args):
     shutil.copytree(ROOT / "scenario", work / "scenario")
     for name in ("rubric.md", "acceptance-cases.md", "overall-result.template.json"):
         shutil.copy2(ROOT / "evaluation" / name, work / name)
-    print(work)
+    shutil.copy2(ROOT / "prompts" / "JUDGE.md", work / "JUDGE.md")
+    announce(work, JUDGES[args.judge], "作業用のディレクトリ", "JUDGE.md")
+
+
+def report_prepare(args):
+    if args.judge not in JUDGES:
+        die("全体評価者が不正です: " + ", ".join(JUDGES))
+    work = WORK / rdir(args) / "overall" / args.judge
+    stored = results_dir(args) / "overall" / args.judge / "result.json"
+    if not stored.exists():
+        die("判定が未格納です。先に overall-store を実行してください")
+    if not (results_dir(args) / "summary.md").exists():
+        die("集計が未作成です。先に aggregate を実行してください")
+    work.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(stored, work / "result.json")
+    shutil.copy2(results_dir(args) / "summary.md", work / "summary.md")
+    shutil.copy2(results_dir(args) / "blind-map.json", work / "blind-map.json")
+    shutil.copy2(ROOT / "conditions" / "conditions.json", work / "conditions.json")
+    shutil.copy2(ROOT / "docs" / "test-plan.md", work / "test-plan.md")
+    shutil.copy2(ROOT / "prompts" / "REPORT-TASK.md", work / "REPORT-TASK.md")
+    announce(work, JUDGES[args.judge], "作業用のディレクトリ", "REPORT-TASK.md")
 
 
 def overall_store(args):
@@ -383,7 +552,10 @@ def main():
         p.set_defaults(fn=fn)
         return p
 
+    add("setup", setup, force=False).add_argument("--skip-cli-build", action="store_true")
     add("status", status, force=False)
+    t = add("todo", todo, "phase", force=False)
+    t.add_argument("--host", required=True, choices=["codex", "claude-code"])
     add("impl-prepare", impl_prepare, "condition")
     add("impl-store", impl_store, "condition", log=True)
     add("blind", blind, force=False).add_argument("--partial", action="store_true")
@@ -393,6 +565,7 @@ def main():
     add("overall-prepare", overall_prepare, "judge")
     add("overall-store", overall_store, "judge", log=True, force=False)
     add("aggregate", aggregate, force=False)
+    add("report-prepare", report_prepare, "judge", force=False)
     args = ap.parse_args()
     if getattr(args, "condition", None) and args.condition not in CONDS:
         die("コンディションが不正です: " + ", ".join(CONDS))

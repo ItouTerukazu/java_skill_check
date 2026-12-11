@@ -1,0 +1,448 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Policy v2: explicit only, no legacy compatibility",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "label_ja",
+    "definition_ja",
+    "maturity",
+    "status",
+    "version",
+    "source_locator",
+    "evidence_refs",
+    "rules",
+    "sources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "label_ja": {
+      "type": "string",
+      "minLength": 1
+    },
+    "definition_ja": {
+      "type": "string",
+      "minLength": 1
+    },
+    "maturity": {
+      "enum": [
+        "established",
+        "mature",
+        "provisional"
+      ]
+    },
+    "status": {
+      "enum": [
+        "active",
+        "proposed",
+        "deprecated"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_locator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1000,
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "version",
+          "locator",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^policy:[a-z][a-z0-9-]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "const": "project_policy"
+          }
+        }
+      }
+    },
+    "exception_approvals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "policy_id",
+          "policy_version",
+          "ontology_version",
+          "policy_rule",
+          "baseline_rule",
+          "scenario",
+          "decision_scope",
+          "status",
+          "reason",
+          "recorded_by",
+          "recorded_on",
+          "authorization_ref",
+          "evidence_refs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "policy_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "policy_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ontology_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "policy_rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "baseline_rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scenario": {
+            "enum": [
+              "implementation",
+              "evaluation"
+            ]
+          },
+          "decision_scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "approved",
+              "rejected",
+              "revoked"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recorded_by": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recorded_on": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "authorization_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label_ja",
+        "definition_ja",
+        "maturity",
+        "status",
+        "version",
+        "evidence_refs",
+        "normative_level",
+        "applicability",
+        "expected_outcome",
+        "evidence_required",
+        "on_fail",
+        "verification_methods",
+        "clause"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^POL-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+        },
+        "label_ja": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definition_ja": {
+          "type": "string",
+          "minLength": 1
+        },
+        "maturity": {
+          "enum": [
+            "established",
+            "mature",
+            "provisional"
+          ]
+        },
+        "status": {
+          "enum": [
+            "active",
+            "proposed",
+            "deprecated"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "normative_level": {
+          "enum": [
+            "must",
+            "must_not",
+            "should",
+            "should_not",
+            "may"
+          ]
+        },
+        "applicability": {
+          "$ref": "#/$defs/predicate"
+        },
+        "expected_outcome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_required": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "on_fail": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification_methods": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "description_ja"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description_ja": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "clause": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conflicts_with": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9]*-\\d{2,}$"
+          }
+        }
+      }
+    },
+    "predicate": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "value"
+          ],
+          "properties": {
+            "op": {
+              "const": "const"
+            },
+            "value": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "name"
+          ],
+          "properties": {
+            "op": {
+              "const": "fact"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "id"
+          ],
+          "properties": {
+            "op": {
+              "const": "technology"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "id",
+            "version"
+          ],
+          "properties": {
+            "op": {
+              "enum": [
+                "version_at_least",
+                "version_at_most"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^\\d+(?:\\.\\d+){0,3}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "arg"
+          ],
+          "properties": {
+            "op": {
+              "const": "not"
+            },
+            "arg": {
+              "$ref": "#/$defs/predicate"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "args"
+          ],
+          "properties": {
+            "op": {
+              "enum": [
+                "and",
+                "or"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/$defs/predicate"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

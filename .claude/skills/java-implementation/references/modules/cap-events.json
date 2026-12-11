@@ -1,0 +1,136 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-cap-events",
+  "label_ja": "機能能力：cap-events",
+  "definition_ja": "cap-events領域に適用する条件付きルールとその検証方法を定義する。",
+  "layer": "capability",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "asyncapi",
+    "es"
+  ],
+  "rules": [
+    {
+      "id": "EVENT-01",
+      "domain": "EVENT",
+      "label_ja": "メッセージ契約",
+      "definition_ja": "要求と発生事象を区別し、送受信対象・スキーマを契約化する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "asyncapi"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "messaging"
+      },
+      "expected_outcome": "要求と発生事象を区別し、送受信対象・スキーマを契約化する。",
+      "evidence_required": [
+        "実送受信との照合。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "実送受信との照合。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "EVENT-02",
+      "domain": "EVENT",
+      "label_ja": "再配送と副作用",
+      "definition_ja": "重複排除と業務結果の整合性を定義する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "es"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "messaging"
+      },
+      "expected_outcome": "重複排除と業務結果の整合性を定義する。",
+      "evidence_required": [
+        "並行重複、途中障害、再配送。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "並行重複、途中障害、再配送。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "EVENT-03",
+      "domain": "EVENT",
+      "label_ja": "正本と再構築",
+      "definition_ja": "履歴・スキーマ・必要な順序を保持し、派生状態を再構築できるようにする。",
+      "maturity": "established",
+      "evidence_refs": [
+        "es"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "event_sourcing"
+      },
+      "expected_outcome": "履歴・スキーマ・必要な順序を保持し、派生状態を再構築できるようにする。",
+      "evidence_required": [
+        "空状態からの再生、Snapshot有無の照合。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "空状態からの再生、Snapshot有無の照合。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "EVENT-04",
+      "domain": "EVENT",
+      "label_ja": "再生と副作用",
+      "definition_ja": "再生処理で外部副作用を重複させず、履歴の解釈を維持する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "es"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "event_sourcing"
+      },
+      "expected_outcome": "再生処理で外部副作用を重複させず、履歴の解釈を維持する。",
+      "evidence_required": [
+        "旧イベントと障害復旧試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "旧イベントと障害復旧試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

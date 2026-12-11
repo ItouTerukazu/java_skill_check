@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "language": "java",
+  "facts": {
+    "http_api": true,
+    "transactions": true,
+    "generated": true,
+    "annotation_processing": true,
+    "virtual_threads": null
+  },
+  "technologies": {
+    "gradle": {
+      "status": "used",
+      "version": "9.2.1",
+      "evidence_refs": [
+        "gradle-wrapper.properties"
+      ]
+    },
+    "kafka": {
+      "status": "absent"
+    },
+    "spring-framework": {
+      "status": "used",
+      "version": "7.0"
+    },
+    "jdk-compiler": {
+      "status": "used",
+      "version": "25",
+      "evidence_refs": [
+        "Gradle Java toolchain"
+      ]
+    },
+    "jdk-target": {
+      "status": "used",
+      "version": "25",
+      "evidence_refs": [
+        "sourceCompatibility/targetCompatibility"
+      ]
+    },
+    "jdk-runtime": {
+      "status": "unknown"
+    }
+  },
+  "profiles": [
+    "service",
+    "contract-first"
+  ]
+}

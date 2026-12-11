@@ -1,0 +1,894 @@
+{
+  "schema_version": 2,
+  "id": "java-evidence-ledger",
+  "label_ja": "Java開発オントロジーの根拠台帳",
+  "definition_ja": "各ルールの根拠となる標準・仕様・公式資料・総説を記録する。",
+  "maturity": "mature",
+  "evidence_refs": [
+    "jls13"
+  ],
+  "status": "proposed",
+  "version": "0.6.0",
+  "sources": [
+    {
+      "id": "review",
+      "title": "Google Engineering Practices: code review",
+      "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
+      "version": "living",
+      "scope": "設計、複雑性、テスト、既存コードとの整合",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "jls13",
+      "title": "JLS Java SE 25 chapter 13",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-13.html",
+      "version": "SE 25",
+      "scope": "バイナリ互換性",
+      "checked_on": "2026-12-10",
+      "evidence_type": "standards_body_spec",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "jls17",
+      "title": "JLS Java SE 25 chapter 17",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html",
+      "version": "SE 25",
+      "scope": "メモリモデル、同期",
+      "checked_on": "2026-12-10",
+      "evidence_type": "standards_body_spec",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "jdk-lang",
+      "title": "Java SE 25 java.lang",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/package-summary.html",
+      "version": "SE 25",
+      "scope": "型、例外、基本API",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "jdk-util",
+      "title": "Java SE 25 java.util",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/package-summary.html",
+      "version": "SE 25",
+      "scope": "コレクションとユーティリティ",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "jdk-conc",
+      "title": "Java SE 25 java.util.concurrent",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/package-summary.html",
+      "version": "SE 25",
+      "scope": "並行処理のAPI契約",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "decimal",
+      "title": "BigDecimal Java SE 25",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html",
+      "version": "SE 25",
+      "scope": "精度、丸め、等価性",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "time",
+      "title": "java.time Java SE 25",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/package-summary.html",
+      "version": "SE 25",
+      "scope": "時刻、日付、ゾーン",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "close",
+      "title": "AutoCloseable Java SE 25",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/AutoCloseable.html",
+      "version": "SE 25",
+      "scope": "資源の終了契約",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "virtual",
+      "title": "Oracle Virtual Threads",
+      "url": "https://docs.oracle.com/en/java/javase/25/core/virtual-threads.html",
+      "version": "SE 25",
+      "scope": "I/O中心の並行性、資源制限",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "secure",
+      "title": "Oracle Secure Coding Guidelines",
+      "url": "https://www.oracle.com/java/technologies/javase/seccodeguide.html",
+      "version": "11.1 (November 2026)",
+      "scope": "信頼境界、資源、入力、可変値と内部状態の参照共有（MUTABLE-2/3/11/12）",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "archunit",
+      "title": "ArchUnit User Guide",
+      "url": "https://www.archunit.org/userguide/html/000_Index.html",
+      "version": "1.5.1 表示版",
+      "scope": "アーキテクチャ検査",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "modulith",
+      "title": "Spring Modulith verification",
+      "url": "https://docs.spring.io/spring-modulith/reference/verification.html",
+      "version": "living",
+      "scope": "モジュールの依存・循環",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "nullness",
+      "title": "JSpecify Nullness User Guide",
+      "url": "https://jspecify.dev/docs/user-guide/",
+      "version": "living",
+      "scope": "Nullの型契約",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "scorecard",
+      "title": "OpenSSF Scorecard",
+      "url": "https://github.com/ossf/scorecard",
+      "version": "living",
+      "scope": "OSSの安全性評価の観測項目",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "gradle-lock",
+      "title": "Gradle dependency locking",
+      "url": "https://docs.gradle.org/current/userguide/dependency_locking.html",
+      "version": "9.9.3 表示版",
+      "scope": "解決バージョンの固定",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "gradle-verify",
+      "title": "Gradle dependency verification",
+      "url": "https://docs.gradle.org/current/userguide/dependency_verification.html",
+      "version": "living",
+      "scope": "取得成果物の検証",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "gradle-toolchain",
+      "title": "Gradle toolchains",
+      "url": "https://docs.gradle.org/current/userguide/toolchains.html",
+      "version": "living",
+      "scope": "ビルドJVMと対象JDKの区別",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "gradle-cache",
+      "title": "Gradle build cache",
+      "url": "https://docs.gradle.org/current/userguide/build_cache.html",
+      "version": "living",
+      "scope": "タスク出力の再利用",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "gradle-config",
+      "title": "Gradle configuration cache",
+      "url": "https://docs.gradle.org/current/userguide/configuration_cache.html",
+      "version": "9.9.3 表示版",
+      "scope": "構成処理の再利用と制約",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "gradle-offline",
+      "title": "Gradle dependency caching",
+      "url": "https://docs.gradle.org/current/userguide/dependency_caching.html",
+      "version": "living",
+      "scope": "オフラインと依存キャッシュ",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "maven-repro",
+      "title": "Maven reproducible builds",
+      "url": "https://maven.apache.org/guides/mini/guide-reproducible-builds.html",
+      "version": "living",
+      "scope": "再現性の検証",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "maven-deps",
+      "title": "Maven dependency mechanism",
+      "url": "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html",
+      "version": "living",
+      "scope": "推移的依存と管理",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "oas",
+      "title": "OpenAPI Specification",
+      "url": "https://spec.openapis.org/oas/v3.1.1.html",
+      "version": "3.1.1",
+      "scope": "HTTP契約の記述",
+      "checked_on": "2026-12-10",
+      "evidence_type": "standards_body_spec",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "generator",
+      "title": "OpenAPI Generator customization",
+      "url": "https://openapi-generator.tech/docs/customization/",
+      "version": "living",
+      "scope": "生成範囲、上書き管理、カスタマイズ",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "asyncapi",
+      "title": "AsyncAPI Specification",
+      "url": "https://www.asyncapi.com/docs/reference/specification/v3.0.0",
+      "version": "3.0.0",
+      "scope": "非同期契約",
+      "checked_on": "2026-12-10",
+      "evidence_type": "standards_body_spec",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "http",
+      "title": "RFC 9110",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "version": "2022",
+      "scope": "HTTP意味論",
+      "checked_on": "2026-12-10",
+      "evidence_type": "standards_body_spec",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "problem",
+      "title": "RFC 9457",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457.html",
+      "version": "2023",
+      "scope": "Problem Details",
+      "checked_on": "2026-12-10",
+      "evidence_type": "standards_body_spec",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "es",
+      "title": "Azure Architecture Center Event Sourcing",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing",
+      "version": "living",
+      "scope": "イベント履歴、再生、複雑性",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "cqrs",
+      "title": "Azure Architecture Center CQRS",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs",
+      "version": "living",
+      "scope": "読書分離と適用条件",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "saga",
+      "title": "Azure Architecture Center Saga",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga",
+      "version": "living",
+      "scope": "分散確定と補償",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "kafka",
+      "title": "Spring Kafka Exactly Once Semantics",
+      "url": "https://docs.spring.io/spring-kafka/reference/kafka/exactly-once.html",
+      "version": "4.2.0 表示版",
+      "scope": "保証範囲",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "spring-tx",
+      "title": "Spring transaction annotations",
+      "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html",
+      "version": "7.1.0 表示版",
+      "scope": "Proxyとトランザクション境界",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "jmh",
+      "title": "OpenJDK JMH",
+      "url": "https://github.com/openjdk/jmh",
+      "version": "living",
+      "scope": "JVMベンチマーク",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "testcontainers",
+      "title": "Testcontainers for Java",
+      "url": "https://java.testcontainers.org/",
+      "version": "living",
+      "scope": "実ミドルウェアの統合試験",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "native",
+      "title": "GraalVM Reachability Metadata",
+      "url": "https://www.graalvm.org/latest/reference-manual/native-image/metadata/",
+      "version": "living",
+      "scope": "動的機能とAOT",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "otel",
+      "title": "OpenTelemetry Java",
+      "url": "https://opentelemetry.io/docs/languages/java/",
+      "version": "living",
+      "scope": "観測基盤",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "skills",
+      "title": "Agent Skills specification",
+      "url": "https://agentskills.io/specification",
+      "version": "living",
+      "scope": "パッケージ構造",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "文書を参照。対象製品の実測・個別ライブラリの採用承認ではない。living文書は採用時に対象版を固定する。"
+    },
+    {
+      "id": "caffeine",
+      "title": "Caffeine official implementation",
+      "url": "https://github.com/ben-manes/caffeine",
+      "version": "living",
+      "scope": "容量・失効等のキャッシュ候補",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "候補資料・公式実装を参照。特定版のライセンス・採用実績・実性能を検証済みとは扱わない。"
+    },
+    {
+      "id": "resilience4j",
+      "title": "Resilience4j official implementation",
+      "url": "https://github.com/resilience4j/resilience4j",
+      "version": "living",
+      "scope": "耐障害性の候補",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "候補資料・公式実装を参照。特定版のライセンス・採用実績・実性能を検証済みとは扱わない。"
+    },
+    {
+      "id": "picocli",
+      "title": "picocli official implementation",
+      "url": "https://github.com/remkop/picocli",
+      "version": "living",
+      "scope": "CLI実装の候補",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "候補資料・公式実装を参照。特定版のライセンス・採用実績・実性能を検証済みとは扱わない。"
+    },
+    {
+      "id": "mapstruct",
+      "title": "MapStruct reference guide",
+      "url": "https://mapstruct.org/documentation/stable/reference/html/",
+      "version": "1.6.3 表示版",
+      "scope": "型付きマッピング生成",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "候補資料・公式実装を参照。特定版のライセンス・採用実績・実性能を検証済みとは扱わない。"
+    },
+    {
+      "id": "jooq",
+      "title": "jOOQ user manual",
+      "url": "https://www.jooq.org/doc/latest/manual/",
+      "version": "3.21 表示版",
+      "scope": "SQLアクセス、エディション別制約",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "候補資料・公式実装を参照。特定版のライセンス・採用実績・実性能を検証済みとは扱わない。"
+    },
+    {
+      "id": "quarkus",
+      "title": "Quarkus quickstarts",
+      "url": "https://github.com/quarkusio/quarkus-quickstarts",
+      "version": "living",
+      "scope": "Spring以外のサービス実装例",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "候補資料・公式実装を参照。特定版のライセンス・採用実績・実性能を検証済みとは扱わない。"
+    },
+    {
+      "id": "spring-batch",
+      "title": "Spring Batch reference",
+      "url": "https://docs.spring.io/spring-batch/reference/",
+      "version": "6.1.0 表示版",
+      "scope": "バッチ実装と再開・並列処理",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "候補資料・公式実装を参照。特定版のライセンス・採用実績・実性能を検証済みとは扱わない。"
+    },
+    {
+      "id": "openrewrite",
+      "title": "OpenRewrite official implementation",
+      "url": "https://github.com/openrewrite/rewrite",
+      "version": "living",
+      "scope": "既存コードの段階的移行候補",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "候補資料・公式実装を参照。特定版のライセンス・採用実績・実性能を検証済みとは扱わない。"
+    },
+    {
+      "id": "oracle-survey",
+      "title": "Barr et al., The Oracle Problem in Software Testing: A Survey",
+      "url": "https://doi.org/10.1109/TSE.2014.2372785",
+      "version": "2015, IEEE TSE 41(5)",
+      "scope": "Independent test oracles, contract and metamorphic verification",
+      "checked_on": "2026-12-10",
+      "evidence_type": "survey_review",
+      "limits": "Review/survey; does not demonstrate a particular product's correctness."
+    },
+    {
+      "id": "jdk23-ap",
+      "title": "Oracle JDK 23 Release Notes: annotation processing",
+      "url": "https://www.oracle.com/java/technologies/javase/23-relnote-issues.html",
+      "version": "JDK 23",
+      "scope": "Annotation processors require explicit configuration in javac starting with 23",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "Check actual build plugins and compiler options; behavior is JDK/version-dependent."
+    },
+    {
+      "id": "jdk24-migration",
+      "title": "Oracle JDK 24 Migration Guide",
+      "url": "https://docs.oracle.com/en/java/javase/24/migrate/significant-changes-jdk-24.html",
+      "version": "JDK 24",
+      "scope": "Synchronized virtual-thread pinning improvement, Security Manager permanently disabled",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "JDK 24 is not the minimum supported version; native/FFM pinning can remain."
+    },
+    {
+      "id": "jdk24-security",
+      "title": "Oracle Security Manager Is Permanently Disabled",
+      "url": "https://docs.oracle.com/en/java/javase/24/security/security-manager-is-permanently-disabled.html",
+      "version": "JDK 24",
+      "scope": "Security Manager cannot be enabled in new Java 24+ sandbox designs",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "Earlier JDK maintenance cases need separate evaluation."
+    },
+    {
+      "id": "jdk26-final",
+      "title": "Oracle JDK 26 Preparing for Final Field Mutation Restrictions",
+      "url": "https://docs.oracle.com/en/java/javase/26/migrate/preparing-final-field-mutation-restrictions.html",
+      "version": "JDK 26",
+      "scope": "Deep reflective mutation of final fields warns by default, future enforcement may change",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "Exact behavior must be retested for the target JDK and dependent libraries."
+    },
+    {
+      "id": "owasp-bola",
+      "title": "OWASP API Security Top 10 2023 API1 BOLA",
+      "url": "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/",
+      "version": "2023",
+      "scope": "Enforce object-level authorization on operations with client-provided resource IDs",
+      "checked_on": "2026-12-10",
+      "evidence_type": "industry_framework",
+      "limits": "General security guidance; applicability depends on actual access model."
+    },
+    {
+      "id": "maven-independent",
+      "title": "Apache Maven Configuring for Reproducible Builds",
+      "url": "https://maven.apache.org/guides/mini/guide-reproducible-builds.html",
+      "version": "living",
+      "scope": "Local two-build match differs from independent third-party reproducibility",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "Illustrates Maven; same principle applies to other build systems."
+    },
+    {
+      "id": "spring-proxy",
+      "title": "Spring Framework AOP proxying",
+      "url": "https://docs.spring.io/spring-framework/reference/core/aop/proxying.html",
+      "version": "living (checked 2026-12-10)",
+      "scope": "自己呼出しとproxy境界",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "spring-rollback",
+      "title": "Spring Framework declarative transaction rollback",
+      "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html",
+      "version": "living (checked 2026-12-10)",
+      "scope": "Unchecked/checked例外によるロールバック条件",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "spring-boot-config",
+      "title": "Spring Boot Externalized Configuration",
+      "url": "https://docs.spring.io/spring-boot/reference/features/external-config.html",
+      "version": "living (checked 2026-12-10)",
+      "scope": "設定プロパティの優先順位と構造化binding",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "spring-data-page",
+      "title": "Spring Data Repository Query Methods",
+      "url": "https://docs.spring.io/spring-data/jpa/reference/repositories/query-methods-details.html",
+      "version": "living (checked 2026-12-10)",
+      "scope": "Page/Slice/LimitやSQL側のページング",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "spring-data-lock",
+      "title": "Spring Data JPA Locking",
+      "url": "https://docs.spring.io/spring-data/jpa/reference/jpa/locking.html",
+      "version": "living (checked 2026-12-10)",
+      "scope": "Repositoryメソッドの明示ロック",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "spring-security-method",
+      "title": "Spring Security Method Security",
+      "url": "https://docs.spring.io/spring-security/reference/servlet/authorization/method-security.html",
+      "version": "living (checked 2026-12-10)",
+      "scope": "Method Securityの有効化と認可境界",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "spring-kafka-eos",
+      "title": "Spring for Apache Kafka Exactly Once Semantics",
+      "url": "https://docs.spring.io/spring-kafka/reference/kafka/exactly-once.html",
+      "version": "living (checked 2026-12-10)",
+      "scope": "Kafka transactional read-process-writeと保証の範囲",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "apache-kafka-design",
+      "title": "Apache Kafka Design: Message Delivery Semantics",
+      "url": "https://github.com/apache/kafka/blob/trunk/docs/design/design.md",
+      "version": "living (checked 2026-12-10)",
+      "scope": "at-most/at-least/exactly-onceの意味と制約",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "jakarta-persistence32",
+      "title": "Jakarta Persistence 3.2 Specification",
+      "url": "https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2.html",
+      "version": "Jakarta Persistence 3.2",
+      "scope": "portable optimistic/pessimistic locking",
+      "checked_on": "2026-12-10",
+      "evidence_type": "standards_body_spec",
+      "limits": "実際のJPA実装およびDB分離レベルは別に検証する。"
+    },
+    {
+      "id": "quarkus-test",
+      "title": "Quarkus Testing Your Application",
+      "url": "https://quarkus.io/guides/getting-started-testing/",
+      "version": "living (checked 2026-12-10)",
+      "scope": "QuarkusTestと最終成果物へのIntegrationTest",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "quarkus-native",
+      "title": "Quarkus Tips for Native Applications",
+      "url": "https://quarkus.io/guides/writing-native-applications-tips/",
+      "version": "living (checked 2026-12-10)",
+      "scope": "reflection registration in Quarkus native builds",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "micronaut-di",
+      "title": "Micronaut Framework documentation",
+      "url": "https://micronaut.io/",
+      "version": "living (checked 2026-12-10)",
+      "scope": "コンパイル時DIと生成metadataの位置付け",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "概要資料。実装時は対応するMicronaut API/guideと対象版に照合する。"
+    },
+    {
+      "id": "hibernate-fetch",
+      "title": "Hibernate ORM User Guide",
+      "url": "https://docs.hibernate.org/stable/core/userguide/html_single/",
+      "version": "living (checked 2026-12-10)",
+      "scope": "EAGER/LAZYとN+1セレクトの検証",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "mysql-innodb",
+      "title": "MySQL 8.4 InnoDB transaction isolation",
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html",
+      "version": "MySQL 8.4",
+      "scope": "分離性、Next-Key/Gap locks",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "他のMySQL系/異なる設定・版・ストレージエンジンへの一般化禁止。"
+    },
+    {
+      "id": "rabbitmq-confirm",
+      "title": "RabbitMQ Consumer Acknowledgements and Publisher Confirms",
+      "url": "https://www.rabbitmq.com/docs/confirms",
+      "version": "living (checked 2026-12-10)",
+      "scope": "Publisher confirmsとConsumer ackの独立性",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "rabbitmq-reliability",
+      "title": "RabbitMQ Reliability Guide",
+      "url": "https://www.rabbitmq.com/docs/reliability",
+      "version": "living (checked 2026-12-10)",
+      "scope": "retransmit、重複、再配信",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "opa-integration",
+      "title": "Open Policy Agent Integrating OPA",
+      "url": "https://www.openpolicyagent.org/docs/integration",
+      "version": "living (checked 2026-12-10)",
+      "scope": "Decision APIとOPAサイドカー・REST入力",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "caffeine-eviction",
+      "title": "Caffeine Eviction",
+      "url": "https://github.com/ben-manes/caffeine/wiki/Eviction",
+      "version": "living (checked 2026-12-10)",
+      "scope": "最大容量と各失効ポリシー",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "caffeine-refresh",
+      "title": "Caffeine Refresh",
+      "url": "https://github.com/ben-manes/caffeine/wiki/Refresh",
+      "version": "living (checked 2026-12-10)",
+      "scope": "refreshAfterWriteとexpireAfterWriteの意味",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "resilience4j-guide",
+      "title": "Resilience4j Getting Started",
+      "url": "https://resilience4j.readme.io/docs/getting-started",
+      "version": "living (checked 2026-12-10)",
+      "scope": "CircuitBreaker/Retry/Bulkheadの組合せと前提条件",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "Resilience4j 2のJava17要件は資料確認済み。採用時に候補版との互換性照合が必要。"
+    },
+    {
+      "id": "testcontainers-waits",
+      "title": "Testcontainers Startup and Wait Strategies",
+      "url": "https://java.testcontainers.org/features/startup_and_waits/",
+      "version": "living (checked 2026-12-10)",
+      "scope": "コンテナ起動とservice readinessの区別",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "testcontainers-runtime",
+      "title": "Testcontainers Container Runtime Requirements",
+      "url": "https://java.testcontainers.org/supported_docker_environment/",
+      "version": "living (checked 2026-12-10)",
+      "scope": "Docker互換実行環境が必要",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "openrewrite-recipe",
+      "title": "OpenRewrite Recipe Testing",
+      "url": "https://docs.openrewrite.org/authoring-recipes/recipe-testing",
+      "version": "living (checked 2026-12-10)",
+      "scope": "変更結果と非意図変更の試験",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "otel-instrument",
+      "title": "OpenTelemetry Java Instrumentation",
+      "url": "https://opentelemetry.io/docs/languages/java/instrumentation/",
+      "version": "living (checked 2026-12-10)",
+      "scope": "コンテキスト伝搬と観測信号",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "picocli-guide",
+      "title": "Picocli Quick Guide",
+      "url": "https://picocli.info/quick-guide.html",
+      "version": "living (checked 2026-12-10)",
+      "scope": "CLIエラー処理と終了コード",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "spring-batch-restart",
+      "title": "Spring Batch Step Restart",
+      "url": "https://docs.spring.io/spring-batch/reference/step/chunk-oriented-processing/restart.html",
+      "version": "living (checked 2026-12-10)",
+      "scope": "Stepの再実行性とstart limit",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "spring-batch-recover",
+      "title": "Spring Batch Advanced Job Metadata",
+      "url": "https://docs.spring.io/spring-batch/reference/job/advanced-meta-data.html",
+      "version": "living (checked 2026-12-10)",
+      "scope": "異常終了後のJob復旧の判断",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "archunit-guide",
+      "title": "ArchUnit User Guide",
+      "url": "https://www.archunit.org/userguide/html/000_Index.html",
+      "version": "living (checked 2026-12-10)",
+      "scope": "package/class/level dependency検証",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "maven-deps-detail",
+      "title": "Maven Introduction to Dependency Mechanism",
+      "url": "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism",
+      "version": "living (checked 2026-12-10)",
+      "scope": "nearest-wins、直接/推移依存、scope",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "gradle-config-detail",
+      "title": "Gradle Configuration Cache",
+      "url": "https://docs.gradle.org/current/userguide/configuration_cache.html",
+      "version": "living (checked 2026-12-10)",
+      "scope": "Configuration CacheとBuild Cacheの違い",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "最新版で契約が変わる可能性がある。対象バージョンと運用条件に対して適用性を確認する。"
+    },
+    {
+      "id": "jdk17-string-charset",
+      "title": "Java SE 17 String encoding and decoding",
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html",
+      "version": "SE 17",
+      "scope": "明示Charsetでも不正列・マップ不能文字が置換される契約",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "一次仕様/公式API契約。対象JDK版・製品の実測・業務上の厳格性要件は別途検証する。"
+    },
+    {
+      "id": "jdk17-charset-decoder",
+      "title": "Java SE 17 CharsetDecoder",
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/nio/charset/CharsetDecoder.html",
+      "version": "SE 17",
+      "scope": "デコード時のREPORT・REPLACE・IGNOREと既定動作",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "一次仕様/公式API契約。対象JDK版・製品の実測・業務上の厳格性要件は別途検証する。"
+    },
+    {
+      "id": "jdk17-charset-encoder",
+      "title": "Java SE 17 CharsetEncoder",
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/nio/charset/CharsetEncoder.html",
+      "version": "SE 17",
+      "scope": "エンコード時の不正サロゲート・マップ不能文字の処理",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "一次仕様/公式API契約。対象JDK版・製品の実測・業務上の厳格性要件は別途検証する。"
+    },
+    {
+      "id": "jdk17-base64-decoder",
+      "title": "Java SE 17 Base64.Decoder",
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Base64.Decoder.html",
+      "version": "SE 17",
+      "scope": "Base64構文・padding・異常入力と復号後byte列の契約",
+      "checked_on": "2026-12-10",
+      "evidence_type": "official_documentation",
+      "limits": "一次仕様/公式API契約。対象JDK版・製品の実測・業務上の厳格性要件は別途検証する。"
+    },
+    {
+      "id": "rfc4648",
+      "title": "RFC 4648 The Base16, Base32, and Base64 Data Encodings",
+      "url": "https://www.rfc-editor.org/rfc/rfc4648.html",
+      "version": "2006",
+      "scope": "Base-N符号化、padding、検証用の既知ベクトル",
+      "checked_on": "2026-12-10",
+      "evidence_type": "standards_body_spec",
+      "limits": "一次仕様/公式API契約。対象JDK版・製品の実測・業務上の厳格性要件は別途検証する。"
+    }
+  ]
+}

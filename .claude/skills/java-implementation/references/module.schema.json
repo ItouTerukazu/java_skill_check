@@ -1,0 +1,331 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Java implementation module v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "label_ja",
+    "definition_ja",
+    "layer",
+    "maturity",
+    "status",
+    "version",
+    "evidence_refs",
+    "rules"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "label_ja": {
+      "type": "string",
+      "minLength": 1
+    },
+    "definition_ja": {
+      "type": "string",
+      "minLength": 1
+    },
+    "layer": {
+      "enum": [
+        "core",
+        "java",
+        "capability",
+        "adapter",
+        "jdk",
+        "experimental"
+      ]
+    },
+    "maturity": {
+      "enum": [
+        "established",
+        "mature",
+        "provisional"
+      ]
+    },
+    "status": {
+      "enum": [
+        "active",
+        "proposed",
+        "deprecated"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    }
+  },
+  "$defs": {
+    "predicate": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "value"
+          ],
+          "properties": {
+            "op": {
+              "const": "const"
+            },
+            "value": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "name"
+          ],
+          "properties": {
+            "op": {
+              "const": "fact"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "id"
+          ],
+          "properties": {
+            "op": {
+              "const": "technology"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "id",
+            "version"
+          ],
+          "properties": {
+            "op": {
+              "enum": [
+                "version_at_least",
+                "version_at_most"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^\\d+(?:\\.\\d+){0,3}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "arg"
+          ],
+          "properties": {
+            "op": {
+              "const": "not"
+            },
+            "arg": {
+              "$ref": "#/$defs/predicate"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "args"
+          ],
+          "properties": {
+            "op": {
+              "enum": [
+                "and",
+                "or"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/$defs/predicate"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "domain",
+        "label_ja",
+        "definition_ja",
+        "maturity",
+        "evidence_refs",
+        "status",
+        "version",
+        "normative_level",
+        "normative_scope",
+        "applicability",
+        "expected_outcome",
+        "evidence_required",
+        "on_fail",
+        "verification_methods",
+        "effect"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*-\\d{2,}$"
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label_ja": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definition_ja": {
+          "type": "string",
+          "minLength": 1
+        },
+        "maturity": {
+          "enum": [
+            "established",
+            "mature",
+            "provisional"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "status": {
+          "enum": [
+            "active",
+            "proposed",
+            "deprecated"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normative_level": {
+          "enum": [
+            "must",
+            "must_not",
+            "should",
+            "should_not",
+            "may"
+          ]
+        },
+        "normative_scope": {
+          "enum": [
+            "selected_protocol",
+            "language_contract",
+            "engineering_guidance"
+          ]
+        },
+        "applicability": {
+          "$ref": "#/$defs/predicate"
+        },
+        "expected_outcome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_required": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "on_fail": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification_methods": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "description_ja"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description_ja": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "effect": {
+          "enum": [
+            "measured",
+            "unmeasured"
+          ]
+        }
+      }
+    }
+  }
+}

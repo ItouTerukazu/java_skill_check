@@ -1,0 +1,94 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-adapter-caffeine",
+  "label_ja": "技術固有知識：caffeine",
+  "definition_ja": "caffeineを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+  "layer": "adapter",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "caffeine-eviction",
+    "caffeine-refresh"
+  ],
+  "rules": [
+    {
+      "id": "CACHE-40",
+      "domain": "CACHE",
+      "label_ja": "Caffeineの容量と失効",
+      "definition_ja": "CaffeineのmaximumSize/maximumWeightとexpireAfterWrite/Accessの意味を用途ごとに区別する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "caffeine-eviction"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "caffeine"
+          },
+          {
+            "op": "fact",
+            "name": "cache"
+          }
+        ]
+      },
+      "expected_outcome": "CaffeineのmaximumSize/maximumWeightとexpireAfterWrite/Accessの意味を用途ごとに区別する。",
+      "evidence_required": [
+        "最大容量・アクセス/書込別の失効境界試験。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "最大容量・アクセス/書込別の失効境界試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "CACHE-41",
+      "domain": "CACHE",
+      "label_ja": "RefreshとExpirationの独立性",
+      "definition_ja": "refreshAfterWriteはアクセス時の再読込であり期限到来と同時の必ず更新を意味しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "caffeine-refresh"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "caffeine"
+          },
+          {
+            "op": "fact",
+            "name": "cache"
+          }
+        ]
+      },
+      "expected_outcome": "refreshAfterWriteはアクセス時の再読込であり期限到来と同時の必ず更新を意味しない。",
+      "evidence_required": [
+        "再読込の成否・旧値返却・未アクセスエントリの確認。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "再読込の成否・旧値返却・未アクセスエントリの確認。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

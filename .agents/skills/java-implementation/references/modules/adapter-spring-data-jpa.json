@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-adapter-spring-data-jpa",
+  "label_ja": "技術固有知識：spring-data-jpa",
+  "definition_ja": "spring-data-jpaを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+  "layer": "adapter",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "spring-data-page",
+    "spring-data-lock",
+    "jakarta-persistence32"
+  ],
+  "rules": [
+    {
+      "id": "PERSIST-40",
+      "domain": "PERSIST",
+      "label_ja": "Repositoryページングの実効性",
+      "definition_ja": "Spring DataのPage/Slice/Limitを使う場合、DB取得量、Count Query、ソート順を用途に合わせて検証する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-data-page"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "spring-data-jpa"
+          },
+          {
+            "op": "fact",
+            "name": "persistence"
+          }
+        ]
+      },
+      "expected_outcome": "Spring DataのPage/Slice/Limitを使う場合、DB取得量、Count Query、ソート順を用途に合わせて検証する。",
+      "evidence_required": [
+        "SQL発行数・取得行数・ページ境界の実DB試験。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "SQL発行数・取得行数・ページ境界の実DB試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "TX-40",
+      "domain": "TX",
+      "label_ja": "Repositoryロックの適用範囲",
+      "definition_ja": "Repositoryのロック指定が実際のJPA QueryおよびDBロックに反映されることを確認する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-data-lock",
+        "jakarta-persistence32"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "spring-data-jpa"
+          },
+          {
+            "op": "fact",
+            "name": "transactions"
+          }
+        ]
+      },
+      "expected_outcome": "Repositoryのロック指定が実際のJPA QueryおよびDBロックに反映されることを確認する。",
+      "evidence_required": [
+        "並行更新・ロック期限・Rollbackの試験。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "並行更新・ロック期限・Rollbackの試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

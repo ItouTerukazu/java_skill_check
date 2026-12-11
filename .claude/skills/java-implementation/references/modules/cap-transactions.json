@@ -1,0 +1,76 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-cap-transactions",
+  "label_ja": "機能能力：cap-transactions",
+  "definition_ja": "cap-transactions領域に適用する条件付きルールとその検証方法を定義する。",
+  "layer": "capability",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "saga",
+    "review"
+  ],
+  "rules": [
+    {
+      "id": "TX-01",
+      "domain": "TX",
+      "label_ja": "確定境界",
+      "definition_ja": "原子性を保証する範囲と外部副作用を区別する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "saga"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "transactions"
+      },
+      "expected_outcome": "原子性を保証する範囲と外部副作用を区別する。",
+      "evidence_required": [
+        "途中失敗・再試行・競合。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "途中失敗・再試行・競合。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "TX-03",
+      "domain": "TX",
+      "label_ja": "分離性",
+      "definition_ja": "必要な分離レベル、ロック、業務上の競合条件を定義する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "transactions"
+      },
+      "expected_outcome": "必要な分離レベル、ロック、業務上の競合条件を定義する。",
+      "evidence_required": [
+        "同時実行と失敗時の最終状態。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "同時実行と失敗時の最終状態。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "plan": "docs/test-plan.md",
   "skill_under_test": {
     "repository": "automationjp/agentic-plugins",
@@ -17,11 +17,11 @@
     "recommended": 3,
     "note": "1 巡 = 実装コンディション 12 件を各 1 回実装し、全件を受入確認と審査にかける単位。"
   },
-  "model_id_note": "model_id が null のモデルは、実行日に各ホストの公式モデル一覧で識別子を確定し、各 run.json に記録する。",
+  "model_id_note": "model_id が null の Codex のモデルは、進行役が実行日に公式のモデル一覧で確定してこのファイルに記入し、その後 scripts/skillcheck.py setup を実行する。",
   "reasoning_effort": {
-    "implementation": "各モデルの既定値（変更しない。実行時の値を run.json に記録する）",
-    "review": "超高（Codex: Extra High、Claude Code: xhigh）",
-    "overall": "超高（Codex: Extra High、Claude Code: xhigh）"
+    "implementation": "各モデルの既定値（指定しない）",
+    "review": "超高（xhigh）",
+    "overall": "超高（xhigh）"
   },
   "implementation_conditions": [
     {
@@ -31,7 +31,8 @@
       "model_key": "astra",
       "model_label": "Astra",
       "model_id": null,
-      "skill": "off"
+      "skill": "off",
+      "agent": "impl_astra_noskill"
     },
     {
       "id": "C02",
@@ -40,7 +41,8 @@
       "model_key": "sol",
       "model_label": "Sol",
       "model_id": null,
-      "skill": "off"
+      "skill": "off",
+      "agent": "impl_sol_noskill"
     },
     {
       "id": "C03",
@@ -49,7 +51,8 @@
       "model_key": "terra",
       "model_label": "Terra",
       "model_id": null,
-      "skill": "off"
+      "skill": "off",
+      "agent": "impl_terra_noskill"
     },
     {
       "id": "C04",
@@ -58,7 +61,8 @@
       "model_key": "fable",
       "model_label": "Claude Fable 5.2",
       "model_id": "claude-fable-5-2",
-      "skill": "off"
+      "skill": "off",
+      "agent": "impl-fable-noskill"
     },
     {
       "id": "C05",
@@ -67,7 +71,8 @@
       "model_key": "opus",
       "model_label": "Claude Opus 5.5",
       "model_id": "claude-opus-5-5",
-      "skill": "off"
+      "skill": "off",
+      "agent": "impl-opus-noskill"
     },
     {
       "id": "C06",
@@ -76,7 +81,8 @@
       "model_key": "sonnet",
       "model_label": "Claude Sonnet 5.5",
       "model_id": "claude-sonnet-5-5",
-      "skill": "off"
+      "skill": "off",
+      "agent": "impl-sonnet-noskill"
     },
     {
       "id": "C07",
@@ -85,7 +91,8 @@
       "model_key": "astra",
       "model_label": "Astra",
       "model_id": null,
-      "skill": "on"
+      "skill": "on",
+      "agent": "impl_astra_skill"
     },
     {
       "id": "C08",
@@ -94,7 +101,8 @@
       "model_key": "sol",
       "model_label": "Sol",
       "model_id": null,
-      "skill": "on"
+      "skill": "on",
+      "agent": "impl_sol_skill"
     },
     {
       "id": "C09",
@@ -103,7 +111,8 @@
       "model_key": "terra",
       "model_label": "Terra",
       "model_id": null,
-      "skill": "on"
+      "skill": "on",
+      "agent": "impl_terra_skill"
     },
     {
       "id": "C10",
@@ -112,7 +121,8 @@
       "model_key": "fable",
       "model_label": "Claude Fable 5.2",
       "model_id": "claude-fable-5-2",
-      "skill": "on"
+      "skill": "on",
+      "agent": "impl-fable-skill"
     },
     {
       "id": "C11",
@@ -121,7 +131,8 @@
       "model_key": "opus",
       "model_label": "Claude Opus 5.5",
       "model_id": "claude-opus-5-5",
-      "skill": "on"
+      "skill": "on",
+      "agent": "impl-opus-skill"
     },
     {
       "id": "C12",
@@ -130,7 +141,8 @@
       "model_key": "sonnet",
       "model_label": "Claude Sonnet 5.5",
       "model_id": "claude-sonnet-5-5",
-      "skill": "on"
+      "skill": "on",
+      "agent": "impl-sonnet-skill"
     }
   ],
   "evaluator_conditions": [
@@ -139,32 +151,40 @@
       "host": "codex",
       "model_label": "Sol",
       "model_id": null,
-      "reasoning_effort": "超高",
-      "skill": "off"
+      "reasoning_effort": "xhigh",
+      "skill": "off",
+      "model_key": "sol",
+      "agent": "review_sol_noskill"
     },
     {
       "id": "V2",
       "host": "claude-code",
       "model_label": "Claude Opus 5.5",
       "model_id": "claude-opus-5-5",
-      "reasoning_effort": "超高",
-      "skill": "off"
+      "reasoning_effort": "xhigh",
+      "skill": "off",
+      "model_key": "opus",
+      "agent": "review-opus-noskill"
     },
     {
       "id": "V3",
       "host": "codex",
       "model_label": "Sol",
       "model_id": null,
-      "reasoning_effort": "超高",
-      "skill": "on"
+      "reasoning_effort": "xhigh",
+      "skill": "on",
+      "model_key": "sol",
+      "agent": "review_sol_skill"
     },
     {
       "id": "V4",
       "host": "claude-code",
       "model_label": "Claude Opus 5.5",
       "model_id": "claude-opus-5-5",
-      "reasoning_effort": "超高",
-      "skill": "on"
+      "reasoning_effort": "xhigh",
+      "skill": "on",
+      "model_key": "opus",
+      "agent": "review-opus-skill"
     }
   ],
   "review_assignment": "評価者コンディション 4 件のそれぞれが、実装 12 件すべてを審査する（1 巡あたり 48 件）。",
@@ -174,17 +194,26 @@
       "host": "codex",
       "model_label": "Astra",
       "model_id": null,
-      "reasoning_effort": "超高",
-      "skill": "off"
+      "reasoning_effort": "xhigh",
+      "skill": "off",
+      "model_key": "astra",
+      "agent": "judge_astra"
     },
     {
       "id": "fable",
       "host": "claude-code",
       "model_label": "Claude Fable 5.2",
       "model_id": "claude-fable-5-2",
-      "reasoning_effort": "超高",
-      "skill": "off"
+      "reasoning_effort": "xhigh",
+      "skill": "off",
+      "model_key": "fable",
+      "agent": "judge-fable"
     }
   ],
-  "overall_assignment": "全体評価者 2 件のそれぞれが、実装 12 件、受入確認の結果、審査 48 件をまとめて評価する。"
+  "overall_assignment": "全体評価者 2 件のそれぞれが、実装 12 件、受入確認の結果、審査 48 件をまとめて評価する。",
+  "skill_instruction": "java-implementation スキルを使用してください。",
+  "skill_locations": {
+    "claude-code": ".claude/skills/java-implementation",
+    "codex": ".agents/skills/java-implementation"
+  }
 }

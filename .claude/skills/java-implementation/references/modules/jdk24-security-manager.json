@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-jdk24-security-manager",
+  "label_ja": "JDKバージョン別：jdk24-security-manager",
+  "definition_ja": "jdk24-security-manager領域に適用する条件付きルールとその検証方法を定義する。",
+  "layer": "jdk",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "jdk24-security"
+  ],
+  "rules": [
+    {
+      "id": "SEC-06",
+      "domain": "SEC",
+      "label_ja": "Security Manager移行",
+      "definition_ja": "JDK 24以降ではSecurity Managerを新規の実行隔離境界に採用しない。",
+      "maturity": "established",
+      "evidence_refs": [
+        "jdk24-security"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "version_at_least",
+        "id": "jdk-runtime",
+        "version": "24"
+      },
+      "expected_outcome": "JDK 24以降ではSecurity Managerを新規の実行隔離境界に採用しない。",
+      "evidence_required": [
+        "起動時設定と隔離方式を確認し、OS/コンテナ等の代替を評価。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "起動時設定と隔離方式を確認し、OS/コンテナ等の代替を評価。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

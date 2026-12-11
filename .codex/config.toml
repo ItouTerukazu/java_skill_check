@@ -1,0 +1,9 @@
+# 比較評価用のプロジェクト設定。
+# サブエージェントの同時実行数と、依存ライブラリの取得・受入確認に必要なネットワークの許可を定める。
+
+[agents]
+max_threads = 3
+max_depth = 1
+
+[sandbox_workspace_write]
+network_access = true

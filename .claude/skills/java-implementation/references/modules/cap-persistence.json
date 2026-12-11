@@ -1,0 +1,108 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-cap-persistence",
+  "label_ja": "機能能力：cap-persistence",
+  "definition_ja": "cap-persistence領域に適用する条件付きルールとその検証方法を定義する。",
+  "layer": "capability",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "review",
+    "jooq",
+    "testcontainers"
+  ],
+  "rules": [
+    {
+      "id": "PERSIST-01",
+      "domain": "PERSIST",
+      "label_ja": "永続化の境界",
+      "definition_ja": "SQL、ORM、データ構造を業務要件から選ぶ。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review",
+        "jooq"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "persistence"
+      },
+      "expected_outcome": "SQL、ORM、データ構造を業務要件から選ぶ。",
+      "evidence_required": [
+        "クエリ、マッピング、データ整合性。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "クエリ、マッピング、データ整合性。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "PERSIST-02",
+      "domain": "PERSIST",
+      "label_ja": "実DBの検証",
+      "definition_ja": "モックや代替DBだけでは未確認の方言・制約を区別する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "testcontainers"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "persistence"
+      },
+      "expected_outcome": "モックや代替DBだけでは未確認の方言・制約を区別する。",
+      "evidence_required": [
+        "対象DBでの統合試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "対象DBでの統合試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "PERSIST-03",
+      "domain": "PERSIST",
+      "label_ja": "取得・更新量",
+      "definition_ja": "必要なクエリ、件数、ロック、バッチの影響を測る。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "persistence"
+      },
+      "expected_outcome": "必要なクエリ、件数、ロック、バッチの影響を測る。",
+      "evidence_required": [
+        "SQL回数、負荷、競合・境界試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "SQL回数、負荷、競合・境界試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

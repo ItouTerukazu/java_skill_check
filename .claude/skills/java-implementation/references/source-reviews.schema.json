@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Java evidence scored review ledger v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "label_ja",
+    "definition_ja",
+    "maturity",
+    "evidence_refs",
+    "status",
+    "version",
+    "weights",
+    "methodology",
+    "assessments"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "label_ja": {
+      "type": "string",
+      "minLength": 1
+    },
+    "definition_ja": {
+      "type": "string",
+      "minLength": 1
+    },
+    "maturity": {
+      "enum": [
+        "established",
+        "mature",
+        "provisional"
+      ]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "status": {
+      "enum": [
+        "active",
+        "proposed",
+        "deprecated"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "weights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authority",
+        "verifiability",
+        "impact",
+        "consistency",
+        "transparency",
+        "novelty"
+      ],
+      "properties": {
+        "authority": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "verifiability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "impact": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "consistency": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "transparency": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "novelty": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "methodology": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assessments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label_ja",
+          "definition_ja",
+          "maturity",
+          "evidence_refs",
+          "status",
+          "version",
+          "source_id",
+          "year",
+          "scores",
+          "weighted_score",
+          "decision",
+          "decision_reason",
+          "reconsider_if",
+          "assessment_level",
+          "source_limitations"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label_ja": {
+            "type": "string",
+            "minLength": 1
+          },
+          "definition_ja": {
+            "type": "string",
+            "minLength": 1
+          },
+          "maturity": {
+            "enum": [
+              "established",
+              "mature",
+              "provisional"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "status": {
+            "enum": [
+              "active",
+              "proposed",
+              "deprecated"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1900,
+            "maximum": 2100
+          },
+          "scores": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "authority",
+              "verifiability",
+              "impact",
+              "consistency",
+              "transparency",
+              "novelty"
+            ],
+            "properties": {
+              "authority": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "verifiability": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "impact": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "consistency": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "transparency": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "novelty": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              }
+            }
+          },
+          "weighted_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "decision": {
+            "enum": [
+              "adopt",
+              "experimental",
+              "reject"
+            ]
+          },
+          "decision_reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reconsider_if": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assessment_level": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_limitations": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

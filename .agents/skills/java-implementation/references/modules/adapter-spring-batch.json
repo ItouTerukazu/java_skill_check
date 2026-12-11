@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-adapter-spring-batch",
+  "label_ja": "技術固有知識：spring-batch",
+  "definition_ja": "spring-batchを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+  "layer": "adapter",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "spring-batch-restart",
+    "spring-batch-recover"
+  ],
+  "rules": [
+    {
+      "id": "ASYNC-40",
+      "domain": "ASYNC",
+      "label_ja": "Spring Batchの再開条件",
+      "definition_ja": "Spring Batch Job/Stepの再開可否と冪等性を明確化し、障害後の手動回復も含めて扱う。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-batch-restart",
+        "spring-batch-recover"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "spring-batch"
+          },
+          {
+            "op": "fact",
+            "name": "durable_work"
+          }
+        ]
+      },
+      "expected_outcome": "Spring Batch Job/Stepの再開可否と冪等性を明確化し、障害後の手動回復も含めて扱う。",
+      "evidence_required": [
+        "中断・再実行・不正な再実行の拒否試験。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "中断・再実行・不正な再実行の拒否試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "VERIFY-45",
+      "domain": "VERIFY",
+      "label_ja": "Spring BatchのStep完了と再実行",
+      "definition_ja": "完了済みStepのskipやstartLimitを契約に合わせ、再実行による重複書込みを防ぐ。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-batch-restart"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "spring-batch"
+          },
+          {
+            "op": "fact",
+            "name": "durable_work"
+          }
+        ]
+      },
+      "expected_outcome": "完了済みStepのskipやstartLimitを契約に合わせ、再実行による重複書込みを防ぐ。",
+      "evidence_required": [
+        "ジョブ再開の入力/出力件数・重複副作用の照合。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "ジョブ再開の入力/出力件数・重複副作用の照合。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

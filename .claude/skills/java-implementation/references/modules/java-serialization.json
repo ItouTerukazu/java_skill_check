@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-java-serialization",
+  "label_ja": "Java共通：java-serialization",
+  "definition_ja": "java-serialization領域に適用する条件付きルールとその検証方法を定義する。",
+  "layer": "java",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "secure"
+  ],
+  "rules": [
+    {
+      "id": "SEC-05",
+      "domain": "SEC",
+      "label_ja": "Javaデシリアライズの信頼境界",
+      "definition_ja": "信頼できない直列化データを無条件に復元せず、必要な型、サイズ、深度等を制限する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "secure"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "fact",
+            "name": "java_serialization"
+          },
+          {
+            "op": "fact",
+            "name": "external_input"
+          }
+        ]
+      },
+      "expected_outcome": "信頼できない直列化データを無条件に復元せず、必要な型、サイズ、深度等を制限する。",
+      "evidence_required": [
+        "許可対象と不正な入力に対する拒否、リソース制限を試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "許可対象と不正な入力に対する拒否、リソース制限を試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

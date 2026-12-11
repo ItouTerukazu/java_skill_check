@@ -1,0 +1,133 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-adapter-resilience4j",
+  "label_ja": "技術固有知識：resilience4j",
+  "definition_ja": "resilience4jを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+  "layer": "adapter",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "resilience4j-guide"
+  ],
+  "rules": [
+    {
+      "id": "DISTRIB-40",
+      "domain": "DISTRIB",
+      "label_ja": "Resilience4j RetryとCircuitBreaker",
+      "definition_ja": "再試行対象の副作用とCircuitBreakerの状態を区別し、無条件の再実行を避ける。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "resilience4j-guide"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "resilience4j"
+          },
+          {
+            "op": "fact",
+            "name": "external_io"
+          }
+        ]
+      },
+      "expected_outcome": "再試行対象の副作用とCircuitBreakerの状態を区別し、無条件の再実行を避ける。",
+      "evidence_required": [
+        "再試行対象例外・回数・重複副作用を試験。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "再試行対象例外・回数・重複副作用を試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "DISTRIB-41",
+      "domain": "DISTRIB",
+      "label_ja": "Resilience4j Bulkheadと容量",
+      "definition_ja": "RateLimiter/TimeLimiter/Bulkheadを下流システムの容量と期限に合わせて設定する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "resilience4j-guide"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "resilience4j"
+          },
+          {
+            "op": "fact",
+            "name": "distributed"
+          }
+        ]
+      },
+      "expected_outcome": "RateLimiter/TimeLimiter/Bulkheadを下流システムの容量と期限に合わせて設定する。",
+      "evidence_required": [
+        "同時接続・待機量・拒否率と呼出し期限を実測。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "同時接続・待機量・拒否率と呼出し期限を実測。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "DEP-52",
+      "domain": "DEP",
+      "label_ja": "Resilience4j 2系列の対応JDKを確認",
+      "definition_ja": "Resilience4j 2系列の採用にはJava 17以降の互換要件があるため、コンパイラ・target・runtimeの実効JDKと候補版を照合する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "resilience4j-guide"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "resilience4j"
+          },
+          {
+            "op": "version_at_least",
+            "id": "resilience4j",
+            "version": "2"
+          }
+        ]
+      },
+      "expected_outcome": "採用するResilience4j 2系列がターゲットJDKの互換条件を満たす。",
+      "evidence_required": [
+        "採用版・JDK互換表・実コンパイル結果"
+      ],
+      "on_fail": "候補の版またはJDKターゲットを再検討し、未検証状態を解消する。",
+      "verification_methods": [
+        {
+          "type": "compatibility_test",
+          "description_ja": "対象JDKと実ライブラリ版のビルド・起動・連携試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

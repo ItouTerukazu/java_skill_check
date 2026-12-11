@@ -1,0 +1,803 @@
+{
+  "schema_version": 2,
+  "id": "java-technology-catalog",
+  "label_ja": "Java開発の技術ドメイン辞書",
+  "definition_ja": "対象リポジトリの利用状況が確認された技術だけ読み込む条件付き技術知識の辞書。",
+  "maturity": "mature",
+  "evidence_refs": [
+    "jls13",
+    "review"
+  ],
+  "status": "proposed",
+  "version": "0.6.0",
+  "entries": [
+    {
+      "id": "jdk-compiler",
+      "label_ja": "jdk-compiler",
+      "definition_ja": "jdk-compilerの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "jdk",
+      "maturity": "mature",
+      "evidence_refs": [
+        "jls13",
+        "jdk23-ap"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-jdk23-annotation-processing",
+        "cko-dm-java-jdk-preview"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "jdk-target",
+      "label_ja": "jdk-target",
+      "definition_ja": "jdk-targetの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "jdk",
+      "maturity": "mature",
+      "evidence_refs": [
+        "jls13"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "jdk-runtime",
+      "label_ja": "jdk-runtime",
+      "definition_ja": "jdk-runtimeの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "jdk",
+      "maturity": "mature",
+      "evidence_refs": [
+        "jdk-conc",
+        "virtual"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-jdk-virtual-threads",
+        "cko-dm-java-jdk24-security-manager",
+        "cko-dm-java-jdk26-final-fields",
+        "cko-dm-java-jdk-preview"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "gradle",
+      "label_ja": "gradle",
+      "definition_ja": "gradleの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "build_tool",
+      "maturity": "mature",
+      "evidence_refs": [
+        "gradle-lock",
+        "gradle-verify"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-gradle"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "maven",
+      "label_ja": "maven",
+      "definition_ja": "mavenの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "build_tool",
+      "maturity": "mature",
+      "evidence_refs": [
+        "maven-deps",
+        "maven-repro"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-maven"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "spring-framework",
+      "label_ja": "spring-framework",
+      "definition_ja": "spring-frameworkの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "framework",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-tx",
+        "spring-proxy"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-spring-framework"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "spring-modulith",
+      "label_ja": "spring-modulith",
+      "definition_ja": "spring-modulithの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "framework",
+      "maturity": "mature",
+      "evidence_refs": [
+        "modulith"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-spring-modulith"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "kafka",
+      "label_ja": "kafka",
+      "definition_ja": "kafkaの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "middleware",
+      "maturity": "mature",
+      "evidence_refs": [
+        "apache-kafka-design"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-cap-events",
+        "cko-dm-java-adapter-kafka"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "graalvm-native-image",
+      "label_ja": "graalvm-native-image",
+      "definition_ja": "graalvm-native-imageの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "runtime",
+      "maturity": "mature",
+      "evidence_refs": [
+        "native"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-graalvm-native-image"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "spring-boot",
+      "label_ja": "spring-boot",
+      "definition_ja": "spring-bootの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "framework",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-boot-config"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-spring-boot"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "spring-security",
+      "label_ja": "spring-security",
+      "definition_ja": "spring-securityの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "framework",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-security-method"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-spring-security"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "spring-data-jpa",
+      "label_ja": "spring-data-jpa",
+      "definition_ja": "spring-data-jpaの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "framework",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-data-page",
+        "spring-data-lock"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-spring-data-jpa"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "spring-kafka",
+      "label_ja": "spring-kafka",
+      "definition_ja": "spring-kafkaの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "framework",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-kafka-eos"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-spring-kafka"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "jakarta-persistence",
+      "label_ja": "jakarta-persistence",
+      "definition_ja": "jakarta-persistenceの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "specification",
+      "maturity": "mature",
+      "evidence_refs": [
+        "jakarta-persistence32"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-jakarta-persistence"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "quarkus",
+      "label_ja": "quarkus",
+      "definition_ja": "quarkusの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "framework",
+      "maturity": "mature",
+      "evidence_refs": [
+        "quarkus-test",
+        "quarkus-native"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-quarkus"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "micronaut",
+      "label_ja": "micronaut",
+      "definition_ja": "micronautの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "framework",
+      "maturity": "mature",
+      "evidence_refs": [
+        "micronaut-di"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-micronaut"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "hibernate-orm",
+      "label_ja": "hibernate-orm",
+      "definition_ja": "hibernate-ormの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "library",
+      "maturity": "mature",
+      "evidence_refs": [
+        "hibernate-fetch"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-hibernate-orm"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "mysql",
+      "label_ja": "mysql",
+      "definition_ja": "mysqlの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "middleware",
+      "maturity": "mature",
+      "evidence_refs": [
+        "mysql-innodb"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-mysql"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "rabbitmq",
+      "label_ja": "rabbitmq",
+      "definition_ja": "rabbitmqの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "middleware",
+      "maturity": "mature",
+      "evidence_refs": [
+        "rabbitmq-confirm",
+        "rabbitmq-reliability"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-rabbitmq"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "opa",
+      "label_ja": "opa",
+      "definition_ja": "opaの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "middleware",
+      "maturity": "mature",
+      "evidence_refs": [
+        "opa-integration"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-opa"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "caffeine",
+      "label_ja": "caffeine",
+      "definition_ja": "caffeineの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "library",
+      "maturity": "mature",
+      "evidence_refs": [
+        "caffeine-eviction",
+        "caffeine-refresh"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-caffeine"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "resilience4j",
+      "label_ja": "resilience4j",
+      "definition_ja": "resilience4jの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "library",
+      "maturity": "mature",
+      "evidence_refs": [
+        "resilience4j-guide"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-resilience4j"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "jspecify",
+      "label_ja": "jspecify",
+      "definition_ja": "jspecifyの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "library",
+      "maturity": "mature",
+      "evidence_refs": [
+        "nullness"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-jspecify"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "testcontainers",
+      "label_ja": "testcontainers",
+      "definition_ja": "testcontainersの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "testing_tool",
+      "maturity": "mature",
+      "evidence_refs": [
+        "testcontainers-runtime",
+        "testcontainers-waits"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-testcontainers"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "archunit",
+      "label_ja": "archunit",
+      "definition_ja": "archunitの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "testing_tool",
+      "maturity": "mature",
+      "evidence_refs": [
+        "archunit-guide"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-archunit"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "mapstruct",
+      "label_ja": "mapstruct",
+      "definition_ja": "mapstructの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "library",
+      "maturity": "mature",
+      "evidence_refs": [
+        "mapstruct"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-mapstruct"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "openrewrite",
+      "label_ja": "openrewrite",
+      "definition_ja": "openrewriteの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "testing_tool",
+      "maturity": "mature",
+      "evidence_refs": [
+        "openrewrite-recipe"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-openrewrite"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "opentelemetry",
+      "label_ja": "opentelemetry",
+      "definition_ja": "opentelemetryの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "library",
+      "maturity": "mature",
+      "evidence_refs": [
+        "otel-instrument"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-opentelemetry"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "picocli",
+      "label_ja": "picocli",
+      "definition_ja": "picocliの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "library",
+      "maturity": "mature",
+      "evidence_refs": [
+        "picocli-guide"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-picocli"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "spring-batch",
+      "label_ja": "spring-batch",
+      "definition_ja": "spring-batchの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "framework",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-batch-restart"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-spring-batch"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    },
+    {
+      "id": "jooq",
+      "label_ja": "jooq",
+      "definition_ja": "jooqの仕様と実装契約を必要な文脈だけで参照する技術知識。",
+      "kind": "library",
+      "maturity": "mature",
+      "evidence_refs": [
+        "jooq"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "module_refs": [
+        "cko-dm-java-adapter-jooq"
+      ],
+      "activation_on": [
+        "used",
+        "candidate"
+      ],
+      "excluded_on": [
+        "absent",
+        "unknown"
+      ],
+      "supported_versions": "TBD: 実際の採用版と公式資料を照合",
+      "reconsider_when": "技術・JDK・依存関係・仕様版の変更や反証"
+    }
+  ]
+}

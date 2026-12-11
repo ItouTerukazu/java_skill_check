@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-adapter-micronaut",
+  "label_ja": "技術固有知識：micronaut",
+  "definition_ja": "micronautを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+  "layer": "adapter",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "micronaut-di",
+    "jdk23-ap"
+  ],
+  "rules": [
+    {
+      "id": "BUILD-41",
+      "domain": "BUILD",
+      "label_ja": "Micronautのコンパイル時DI",
+      "definition_ja": "MicronautのBean生成・アノテーション処理の成果物を検証し、ビルド用JDKと対象版を混同しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "micronaut-di",
+        "jdk23-ap"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "technology",
+        "id": "micronaut"
+      },
+      "expected_outcome": "MicronautのBean生成・アノテーション処理の成果物を検証し、ビルド用JDKと対象版を混同しない。",
+      "evidence_required": [
+        "clean buildとbean injectionの起動試験。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "clean buildとbean injectionの起動試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "VERIFY-41",
+      "domain": "VERIFY",
+      "label_ja": "MicronautのBean構成検証",
+      "definition_ja": "Micronautの条件付きBean・設定・生成メタデータが対象環境で解決することを検証する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "micronaut-di"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "technology",
+        "id": "micronaut"
+      },
+      "expected_outcome": "Micronautの条件付きBean・設定・生成メタデータが対象環境で解決することを検証する。",
+      "evidence_required": [
+        "構成の異なる環境でBean生成と起動結果を比較。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "構成の異なる環境でBean生成と起動結果を比較。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

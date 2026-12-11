@@ -1,0 +1,17 @@
+{
+  "status": "pending",
+  "target": "linux-x64",
+  "release_tags": [
+    "jdk-17.0.21.1+2",
+    "jdk-21.0.13.1+2",
+    "jdk-25.0.5.1+2"
+  ],
+  "reviewer": "TBD",
+  "review_date": null,
+  "evidence": [
+    "TBD: inspect each extracted JDK legal/ directory and third-party notices",
+    "TBD: verify source offering obligations and exact source archive SHA-256",
+    "TBD: review trademark and redistribution conditions"
+  ],
+  "lock_sha256": null
+}

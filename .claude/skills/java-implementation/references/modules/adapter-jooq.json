@@ -1,0 +1,86 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-adapter-jooq",
+  "label_ja": "技術固有知識：jooq",
+  "definition_ja": "jooqを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+  "layer": "adapter",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "jooq",
+    "scorecard"
+  ],
+  "rules": [
+    {
+      "id": "PERSIST-44",
+      "domain": "PERSIST",
+      "label_ja": "jOOQのSQLとスキーマ整合",
+      "definition_ja": "jOOQを採用した場合は型安全なSQLと実DBスキーマ・方言・生成モデルの版差を検証する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "jooq"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "jooq"
+          },
+          {
+            "op": "fact",
+            "name": "persistence"
+          }
+        ]
+      },
+      "expected_outcome": "jOOQを採用した場合は型安全なSQLと実DBスキーマ・方言・生成モデルの版差を検証する。",
+      "evidence_required": [
+        "実DBで生成SQL・型・Dialectの検証。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "実DBで生成SQL・型・Dialectの検証。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "DEP-40",
+      "domain": "DEP",
+      "label_ja": "jOOQ版とライセンスの適合",
+      "definition_ja": "jOOQの採用時には対象DB版・jOOQエディション・ライセンスと配布条件を確認する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "jooq",
+        "scorecard"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "technology",
+        "id": "jooq"
+      },
+      "expected_outcome": "jOOQの採用時には対象DB版・jOOQエディション・ライセンスと配布条件を確認する。",
+      "evidence_required": [
+        "対象版の公開資料・ライセンス条件・デプロイ構成の記録。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "対象版の公開資料・ライセンス条件・デプロイ構成の記録。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

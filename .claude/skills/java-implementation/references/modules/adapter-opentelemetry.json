@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-adapter-opentelemetry",
+  "label_ja": "技術固有知識：opentelemetry",
+  "definition_ja": "opentelemetryを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+  "layer": "adapter",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "otel-instrument",
+    "secure"
+  ],
+  "rules": [
+    {
+      "id": "OBS-41",
+      "domain": "OBS",
+      "label_ja": "OpenTelemetryのContext伝搬",
+      "definition_ja": "OpenTelemetryのContextがHTTP/メッセージング/スレッド間に必要なときだけ伝搬し、Span関連付けを維持する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "otel-instrument"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "opentelemetry"
+          },
+          {
+            "op": "fact",
+            "name": "service"
+          }
+        ]
+      },
+      "expected_outcome": "OpenTelemetryのContextがHTTP/メッセージング/スレッド間に必要なときだけ伝搬し、Span関連付けを維持する。",
+      "evidence_required": [
+        "分散トレース上の親子・link・属性の検証。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "分散トレース上の親子・link・属性の検証。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "OBS-42",
+      "domain": "OBS",
+      "label_ja": "観測信号と機密情報",
+      "definition_ja": "OpenTelemetry計測データの属性・ログ・伝搬情報で秘密値や過剰な個人情報を露出させない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "otel-instrument",
+        "secure"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "opentelemetry"
+          },
+          {
+            "op": "fact",
+            "name": "service"
+          }
+        ]
+      },
+      "expected_outcome": "OpenTelemetry計測データの属性・ログ・伝搬情報で秘密値や過剰な個人情報を露出させない。",
+      "evidence_required": [
+        "実トレース・ログの機密項目検査。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "実トレース・ログの機密項目検査。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

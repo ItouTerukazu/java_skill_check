@@ -1,0 +1,93 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-adapter-archunit",
+  "label_ja": "技術固有知識：archunit",
+  "definition_ja": "archunitを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+  "layer": "adapter",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "archunit-guide"
+  ],
+  "rules": [
+    {
+      "id": "MOD-40",
+      "domain": "MOD",
+      "label_ja": "ArchUnitの対象クラス確認",
+      "definition_ja": "ArchUnitルールが実クラス・パッケージに適用され、対象0件で偽陽性の合格にならないことを確認する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "archunit-guide"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "archunit"
+          },
+          {
+            "op": "fact",
+            "name": "modular"
+          }
+        ]
+      },
+      "expected_outcome": "ArchUnitルールが実クラス・パッケージに適用され、対象0件で偽陽性の合格にならないことを確認する。",
+      "evidence_required": [
+        "対象クラス数と意図的な違反を導入した回帰テスト。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "対象クラス数と意図的な違反を導入した回帰テスト。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "VERIFY-44",
+      "domain": "VERIFY",
+      "label_ja": "ArchUnitの境界ルール",
+      "definition_ja": "レイヤー・循環依存等の意図した境界に対する違反検出をコードテストに組み込む。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "archunit-guide"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "and",
+        "args": [
+          {
+            "op": "technology",
+            "id": "archunit"
+          },
+          {
+            "op": "fact",
+            "name": "modular"
+          }
+        ]
+      },
+      "expected_outcome": "レイヤー・循環依存等の意図した境界に対する違反検出をコードテストに組み込む。",
+      "evidence_required": [
+        "循環・禁止依存のfixtureによる検出試験。"
+      ],
+      "on_fail": "対象版・条件を確認し、欠落した保証を補う。修正後に実行試験で確認する。",
+      "verification_methods": [
+        {
+          "type": "technology_specific_test",
+          "description_ja": "循環・禁止依存のfixtureによる検出試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

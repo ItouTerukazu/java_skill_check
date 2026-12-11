@@ -1,0 +1,109 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-cap-cache",
+  "label_ja": "機能能力：cap-cache",
+  "definition_ja": "cap-cache領域に適用する条件付きルールとその検証方法を定義する。",
+  "layer": "capability",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "secure",
+    "http",
+    "review",
+    "caffeine"
+  ],
+  "rules": [
+    {
+      "id": "CACHE-01",
+      "domain": "CACHE",
+      "label_ja": "キャッシュ容量",
+      "definition_ja": "必要な寿命、最大容量、失効、所有を定義する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "secure"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "cache"
+      },
+      "expected_outcome": "必要な寿命、最大容量、失効、所有を定義する。",
+      "evidence_required": [
+        "飽和・期限・削除時の挙動。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "飽和・期限・削除時の挙動。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "CACHE-02",
+      "domain": "CACHE",
+      "label_ja": "整合性と認可",
+      "definition_ja": "鮮度、キー、権限スコープ、無効化を区別する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "http"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "cache"
+      },
+      "expected_outcome": "鮮度、キー、権限スコープ、無効化を区別する。",
+      "evidence_required": [
+        "異なる主体・更新前後の試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "異なる主体・更新前後の試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "CACHE-03",
+      "domain": "CACHE",
+      "label_ja": "再利用の採否",
+      "definition_ja": "既存実装、成熟ライブラリ、導入なしを比較する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "review",
+        "caffeine"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "cache"
+      },
+      "expected_outcome": "既存実装、成熟ライブラリ、導入なしを比較する。",
+      "evidence_required": [
+        "ヒット率、再計算費用、メモリ比較。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "ヒット率、再計算費用、メモリ比較。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}

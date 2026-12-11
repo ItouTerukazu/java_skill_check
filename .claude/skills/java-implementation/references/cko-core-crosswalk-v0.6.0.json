@@ -1,0 +1,1833 @@
+{
+  "meta": {
+    "id": "cko-java-technology-crosswalk",
+    "name": "Javaドメイン知識と汎用Coreの対応（暫定）",
+    "version": "0.6.0",
+    "generated_at": "2026-12-10",
+    "iri_prefix": "TBD",
+    "iri_tbd_reason": "組織横断Upper/Coreの公式IRIが未確定。exactMatchを断定しない。",
+    "research_tasks": [
+      "Rust版のUpper/Coreとの意味域を比較",
+      "SKOS/PROV-Oへのmapping_relationを監査",
+      "IRI割当後にSHACLによる検査"
+    ]
+  },
+  "upper_categories": [
+    {
+      "id": "cko:Entity",
+      "label_ja": "実体",
+      "definition_ja": "識別可能な対象。",
+      "maturity": "provisional",
+      "status": "proposed",
+      "version": "0.6.0",
+      "evidence_refs": [
+        "jdk-lang",
+        "jdk-util",
+        "jls13"
+      ],
+      "mapped_domains": [
+        "TYPE",
+        "COLLECTION",
+        "DOMAIN"
+      ],
+      "mapping_relation": "closeMatch",
+      "linked_module_refs": [
+        "cko-dm-java-software-design",
+        "cko-dm-java-java-language"
+      ],
+      "iri_status": "TBD: external namespace not yet established"
+    },
+    {
+      "id": "cko:ActorRoleOrganization",
+      "label_ja": "主体・役割・組織",
+      "definition_ja": "行為の主体と責務。",
+      "maturity": "provisional",
+      "status": "proposed",
+      "version": "0.6.0",
+      "evidence_refs": [
+        "secure",
+        "owasp-bola",
+        "jdk24-security"
+      ],
+      "mapped_domains": [
+        "SEC",
+        "OBS"
+      ],
+      "mapping_relation": "closeMatch",
+      "linked_module_refs": [
+        "cko-dm-java-software-governance",
+        "cko-dm-java-java-serialization",
+        "cko-dm-java-cap-observability",
+        "cko-dm-java-jdk24-security-manager",
+        "cko-dm-java-adapter-spring-boot",
+        "cko-dm-java-adapter-spring-security",
+        "cko-dm-java-adapter-opa",
+        "cko-dm-java-adapter-opentelemetry"
+      ],
+      "iri_status": "TBD: external namespace not yet established"
+    },
+    {
+      "id": "cko:ArtifactRepresentation",
+      "label_ja": "成果物・表現",
+      "definition_ja": "生成・配布・表示する成果物。",
+      "maturity": "provisional",
+      "status": "proposed",
+      "version": "0.6.0",
+      "evidence_refs": [
+        "generator",
+        "oas",
+        "review"
+      ],
+      "mapped_domains": [
+        "GEN",
+        "BUILD",
+        "STORAGE"
+      ],
+      "mapping_relation": "closeMatch",
+      "linked_module_refs": [
+        "cko-dm-java-software-verification",
+        "cko-dm-java-java-runtime",
+        "cko-dm-java-cap-generation",
+        "cko-dm-java-adapter-gradle",
+        "cko-dm-java-adapter-maven",
+        "cko-dm-java-jdk23-annotation-processing",
+        "cko-dm-java-jdk26-final-fields",
+        "cko-dm-java-adapter-spring-boot",
+        "cko-dm-java-adapter-micronaut",
+        "cko-dm-java-adapter-mapstruct"
+      ],
+      "iri_status": "TBD: external namespace not yet established"
+    },
+    {
+      "id": "cko:ProcessActivity",
+      "label_ja": "プロセス・活動",
+      "definition_ja": "処理・実行・入出力の活動。",
+      "maturity": "provisional",
+      "status": "proposed",
+      "version": "0.6.0",
+      "evidence_refs": [
+        "jdk-conc",
+        "http",
+        "es"
+      ],
+      "mapped_domains": [
+        "ASYNC",
+        "IO",
+        "CONC"
+      ],
+      "mapping_relation": "closeMatch",
+      "linked_module_refs": [
+        "cko-dm-java-java-language",
+        "cko-dm-java-java-runtime",
+        "cko-dm-java-cap-async",
+        "cko-dm-java-jdk-virtual-threads",
+        "cko-dm-java-adapter-spring-batch"
+      ],
+      "iri_status": "TBD: external namespace not yet established"
+    },
+    {
+      "id": "cko:RuleNormControl",
+      "label_ja": "規則・規範・統制",
+      "definition_ja": "要求や実装を制約する規則。",
+      "maturity": "provisional",
+      "status": "proposed",
+      "version": "0.6.0",
+      "evidence_refs": [
+        "review",
+        "jls13",
+        "secure"
+      ],
+      "mapped_domains": [
+        "CONTRACT",
+        "DEP"
+      ],
+      "mapping_relation": "closeMatch",
+      "linked_module_refs": [
+        "cko-dm-java-software-design",
+        "cko-dm-java-software-governance",
+        "cko-dm-java-adapter-gradle",
+        "cko-dm-java-adapter-maven",
+        "cko-dm-java-adapter-resilience4j",
+        "cko-dm-java-adapter-jooq"
+      ],
+      "iri_status": "TBD: external namespace not yet established"
+    },
+    {
+      "id": "cko:EvidenceSourceClaim",
+      "label_ja": "根拠・出典・主張",
+      "definition_ja": "検証可能性と出典を付ける。",
+      "maturity": "provisional",
+      "status": "proposed",
+      "version": "0.6.0",
+      "evidence_refs": [
+        "review",
+        "testcontainers",
+        "archunit"
+      ],
+      "mapped_domains": [
+        "VERIFY"
+      ],
+      "mapping_relation": "closeMatch",
+      "linked_module_refs": [
+        "cko-dm-java-software-verification",
+        "cko-dm-java-adapter-quarkus",
+        "cko-dm-java-adapter-micronaut",
+        "cko-dm-java-adapter-testcontainers",
+        "cko-dm-java-adapter-archunit",
+        "cko-dm-java-adapter-spring-batch"
+      ],
+      "iri_status": "TBD: external namespace not yet established"
+    },
+    {
+      "id": "cko:DecisionGovernance",
+      "label_ja": "意思決定・統治",
+      "definition_ja": "選択・権限・再検討の管理。",
+      "maturity": "provisional",
+      "status": "proposed",
+      "version": "0.6.0",
+      "evidence_refs": [
+        "review",
+        "cqrs",
+        "quarkus"
+      ],
+      "mapped_domains": [
+        "ARCH",
+        "LIB"
+      ],
+      "mapping_relation": "closeMatch",
+      "linked_module_refs": [
+        "cko-dm-java-software-design",
+        "cko-dm-java-software-governance"
+      ],
+      "iri_status": "TBD: external namespace not yet established"
+    },
+    {
+      "id": "cko:MetricMeasurementBenchmark",
+      "label_ja": "指標・測定・比較",
+      "definition_ja": "効果を評価する測定方法。",
+      "maturity": "provisional",
+      "status": "proposed",
+      "version": "0.6.0",
+      "evidence_refs": [
+        "jmh",
+        "review"
+      ],
+      "mapped_domains": [
+        "PERF"
+      ],
+      "mapping_relation": "closeMatch",
+      "linked_module_refs": [
+        "cko-dm-java-java-runtime",
+        "cko-dm-java-adapter-hibernate-orm"
+      ],
+      "iri_status": "TBD: external namespace not yet established"
+    },
+    {
+      "id": "cko:RiskUncertaintyHazard",
+      "label_ja": "リスク・不確実性・危害",
+      "definition_ja": "失敗時の影響と不確実性。",
+      "maturity": "provisional",
+      "status": "proposed",
+      "version": "0.6.0",
+      "evidence_refs": [
+        "review",
+        "jdk-lang",
+        "jdk-conc"
+      ],
+      "mapped_domains": [
+        "ERROR",
+        "RUNTIME"
+      ],
+      "mapping_relation": "closeMatch",
+      "linked_module_refs": [
+        "cko-dm-java-software-correctness",
+        "cko-dm-java-java-runtime",
+        "cko-dm-java-cap-native",
+        "cko-dm-java-adapter-graalvm-native-image",
+        "cko-dm-java-jdk-preview",
+        "cko-dm-java-adapter-quarkus",
+        "cko-dm-java-adapter-picocli"
+      ],
+      "iri_status": "TBD: external namespace not yet established"
+    },
+    {
+      "id": "cko:InterfaceProtocolInteroperability",
+      "label_ja": "接続・プロトコル・相互運用",
+      "definition_ja": "外部契約やモジュールの互換性。",
+      "maturity": "provisional",
+      "status": "proposed",
+      "version": "0.6.0",
+      "evidence_refs": [
+        "http",
+        "oas",
+        "problem"
+      ],
+      "mapped_domains": [
+        "API",
+        "MOD"
+      ],
+      "mapping_relation": "closeMatch",
+      "linked_module_refs": [
+        "cko-dm-java-software-design",
+        "cko-dm-java-cap-interface",
+        "cko-dm-java-adapter-spring-modulith",
+        "cko-dm-java-adapter-archunit",
+        "cko-dm-java-adapter-picocli"
+      ],
+      "iri_status": "TBD: external namespace not yet established"
+    },
+    {
+      "id": "cko:DataInformationKnowledge",
+      "label_ja": "データ・情報・知識",
+      "definition_ja": "値、永続性、トランザクションの意味。",
+      "maturity": "provisional",
+      "status": "proposed",
+      "version": "0.6.0",
+      "evidence_refs": [
+        "decimal",
+        "time",
+        "secure"
+      ],
+      "mapped_domains": [
+        "DATA",
+        "PERSIST",
+        "TX"
+      ],
+      "mapping_relation": "closeMatch",
+      "linked_module_refs": [
+        "cko-dm-java-software-correctness",
+        "cko-dm-java-cap-persistence",
+        "cko-dm-java-cap-transactions",
+        "cko-dm-java-adapter-spring-framework",
+        "cko-dm-java-adapter-spring-data-jpa",
+        "cko-dm-java-adapter-jakarta-persistence",
+        "cko-dm-java-adapter-hibernate-orm",
+        "cko-dm-java-adapter-mysql",
+        "cko-dm-java-adapter-jooq"
+      ],
+      "iri_status": "TBD: external namespace not yet established"
+    },
+    {
+      "id": "cko:ModelTheoryMethod",
+      "label_ja": "モデル・理論・方法",
+      "definition_ja": "処理方式・分散モデル等の記述。",
+      "maturity": "provisional",
+      "status": "proposed",
+      "version": "0.6.0",
+      "evidence_refs": [
+        "review",
+        "jmh",
+        "secure"
+      ],
+      "mapped_domains": [
+        "ALG",
+        "CACHE",
+        "EVENT",
+        "DISTRIB"
+      ],
+      "mapping_relation": "closeMatch",
+      "linked_module_refs": [
+        "cko-dm-java-software-correctness",
+        "cko-dm-java-cap-cache",
+        "cko-dm-java-cap-events",
+        "cko-dm-java-cap-distributed",
+        "cko-dm-java-adapter-kafka",
+        "cko-dm-java-adapter-spring-kafka",
+        "cko-dm-java-adapter-rabbitmq",
+        "cko-dm-java-adapter-caffeine",
+        "cko-dm-java-adapter-resilience4j"
+      ],
+      "iri_status": "TBD: external namespace not yet established"
+    },
+    {
+      "id": "cko:ValueOutcomeImpact",
+      "label_ja": "価値・結果・影響",
+      "definition_ja": "保守性・資源・品質への影響。",
+      "maturity": "provisional",
+      "status": "proposed",
+      "version": "0.6.0",
+      "evidence_refs": [
+        "jls13",
+        "review",
+        "openrewrite"
+      ],
+      "mapped_domains": [
+        "MAINT",
+        "NULL",
+        "MEM"
+      ],
+      "mapping_relation": "closeMatch",
+      "linked_module_refs": [
+        "cko-dm-java-software-verification",
+        "cko-dm-java-java-language",
+        "cko-dm-java-java-runtime",
+        "cko-dm-java-jdk-migration",
+        "cko-dm-java-adapter-jspecify",
+        "cko-dm-java-adapter-openrewrite"
+      ],
+      "iri_status": "TBD: external namespace not yet established"
+    }
+  ],
+  "domain_modules": [
+    {
+      "id": "cko-dm-java-software-design",
+      "label_ja": "共通ソフトウェア：software-design",
+      "definition_ja": "software-design領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "review",
+        "cqrs",
+        "quarkus",
+        "archunit",
+        "es",
+        "jls13",
+        "secure"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "core",
+      "module_path": "modules/software-design.json",
+      "coverage_domains": [
+        "ARCH",
+        "MOD",
+        "DOMAIN",
+        "CONTRACT"
+      ],
+      "rule_ids": [
+        "ARCH-01",
+        "ARCH-02",
+        "ARCH-03",
+        "ARCH-04",
+        "MOD-01",
+        "MOD-02",
+        "DOMAIN-01",
+        "DOMAIN-02",
+        "DOMAIN-03",
+        "CONTRACT-01",
+        "CONTRACT-02",
+        "CONTRACT-03",
+        "ARCH-05"
+      ],
+      "upper_category_refs": [
+        "cko:Entity",
+        "cko:RuleNormControl",
+        "cko:DecisionGovernance",
+        "cko:InterfaceProtocolInteroperability"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-software-correctness",
+      "label_ja": "共通ソフトウェア：software-correctness",
+      "definition_ja": "software-correctness領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "review",
+        "jdk-lang",
+        "jdk-conc",
+        "decimal",
+        "time",
+        "secure",
+        "jmh"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "core",
+      "module_path": "modules/software-correctness.json",
+      "coverage_domains": [
+        "ERROR",
+        "DATA",
+        "ALG"
+      ],
+      "rule_ids": [
+        "ERROR-01",
+        "ERROR-02",
+        "ERROR-03",
+        "DATA-01",
+        "DATA-02",
+        "DATA-03",
+        "ALG-01",
+        "ALG-02",
+        "ALG-03"
+      ],
+      "upper_category_refs": [
+        "cko:RiskUncertaintyHazard",
+        "cko:DataInformationKnowledge",
+        "cko:ModelTheoryMethod"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-software-governance",
+      "label_ja": "共通ソフトウェア：software-governance",
+      "definition_ja": "software-governance領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "secure",
+        "maven-deps",
+        "review",
+        "picocli",
+        "scorecard",
+        "jmh",
+        "jls13",
+        "spring-batch",
+        "owasp-bola",
+        "gradle-verify"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "core",
+      "module_path": "modules/software-governance.json",
+      "coverage_domains": [
+        "SEC",
+        "DEP",
+        "LIB"
+      ],
+      "rule_ids": [
+        "SEC-01",
+        "SEC-02",
+        "SEC-03",
+        "DEP-01",
+        "LIB-01",
+        "LIB-02",
+        "LIB-03",
+        "LIB-04",
+        "LIB-05",
+        "LIB-06",
+        "LIB-07",
+        "LIB-08",
+        "LIB-09",
+        "LIB-10",
+        "LIB-11",
+        "LIB-12",
+        "LIB-13",
+        "LIB-14",
+        "LIB-15",
+        "SEC-04",
+        "DEP-04"
+      ],
+      "upper_category_refs": [
+        "cko:ActorRoleOrganization",
+        "cko:RuleNormControl",
+        "cko:DecisionGovernance"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-software-verification",
+      "label_ja": "共通ソフトウェア：software-verification",
+      "definition_ja": "software-verification領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "secure",
+        "gradle-offline",
+        "review",
+        "testcontainers",
+        "archunit",
+        "jls13",
+        "openrewrite",
+        "es",
+        "oracle-survey",
+        "saga"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "core",
+      "module_path": "modules/software-verification.json",
+      "coverage_domains": [
+        "STORAGE",
+        "VERIFY",
+        "MAINT"
+      ],
+      "rule_ids": [
+        "STORAGE-01",
+        "STORAGE-02",
+        "STORAGE-03",
+        "VERIFY-01",
+        "VERIFY-02",
+        "VERIFY-03",
+        "VERIFY-04",
+        "MAINT-01",
+        "MAINT-02",
+        "MAINT-03",
+        "VERIFY-05",
+        "VERIFY-06",
+        "VERIFY-07",
+        "VERIFY-08"
+      ],
+      "upper_category_refs": [
+        "cko:ArtifactRepresentation",
+        "cko:EvidenceSourceClaim",
+        "cko:ValueOutcomeImpact"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-java-language",
+      "label_ja": "Java共通：java-language",
+      "definition_ja": "java-language領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "jdk-lang",
+        "jdk-util",
+        "jls13",
+        "nullness",
+        "jdk-conc",
+        "close",
+        "secure",
+        "jdk17-string-charset",
+        "jdk17-charset-decoder",
+        "jdk17-charset-encoder",
+        "jdk17-base64-decoder",
+        "rfc4648"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "java",
+      "module_path": "modules/java-language.json",
+      "coverage_domains": [
+        "TYPE",
+        "NULL",
+        "COLLECTION",
+        "IO"
+      ],
+      "rule_ids": [
+        "TYPE-01",
+        "TYPE-02",
+        "TYPE-03",
+        "NULL-01",
+        "NULL-02",
+        "NULL-03",
+        "COLLECTION-01",
+        "COLLECTION-02",
+        "COLLECTION-03",
+        "IO-01",
+        "IO-02",
+        "IO-03",
+        "TYPE-04",
+        "TYPE-05",
+        "IO-04"
+      ],
+      "upper_category_refs": [
+        "cko:Entity",
+        "cko:ProcessActivity",
+        "cko:ValueOutcomeImpact"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-java-runtime",
+      "label_ja": "Java共通：java-runtime",
+      "definition_ja": "java-runtime領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "jls17",
+        "jdk-conc",
+        "secure",
+        "jmh",
+        "review",
+        "gradle-toolchain",
+        "gradle-offline",
+        "maven-independent"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "java",
+      "module_path": "modules/java-runtime.json",
+      "coverage_domains": [
+        "CONC",
+        "MEM",
+        "PERF",
+        "BUILD",
+        "RUNTIME"
+      ],
+      "rule_ids": [
+        "CONC-01",
+        "CONC-02",
+        "MEM-01",
+        "MEM-02",
+        "MEM-03",
+        "PERF-01",
+        "PERF-02",
+        "PERF-03",
+        "BUILD-01",
+        "BUILD-05",
+        "RUNTIME-03",
+        "BUILD-07"
+      ],
+      "upper_category_refs": [
+        "cko:ArtifactRepresentation",
+        "cko:ProcessActivity",
+        "cko:MetricMeasurementBenchmark",
+        "cko:RiskUncertaintyHazard",
+        "cko:ValueOutcomeImpact"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-java-serialization",
+      "label_ja": "Java共通：java-serialization",
+      "definition_ja": "java-serialization領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "secure"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "java",
+      "module_path": "modules/java-serialization.json",
+      "coverage_domains": [
+        "SEC"
+      ],
+      "rule_ids": [
+        "SEC-05"
+      ],
+      "upper_category_refs": [
+        "cko:ActorRoleOrganization"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-cap-generation",
+      "label_ja": "機能能力：cap-generation",
+      "definition_ja": "cap-generation領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "generator",
+        "oas",
+        "review",
+        "mapstruct"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "capability",
+      "module_path": "modules/cap-generation.json",
+      "coverage_domains": [
+        "GEN"
+      ],
+      "rule_ids": [
+        "GEN-01",
+        "GEN-02",
+        "GEN-03",
+        "GEN-04"
+      ],
+      "upper_category_refs": [
+        "cko:ArtifactRepresentation"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-cap-async",
+      "label_ja": "機能能力：cap-async",
+      "definition_ja": "cap-async領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "jdk-conc",
+        "http",
+        "es"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "capability",
+      "module_path": "modules/cap-async.json",
+      "coverage_domains": [
+        "ASYNC"
+      ],
+      "rule_ids": [
+        "ASYNC-01",
+        "ASYNC-02",
+        "ASYNC-03"
+      ],
+      "upper_category_refs": [
+        "cko:ProcessActivity"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-cap-cache",
+      "label_ja": "機能能力：cap-cache",
+      "definition_ja": "cap-cache領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "secure",
+        "http",
+        "review",
+        "caffeine"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "capability",
+      "module_path": "modules/cap-cache.json",
+      "coverage_domains": [
+        "CACHE"
+      ],
+      "rule_ids": [
+        "CACHE-01",
+        "CACHE-02",
+        "CACHE-03"
+      ],
+      "upper_category_refs": [
+        "cko:ModelTheoryMethod"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-cap-persistence",
+      "label_ja": "機能能力：cap-persistence",
+      "definition_ja": "cap-persistence領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "review",
+        "jooq",
+        "testcontainers"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "capability",
+      "module_path": "modules/cap-persistence.json",
+      "coverage_domains": [
+        "PERSIST"
+      ],
+      "rule_ids": [
+        "PERSIST-01",
+        "PERSIST-02",
+        "PERSIST-03"
+      ],
+      "upper_category_refs": [
+        "cko:DataInformationKnowledge"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-cap-transactions",
+      "label_ja": "機能能力：cap-transactions",
+      "definition_ja": "cap-transactions領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "saga",
+        "review"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "capability",
+      "module_path": "modules/cap-transactions.json",
+      "coverage_domains": [
+        "TX"
+      ],
+      "rule_ids": [
+        "TX-01",
+        "TX-03"
+      ],
+      "upper_category_refs": [
+        "cko:DataInformationKnowledge"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-cap-events",
+      "label_ja": "機能能力：cap-events",
+      "definition_ja": "cap-events領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "asyncapi",
+        "es"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "capability",
+      "module_path": "modules/cap-events.json",
+      "coverage_domains": [
+        "EVENT"
+      ],
+      "rule_ids": [
+        "EVENT-01",
+        "EVENT-02",
+        "EVENT-03",
+        "EVENT-04"
+      ],
+      "upper_category_refs": [
+        "cko:ModelTheoryMethod"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-cap-distributed",
+      "label_ja": "機能能力：cap-distributed",
+      "definition_ja": "cap-distributed領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "saga",
+        "secure",
+        "resilience4j",
+        "cqrs"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "capability",
+      "module_path": "modules/cap-distributed.json",
+      "coverage_domains": [
+        "DISTRIB"
+      ],
+      "rule_ids": [
+        "DISTRIB-01",
+        "DISTRIB-02",
+        "DISTRIB-03"
+      ],
+      "upper_category_refs": [
+        "cko:ModelTheoryMethod"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-cap-interface",
+      "label_ja": "機能能力：cap-interface",
+      "definition_ja": "cap-interface領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "http",
+        "oas",
+        "problem",
+        "review"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "capability",
+      "module_path": "modules/cap-interface.json",
+      "coverage_domains": [
+        "API"
+      ],
+      "rule_ids": [
+        "API-01",
+        "API-02",
+        "API-03",
+        "API-04",
+        "API-05"
+      ],
+      "upper_category_refs": [
+        "cko:InterfaceProtocolInteroperability"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-cap-observability",
+      "label_ja": "機能能力：cap-observability",
+      "definition_ja": "cap-observability領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "otel",
+        "secure"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "capability",
+      "module_path": "modules/cap-observability.json",
+      "coverage_domains": [
+        "OBS"
+      ],
+      "rule_ids": [
+        "OBS-01",
+        "OBS-02",
+        "OBS-03"
+      ],
+      "upper_category_refs": [
+        "cko:ActorRoleOrganization"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-cap-native",
+      "label_ja": "機能能力：cap-native",
+      "definition_ja": "cap-native領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "jmh"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "capability",
+      "module_path": "modules/cap-native.json",
+      "coverage_domains": [
+        "RUNTIME"
+      ],
+      "rule_ids": [
+        "RUNTIME-02"
+      ],
+      "upper_category_refs": [
+        "cko:RiskUncertaintyHazard"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-graalvm-native-image",
+      "label_ja": "GraalVM Native Image実装アダプター",
+      "definition_ja": "GraalVM Native Imageの到達可能性・動的機能に関する実装・検証を適用時だけ参照する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "native"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-graalvm-native-image.json",
+      "coverage_domains": [
+        "RUNTIME"
+      ],
+      "rule_ids": [
+        "RUNTIME-01",
+        "RUNTIME-50"
+      ],
+      "upper_category_refs": [
+        "cko:RiskUncertaintyHazard"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-spring-framework",
+      "label_ja": "技術実装：adapter-spring-framework",
+      "definition_ja": "adapter-spring-framework領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-tx",
+        "spring-rollback",
+        "spring-proxy"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-spring-framework.json",
+      "coverage_domains": [
+        "TX"
+      ],
+      "rule_ids": [
+        "TX-02",
+        "TX-50",
+        "TX-51"
+      ],
+      "upper_category_refs": [
+        "cko:DataInformationKnowledge"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-spring-modulith",
+      "label_ja": "技術実装：adapter-spring-modulith",
+      "definition_ja": "adapter-spring-modulith領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "modulith"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-spring-modulith.json",
+      "coverage_domains": [
+        "MOD"
+      ],
+      "rule_ids": [
+        "MOD-03",
+        "MOD-50"
+      ],
+      "upper_category_refs": [
+        "cko:InterfaceProtocolInteroperability"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-kafka",
+      "label_ja": "技術実装：adapter-kafka",
+      "definition_ja": "adapter-kafka領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "kafka",
+        "apache-kafka-design"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-kafka.json",
+      "coverage_domains": [
+        "EVENT"
+      ],
+      "rule_ids": [
+        "EVENT-05",
+        "EVENT-50",
+        "EVENT-51"
+      ],
+      "upper_category_refs": [
+        "cko:ModelTheoryMethod"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-gradle",
+      "label_ja": "技術実装：adapter-gradle",
+      "definition_ja": "adapter-gradle領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "gradle-lock",
+        "gradle-verify",
+        "gradle-cache",
+        "gradle-config",
+        "gradle-config-detail"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-gradle.json",
+      "coverage_domains": [
+        "DEP",
+        "BUILD"
+      ],
+      "rule_ids": [
+        "DEP-02",
+        "DEP-03",
+        "BUILD-02",
+        "BUILD-03",
+        "DEP-50",
+        "BUILD-50"
+      ],
+      "upper_category_refs": [
+        "cko:ArtifactRepresentation",
+        "cko:RuleNormControl"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-maven",
+      "label_ja": "技術実装：adapter-maven",
+      "definition_ja": "adapter-maven領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "maven-repro",
+        "maven-deps-detail"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-maven.json",
+      "coverage_domains": [
+        "BUILD",
+        "DEP"
+      ],
+      "rule_ids": [
+        "BUILD-04",
+        "DEP-51",
+        "BUILD-51"
+      ],
+      "upper_category_refs": [
+        "cko:ArtifactRepresentation",
+        "cko:RuleNormControl"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-jdk-virtual-threads",
+      "label_ja": "JDKバージョン別：jdk-virtual-threads",
+      "definition_ja": "jdk-virtual-threads領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "virtual",
+        "jdk-conc",
+        "jdk24-migration"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "jdk",
+      "module_path": "modules/jdk-virtual-threads.json",
+      "coverage_domains": [
+        "CONC"
+      ],
+      "rule_ids": [
+        "CONC-03",
+        "CONC-04",
+        "CONC-05"
+      ],
+      "upper_category_refs": [
+        "cko:ProcessActivity"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-jdk23-annotation-processing",
+      "label_ja": "JDKバージョン別：jdk23-annotation-processing",
+      "definition_ja": "jdk23-annotation-processing領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "jdk23-ap"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "jdk",
+      "module_path": "modules/jdk23-annotation-processing.json",
+      "coverage_domains": [
+        "BUILD"
+      ],
+      "rule_ids": [
+        "BUILD-06"
+      ],
+      "upper_category_refs": [
+        "cko:ArtifactRepresentation"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-jdk24-security-manager",
+      "label_ja": "JDKバージョン別：jdk24-security-manager",
+      "definition_ja": "jdk24-security-manager領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "jdk24-security"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "jdk",
+      "module_path": "modules/jdk24-security-manager.json",
+      "coverage_domains": [
+        "SEC"
+      ],
+      "rule_ids": [
+        "SEC-06"
+      ],
+      "upper_category_refs": [
+        "cko:ActorRoleOrganization"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-jdk26-final-fields",
+      "label_ja": "JDKバージョン別：jdk26-final-fields",
+      "definition_ja": "jdk26-final-fields領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "jdk26-final"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "jdk",
+      "module_path": "modules/jdk26-final-fields.json",
+      "coverage_domains": [
+        "BUILD"
+      ],
+      "rule_ids": [
+        "BUILD-08"
+      ],
+      "upper_category_refs": [
+        "cko:ArtifactRepresentation"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-jdk-migration",
+      "label_ja": "JDKバージョン別：jdk-migration",
+      "definition_ja": "jdk-migration領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "jls13",
+        "jdk23-ap",
+        "jdk26-final"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "jdk",
+      "module_path": "modules/jdk-migration.json",
+      "coverage_domains": [
+        "MAINT"
+      ],
+      "rule_ids": [
+        "MAINT-04"
+      ],
+      "upper_category_refs": [
+        "cko:ValueOutcomeImpact"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-jdk-preview",
+      "label_ja": "実験技術：jdk-preview",
+      "definition_ja": "jdk-preview領域に適用する条件付きルールとその検証方法を定義する。",
+      "maturity": "provisional",
+      "evidence_refs": [
+        "jdk-lang"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "experimental",
+      "module_path": "modules/jdk-preview.json",
+      "coverage_domains": [
+        "RUNTIME"
+      ],
+      "rule_ids": [
+        "RUNTIME-04"
+      ],
+      "upper_category_refs": [
+        "cko:RiskUncertaintyHazard"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-spring-boot",
+      "label_ja": "技術固有知識：spring-boot",
+      "definition_ja": "spring-bootを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-boot-config",
+        "secure"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-spring-boot.json",
+      "coverage_domains": [
+        "BUILD",
+        "SEC"
+      ],
+      "rule_ids": [
+        "BUILD-40",
+        "SEC-50"
+      ],
+      "upper_category_refs": [
+        "cko:ActorRoleOrganization",
+        "cko:ArtifactRepresentation"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-spring-security",
+      "label_ja": "技術固有知識：spring-security",
+      "definition_ja": "spring-securityを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-security-method",
+        "owasp-bola"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-spring-security.json",
+      "coverage_domains": [
+        "SEC"
+      ],
+      "rule_ids": [
+        "SEC-40",
+        "SEC-41"
+      ],
+      "upper_category_refs": [
+        "cko:ActorRoleOrganization"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-spring-data-jpa",
+      "label_ja": "技術固有知識：spring-data-jpa",
+      "definition_ja": "spring-data-jpaを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-data-page",
+        "spring-data-lock",
+        "jakarta-persistence32"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-spring-data-jpa.json",
+      "coverage_domains": [
+        "PERSIST",
+        "TX"
+      ],
+      "rule_ids": [
+        "PERSIST-40",
+        "TX-40"
+      ],
+      "upper_category_refs": [
+        "cko:DataInformationKnowledge"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-spring-kafka",
+      "label_ja": "技術固有知識：spring-kafka",
+      "definition_ja": "spring-kafkaを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-kafka-eos",
+        "apache-kafka-design"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-spring-kafka.json",
+      "coverage_domains": [
+        "EVENT"
+      ],
+      "rule_ids": [
+        "EVENT-40",
+        "EVENT-41"
+      ],
+      "upper_category_refs": [
+        "cko:ModelTheoryMethod"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-jakarta-persistence",
+      "label_ja": "技術固有知識：jakarta-persistence",
+      "definition_ja": "jakarta-persistenceを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "jakarta-persistence32"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-jakarta-persistence.json",
+      "coverage_domains": [
+        "PERSIST",
+        "TX"
+      ],
+      "rule_ids": [
+        "PERSIST-41",
+        "TX-41"
+      ],
+      "upper_category_refs": [
+        "cko:DataInformationKnowledge"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-quarkus",
+      "label_ja": "技術固有知識：quarkus",
+      "definition_ja": "quarkusを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "quarkus-test",
+        "quarkus-native"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-quarkus.json",
+      "coverage_domains": [
+        "VERIFY",
+        "RUNTIME"
+      ],
+      "rule_ids": [
+        "VERIFY-40",
+        "RUNTIME-40"
+      ],
+      "upper_category_refs": [
+        "cko:EvidenceSourceClaim",
+        "cko:RiskUncertaintyHazard"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-micronaut",
+      "label_ja": "技術固有知識：micronaut",
+      "definition_ja": "micronautを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "micronaut-di",
+        "jdk23-ap"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-micronaut.json",
+      "coverage_domains": [
+        "BUILD",
+        "VERIFY"
+      ],
+      "rule_ids": [
+        "BUILD-41",
+        "VERIFY-41"
+      ],
+      "upper_category_refs": [
+        "cko:ArtifactRepresentation",
+        "cko:EvidenceSourceClaim"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-hibernate-orm",
+      "label_ja": "技術固有知識：hibernate-orm",
+      "definition_ja": "hibernate-ormを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "hibernate-fetch"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-hibernate-orm.json",
+      "coverage_domains": [
+        "PERSIST",
+        "PERF"
+      ],
+      "rule_ids": [
+        "PERSIST-42",
+        "PERF-40"
+      ],
+      "upper_category_refs": [
+        "cko:MetricMeasurementBenchmark",
+        "cko:DataInformationKnowledge"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-mysql",
+      "label_ja": "技術固有知識：mysql",
+      "definition_ja": "mysqlを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "mysql-innodb"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-mysql.json",
+      "coverage_domains": [
+        "TX",
+        "PERSIST"
+      ],
+      "rule_ids": [
+        "TX-42",
+        "PERSIST-43"
+      ],
+      "upper_category_refs": [
+        "cko:DataInformationKnowledge"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-rabbitmq",
+      "label_ja": "技術固有知識：rabbitmq",
+      "definition_ja": "rabbitmqを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "rabbitmq-confirm",
+        "rabbitmq-reliability"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-rabbitmq.json",
+      "coverage_domains": [
+        "EVENT"
+      ],
+      "rule_ids": [
+        "EVENT-42",
+        "EVENT-43"
+      ],
+      "upper_category_refs": [
+        "cko:ModelTheoryMethod"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-opa",
+      "label_ja": "技術固有知識：opa",
+      "definition_ja": "opaを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "opa-integration",
+        "owasp-bola"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-opa.json",
+      "coverage_domains": [
+        "SEC"
+      ],
+      "rule_ids": [
+        "SEC-42",
+        "SEC-43"
+      ],
+      "upper_category_refs": [
+        "cko:ActorRoleOrganization"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-caffeine",
+      "label_ja": "技術固有知識：caffeine",
+      "definition_ja": "caffeineを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "caffeine-eviction",
+        "caffeine-refresh"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-caffeine.json",
+      "coverage_domains": [
+        "CACHE"
+      ],
+      "rule_ids": [
+        "CACHE-40",
+        "CACHE-41"
+      ],
+      "upper_category_refs": [
+        "cko:ModelTheoryMethod"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-resilience4j",
+      "label_ja": "技術固有知識：resilience4j",
+      "definition_ja": "resilience4jを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "resilience4j-guide"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-resilience4j.json",
+      "coverage_domains": [
+        "DISTRIB",
+        "DEP"
+      ],
+      "rule_ids": [
+        "DISTRIB-40",
+        "DISTRIB-41",
+        "DEP-52"
+      ],
+      "upper_category_refs": [
+        "cko:RuleNormControl",
+        "cko:ModelTheoryMethod"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-jspecify",
+      "label_ja": "技術固有知識：jspecify",
+      "definition_ja": "jspecifyを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "nullness"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-jspecify.json",
+      "coverage_domains": [
+        "NULL"
+      ],
+      "rule_ids": [
+        "NULL-40",
+        "NULL-41"
+      ],
+      "upper_category_refs": [
+        "cko:ValueOutcomeImpact"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-testcontainers",
+      "label_ja": "技術固有知識：testcontainers",
+      "definition_ja": "testcontainersを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "testcontainers-runtime",
+        "testcontainers-waits"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-testcontainers.json",
+      "coverage_domains": [
+        "VERIFY"
+      ],
+      "rule_ids": [
+        "VERIFY-42",
+        "VERIFY-43"
+      ],
+      "upper_category_refs": [
+        "cko:EvidenceSourceClaim"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-archunit",
+      "label_ja": "技術固有知識：archunit",
+      "definition_ja": "archunitを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "archunit-guide"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-archunit.json",
+      "coverage_domains": [
+        "MOD",
+        "VERIFY"
+      ],
+      "rule_ids": [
+        "MOD-40",
+        "VERIFY-44"
+      ],
+      "upper_category_refs": [
+        "cko:EvidenceSourceClaim",
+        "cko:InterfaceProtocolInteroperability"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-mapstruct",
+      "label_ja": "技術固有知識：mapstruct",
+      "definition_ja": "mapstructを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "mapstruct"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-mapstruct.json",
+      "coverage_domains": [
+        "GEN"
+      ],
+      "rule_ids": [
+        "GEN-40",
+        "GEN-41"
+      ],
+      "upper_category_refs": [
+        "cko:ArtifactRepresentation"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-openrewrite",
+      "label_ja": "技術固有知識：openrewrite",
+      "definition_ja": "openrewriteを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "openrewrite-recipe",
+        "jls13"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-openrewrite.json",
+      "coverage_domains": [
+        "MAINT"
+      ],
+      "rule_ids": [
+        "MAINT-40",
+        "MAINT-41"
+      ],
+      "upper_category_refs": [
+        "cko:ValueOutcomeImpact"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-opentelemetry",
+      "label_ja": "技術固有知識：opentelemetry",
+      "definition_ja": "opentelemetryを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "otel-instrument",
+        "secure"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-opentelemetry.json",
+      "coverage_domains": [
+        "OBS"
+      ],
+      "rule_ids": [
+        "OBS-41",
+        "OBS-42"
+      ],
+      "upper_category_refs": [
+        "cko:ActorRoleOrganization"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-picocli",
+      "label_ja": "技術固有知識：picocli",
+      "definition_ja": "picocliを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "picocli-guide"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-picocli.json",
+      "coverage_domains": [
+        "API",
+        "ERROR"
+      ],
+      "rule_ids": [
+        "API-40",
+        "ERROR-40"
+      ],
+      "upper_category_refs": [
+        "cko:RiskUncertaintyHazard",
+        "cko:InterfaceProtocolInteroperability"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-spring-batch",
+      "label_ja": "技術固有知識：spring-batch",
+      "definition_ja": "spring-batchを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "spring-batch-restart",
+        "spring-batch-recover"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-spring-batch.json",
+      "coverage_domains": [
+        "ASYNC",
+        "VERIFY"
+      ],
+      "rule_ids": [
+        "ASYNC-40",
+        "VERIFY-45"
+      ],
+      "upper_category_refs": [
+        "cko:ProcessActivity",
+        "cko:EvidenceSourceClaim"
+      ],
+      "mapping_relation": "closeMatch"
+    },
+    {
+      "id": "cko-dm-java-adapter-jooq",
+      "label_ja": "技術固有知識：jooq",
+      "definition_ja": "jooqを利用中、または採用候補として評価中のときのみ有効にする実装ルール。汎用Coreへの昇格を自動実施しない。",
+      "maturity": "mature",
+      "evidence_refs": [
+        "jooq",
+        "scorecard"
+      ],
+      "status": "proposed",
+      "version": "0.6.0",
+      "layer": "adapter",
+      "module_path": "modules/adapter-jooq.json",
+      "coverage_domains": [
+        "PERSIST",
+        "DEP"
+      ],
+      "rule_ids": [
+        "PERSIST-44",
+        "DEP-40"
+      ],
+      "upper_category_refs": [
+        "cko:RuleNormControl",
+        "cko:DataInformationKnowledge"
+      ],
+      "mapping_relation": "closeMatch"
+    }
+  ]
+}

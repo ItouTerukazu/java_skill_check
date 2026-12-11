@@ -1,0 +1,109 @@
+{
+  "schema_version": 2,
+  "id": "cko-dm-java-cap-distributed",
+  "label_ja": "機能能力：cap-distributed",
+  "definition_ja": "cap-distributed領域に適用する条件付きルールとその検証方法を定義する。",
+  "layer": "capability",
+  "maturity": "mature",
+  "status": "proposed",
+  "version": "0.6.0",
+  "evidence_refs": [
+    "saga",
+    "secure",
+    "resilience4j",
+    "cqrs"
+  ],
+  "rules": [
+    {
+      "id": "DISTRIB-01",
+      "domain": "DISTRIB",
+      "label_ja": "分散整合性",
+      "definition_ja": "各処理の成功・失敗・補償を定義し、分散方式の必要性を評価する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "saga"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "distributed"
+      },
+      "expected_outcome": "各処理の成功・失敗・補償を定義し、分散方式の必要性を評価する。",
+      "evidence_required": [
+        "部分失敗、再開、補償の試験。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "部分失敗、再開、補償の試験。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "DISTRIB-02",
+      "domain": "DISTRIB",
+      "label_ja": "障害波及の制御",
+      "definition_ja": "期限、再試行、隔離、キュー、並行数を有限にする。",
+      "maturity": "established",
+      "evidence_refs": [
+        "secure",
+        "resilience4j"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "distributed"
+      },
+      "expected_outcome": "期限、再試行、隔離、キュー、並行数を有限にする。",
+      "evidence_required": [
+        "飽和・外部障害時の影響範囲。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "飽和・外部障害時の影響範囲。"
+        }
+      ],
+      "effect": "unmeasured"
+    },
+    {
+      "id": "DISTRIB-03",
+      "domain": "DISTRIB",
+      "label_ja": "読書分離",
+      "definition_ja": "論理CQRSと物理分離の費用を比較し、必要な鮮度を定義する。",
+      "maturity": "established",
+      "evidence_refs": [
+        "cqrs"
+      ],
+      "status": "active",
+      "version": "0.6.0",
+      "normative_level": "should",
+      "normative_scope": "engineering_guidance",
+      "applicability": {
+        "op": "fact",
+        "name": "cqrs"
+      },
+      "expected_outcome": "論理CQRSと物理分離の費用を比較し、必要な鮮度を定義する。",
+      "evidence_required": [
+        "投影遅延・更新直後の契約。"
+      ],
+      "on_fail": "影響を評価し、原因を修正するか、根拠付き例外を審査して再検証する。",
+      "verification_methods": [
+        {
+          "type": "project_specific",
+          "description_ja": "投影遅延・更新直後の契約。"
+        }
+      ],
+      "effect": "unmeasured"
+    }
+  ]
+}
