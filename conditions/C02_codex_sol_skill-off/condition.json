@@ -1,0 +1,9 @@
+{
+  "id": "C02",
+  "folder": "C02_codex_sol_skill-off",
+  "host": "codex",
+  "model_key": "sol",
+  "model_label": "Sol",
+  "model_id": null,
+  "skill": "off"
+}

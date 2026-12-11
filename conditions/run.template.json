@@ -1,0 +1,24 @@
+{
+  "condition_id": null,
+  "run": null,
+  "host": null,
+  "host_version": null,
+  "model_id": null,
+  "reasoning_effort": null,
+  "skill": null,
+  "skill_commit": "64d09501f75d0cd734a6e63e6ea9089474416181",
+  "skill_invoked": null,
+  "skill_files_read": [],
+  "started_at": null,
+  "finished_at": null,
+  "wall_clock_seconds": null,
+  "tokens": {
+    "input": null,
+    "output": null
+  },
+  "cost": null,
+  "tool_calls": null,
+  "terminated_by": "completed | time_limit | error",
+  "operator_interventions": [],
+  "notes": ""
+}

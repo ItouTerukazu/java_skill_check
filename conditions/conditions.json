@@ -1,0 +1,163 @@
+{
+  "schema_version": 2,
+  "plan": "docs/test-plan.md",
+  "skill_under_test": {
+    "repository": "automationjp/agentic-plugins",
+    "path": "plugins/java-implementation",
+    "commit": "64d09501f75d0cd734a6e63e6ea9089474416181",
+    "plugin_version": "0.1.0",
+    "ontology": "v0.6.0"
+  },
+  "scenario": {
+    "task": "scenario/TASK.md",
+    "spec": "scenario/SPEC.md"
+  },
+  "rounds": {
+    "minimum": 1,
+    "recommended": 3,
+    "note": "1 巡 = 実装コンディション 12 件を各 1 回実装し、全件を受入確認と審査にかける単位。"
+  },
+  "model_id_note": "model_id が null のモデルは、実行日に各ホストの公式モデル一覧で識別子を確定し、各 run.json に記録する。",
+  "reasoning_effort": "各ホスト・各モデルの既定値（変更しない。実行時の値を run.json に記録する）",
+  "implementation_conditions": [
+    {
+      "id": "C01",
+      "folder": "C01_codex_astra_skill-off",
+      "host": "codex",
+      "model_key": "astra",
+      "model_label": "Astra",
+      "model_id": null,
+      "skill": "off"
+    },
+    {
+      "id": "C02",
+      "folder": "C02_codex_sol_skill-off",
+      "host": "codex",
+      "model_key": "sol",
+      "model_label": "Sol",
+      "model_id": null,
+      "skill": "off"
+    },
+    {
+      "id": "C03",
+      "folder": "C03_codex_terra_skill-off",
+      "host": "codex",
+      "model_key": "terra",
+      "model_label": "Terra",
+      "model_id": null,
+      "skill": "off"
+    },
+    {
+      "id": "C04",
+      "folder": "C04_claude-code_fable_skill-off",
+      "host": "claude-code",
+      "model_key": "fable",
+      "model_label": "Claude Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "skill": "off"
+    },
+    {
+      "id": "C05",
+      "folder": "C05_claude-code_opus_skill-off",
+      "host": "claude-code",
+      "model_key": "opus",
+      "model_label": "Claude Opus 5.5",
+      "model_id": "claude-opus-5-5",
+      "skill": "off"
+    },
+    {
+      "id": "C06",
+      "folder": "C06_claude-code_sonnet_skill-off",
+      "host": "claude-code",
+      "model_key": "sonnet",
+      "model_label": "Claude Sonnet 5.5",
+      "model_id": "claude-sonnet-5-5",
+      "skill": "off"
+    },
+    {
+      "id": "C07",
+      "folder": "C07_codex_astra_skill-on",
+      "host": "codex",
+      "model_key": "astra",
+      "model_label": "Astra",
+      "model_id": null,
+      "skill": "on"
+    },
+    {
+      "id": "C08",
+      "folder": "C08_codex_sol_skill-on",
+      "host": "codex",
+      "model_key": "sol",
+      "model_label": "Sol",
+      "model_id": null,
+      "skill": "on"
+    },
+    {
+      "id": "C09",
+      "folder": "C09_codex_terra_skill-on",
+      "host": "codex",
+      "model_key": "terra",
+      "model_label": "Terra",
+      "model_id": null,
+      "skill": "on"
+    },
+    {
+      "id": "C10",
+      "folder": "C10_claude-code_fable_skill-on",
+      "host": "claude-code",
+      "model_key": "fable",
+      "model_label": "Claude Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "skill": "on"
+    },
+    {
+      "id": "C11",
+      "folder": "C11_claude-code_opus_skill-on",
+      "host": "claude-code",
+      "model_key": "opus",
+      "model_label": "Claude Opus 5.5",
+      "model_id": "claude-opus-5-5",
+      "skill": "on"
+    },
+    {
+      "id": "C12",
+      "folder": "C12_claude-code_sonnet_skill-on",
+      "host": "claude-code",
+      "model_key": "sonnet",
+      "model_label": "Claude Sonnet 5.5",
+      "model_id": "claude-sonnet-5-5",
+      "skill": "on"
+    }
+  ],
+  "evaluator_conditions": [
+    {
+      "id": "V1",
+      "host": "claude-code",
+      "model_label": "Claude Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "skill": "off"
+    },
+    {
+      "id": "V2",
+      "host": "codex",
+      "model_label": "Astra",
+      "model_id": null,
+      "skill": "off"
+    },
+    {
+      "id": "V3",
+      "host": "claude-code",
+      "model_label": "Claude Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "skill": "on"
+    },
+    {
+      "id": "V4",
+      "host": "codex",
+      "model_label": "Astra",
+      "model_id": null,
+      "skill": "on"
+    }
+  ],
+  "review_assignment": "評価者コンディション 4 件のそれぞれが、実装 12 件すべてを審査する（1 巡あたり 48 件）。"
+}

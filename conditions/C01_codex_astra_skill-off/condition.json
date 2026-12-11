@@ -1,0 +1,9 @@
+{
+  "id": "C01",
+  "folder": "C01_codex_astra_skill-off",
+  "host": "codex",
+  "model_key": "astra",
+  "model_label": "Astra",
+  "model_id": null,
+  "skill": "off"
+}

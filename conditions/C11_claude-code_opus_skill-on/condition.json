@@ -1,0 +1,9 @@
+{
+  "id": "C11",
+  "folder": "C11_claude-code_opus_skill-on",
+  "host": "claude-code",
+  "model_key": "opus",
+  "model_label": "Claude Opus 5.5",
+  "model_id": "claude-opus-5-5",
+  "skill": "on"
+}

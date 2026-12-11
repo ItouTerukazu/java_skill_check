@@ -1,0 +1,9 @@
+{
+  "id": "C09",
+  "folder": "C09_codex_terra_skill-on",
+  "host": "codex",
+  "model_key": "terra",
+  "model_label": "Terra",
+  "model_id": null,
+  "skill": "on"
+}

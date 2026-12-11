@@ -1,0 +1,31 @@
+{
+  "invoices": [
+    {
+      "contractId": "C-JPY-2",
+      "subtotal": "3200",
+      "discount": "0",
+      "tax": "320",
+      "total": "3520",
+      "billedCurrency": "JPY",
+      "billedTotal": "3520",
+      "lines": [
+        {
+          "lineNo": 1,
+          "recordId": "R-0201",
+          "usageDate": "2026-12-10",
+          "band": "DAY",
+          "amount": "1200",
+          "discount": "0"
+        },
+        {
+          "lineNo": 2,
+          "recordId": "R-0202",
+          "usageDate": "2026-12-10",
+          "band": "DAY",
+          "amount": "2000",
+          "discount": "0"
+        }
+      ]
+    }
+  ]
+}

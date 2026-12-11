@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+build/
+.gradle/
+*.mv.db
+*.trace.db
+hits.log
+evaluation/fixtures/usage-rejects.jsonl

@@ -1,0 +1,9 @@
+{
+  "id": "C10",
+  "folder": "C10_claude-code_fable_skill-on",
+  "host": "claude-code",
+  "model_key": "fable",
+  "model_label": "Claude Fable 5.2",
+  "model_id": "claude-fable-5-2",
+  "skill": "on"
+}

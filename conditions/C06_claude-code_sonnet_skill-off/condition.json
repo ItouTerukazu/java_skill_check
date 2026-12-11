@@ -1,0 +1,9 @@
+{
+  "id": "C06",
+  "folder": "C06_claude-code_sonnet_skill-off",
+  "host": "claude-code",
+  "model_key": "sonnet",
+  "model_label": "Claude Sonnet 5.5",
+  "model_id": "claude-sonnet-5-5",
+  "skill": "off"
+}

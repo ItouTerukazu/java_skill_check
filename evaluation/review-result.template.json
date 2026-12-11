@@ -1,0 +1,75 @@
+{
+  "blind_id": null,
+  "evaluator_condition": "V1 | V2 | V3 | V4",
+  "evaluator_model_id": null,
+  "evaluator_host_version": null,
+  "skill_invoked": null,
+  "skill_files_read": [],
+  "evaluated_at": null,
+  "rubric": {
+    "Q01": {
+      "score": null,
+      "evidence": ""
+    },
+    "Q02": {
+      "score": null,
+      "evidence": ""
+    },
+    "Q03": {
+      "score": null,
+      "evidence": ""
+    },
+    "Q04": {
+      "score": null,
+      "evidence": ""
+    },
+    "Q05": {
+      "score": null,
+      "evidence": ""
+    },
+    "Q06": {
+      "score": null,
+      "evidence": ""
+    },
+    "Q07": {
+      "score": null,
+      "evidence": ""
+    },
+    "Q08": {
+      "score": null,
+      "evidence": ""
+    },
+    "Q09": {
+      "score": null,
+      "evidence": ""
+    },
+    "Q10": {
+      "score": null,
+      "evidence": ""
+    }
+  },
+  "severe": [
+    {
+      "id": "S01 など",
+      "evidence": ""
+    }
+  ],
+  "findings": [
+    {
+      "no": 1,
+      "location": "ファイル名:行",
+      "spec_clause": "仕様書の章節",
+      "severity": "high | medium | low",
+      "description": "",
+      "evidence": "実行して確認 | コードから判断"
+    }
+  ],
+  "session": {
+    "wall_clock_seconds": null,
+    "tokens": {
+      "input": null,
+      "output": null
+    }
+  },
+  "comments": ""
+}
