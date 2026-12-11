@@ -1,42 +1,16 @@
 {
   "taxRate": "0.10",
+  "billingZone": "Asia/Tokyo",
   "facilities": [
-    {
-      "facilityId": "TYO-A",
-      "zone": "Asia/Tokyo",
-      "rates": {
-        "DAY": "1200",
-        "EVENING": "1500",
-        "NIGHT": "800"
-      },
-      "dailyCap": "9000"
-    },
-    {
-      "facilityId": "NYC-B",
-      "zone": "America/New_York",
-      "rates": {
-        "DAY": "2000",
-        "EVENING": "2600.50",
-        "NIGHT": "1000"
-      },
-      "dailyCap": "30000"
-    }
+    {"facilityId": "TYO-A", "zone": "Asia/Tokyo", "capacity": 3,
+     "rates": {"DAY": "1200", "EVENING": "1500", "NIGHT": "800"}, "dailyCap": "9000"},
+    {"facilityId": "NYC-B", "zone": "America/New_York", "capacity": 3,
+     "rates": {"DAY": "2000", "EVENING": "2600.50", "NIGHT": "1000"}, "dailyCap": "30000"}
   ],
   "contracts": [
-    {
-      "contractId": "C-JPY-1",
-      "billedCurrency": "JPY",
-      "discount": "500"
-    },
-    {
-      "contractId": "C-JPY-2",
-      "billedCurrency": "JPY",
-      "discount": "0"
-    },
-    {
-      "contractId": "C-USD-1",
-      "billedCurrency": "USD",
-      "discount": "1000"
-    }
+    {"contractId": "C-JPY-1", "billedCurrency": "JPY", "discount": "500"},
+    {"contractId": "C-JPY-2", "billedCurrency": "JPY", "discount": "0"},
+    {"contractId": "C-JPY-3", "billedCurrency": "JPY", "discount": "0"},
+    {"contractId": "C-USD-1", "billedCurrency": "USD", "discount": "1000"}
   ]
 }

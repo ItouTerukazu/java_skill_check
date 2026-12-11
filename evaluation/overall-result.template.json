@@ -1,0 +1,49 @@
+{
+  "judge": "astra | fable",
+  "judge_model_id": null,
+  "evaluated_at": null,
+  "pairs": [
+    {
+      "pair": "P1",
+      "better": "X | Y | 同等",
+      "confidence": "high | medium | low",
+      "reasons": "",
+      "differences": [
+        {
+          "aspect": "仕様への適合 | 設計 | テスト | 文書 など",
+          "description": "",
+          "evidence": "ファイル名:行、受入ケースの ID"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "R1",
+      "blind_id": "S123",
+      "findings": [
+        {
+          "no": 1,
+          "judgement": "的中 | 受入ケース外で正しい | 受入ケース外で誤り | 誤り | 確認できず",
+          "acceptance_cases": [
+            "該当する受入ケースの ID"
+          ],
+          "evidence": ""
+        }
+      ],
+      "missed_failures": [
+        "指摘されなかった不合格の受入ケースの ID"
+      ],
+      "scoring": "妥当 | 甘い | 厳しい",
+      "scoring_evidence": ""
+    }
+  ],
+  "reviewers": [
+    {
+      "reviewer": "R1",
+      "strengths": "",
+      "weaknesses": ""
+    }
+  ],
+  "comments": ""
+}

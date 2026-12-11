@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "plan": "docs/test-plan.md",
   "skill_under_test": {
     "repository": "automationjp/agentic-plugins",
@@ -18,7 +18,11 @@
     "note": "1 巡 = 実装コンディション 12 件を各 1 回実装し、全件を受入確認と審査にかける単位。"
   },
   "model_id_note": "model_id が null のモデルは、実行日に各ホストの公式モデル一覧で識別子を確定し、各 run.json に記録する。",
-  "reasoning_effort": "各ホスト・各モデルの既定値（変更しない。実行時の値を run.json に記録する）",
+  "reasoning_effort": {
+    "implementation": "各モデルの既定値（変更しない。実行時の値を run.json に記録する）",
+    "review": "超高（Codex: Extra High、Claude Code: xhigh）",
+    "overall": "超高（Codex: Extra High、Claude Code: xhigh）"
+  },
   "implementation_conditions": [
     {
       "id": "C01",
@@ -132,32 +136,55 @@
   "evaluator_conditions": [
     {
       "id": "V1",
-      "host": "claude-code",
-      "model_label": "Claude Fable 5.2",
-      "model_id": "claude-fable-5-2",
+      "host": "codex",
+      "model_label": "Sol",
+      "model_id": null,
+      "reasoning_effort": "超高",
       "skill": "off"
     },
     {
       "id": "V2",
-      "host": "codex",
-      "model_label": "Astra",
-      "model_id": null,
+      "host": "claude-code",
+      "model_label": "Claude Opus 5.5",
+      "model_id": "claude-opus-5-5",
+      "reasoning_effort": "超高",
       "skill": "off"
     },
     {
       "id": "V3",
-      "host": "claude-code",
-      "model_label": "Claude Fable 5.2",
-      "model_id": "claude-fable-5-2",
+      "host": "codex",
+      "model_label": "Sol",
+      "model_id": null,
+      "reasoning_effort": "超高",
       "skill": "on"
     },
     {
       "id": "V4",
-      "host": "codex",
-      "model_label": "Astra",
-      "model_id": null,
+      "host": "claude-code",
+      "model_label": "Claude Opus 5.5",
+      "model_id": "claude-opus-5-5",
+      "reasoning_effort": "超高",
       "skill": "on"
     }
   ],
-  "review_assignment": "評価者コンディション 4 件のそれぞれが、実装 12 件すべてを審査する（1 巡あたり 48 件）。"
+  "review_assignment": "評価者コンディション 4 件のそれぞれが、実装 12 件すべてを審査する（1 巡あたり 48 件）。",
+  "overall_evaluators": [
+    {
+      "id": "astra",
+      "host": "codex",
+      "model_label": "Astra",
+      "model_id": null,
+      "reasoning_effort": "超高",
+      "skill": "off"
+    },
+    {
+      "id": "fable",
+      "host": "claude-code",
+      "model_label": "Claude Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "reasoning_effort": "超高",
+      "skill": "off"
+    }
+  ],
+  "overall_assignment": "全体評価者 2 件のそれぞれが、実装 12 件、受入確認の結果、審査 48 件をまとめて評価する。"
 }
